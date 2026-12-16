@@ -49,6 +49,7 @@
 "menu.forceQuitApp" = "Forcer %@ à quitter";
 
 "tooltip.searchSpotlight" = "Rechercher (Spotlight)";
+"tooltip.apps" = "Applications";
 "accessibility.search" = "Rechercher";
 "accessibility.moreApps" = "Autres apps";
 "overflow.more" = "+%d de plus";

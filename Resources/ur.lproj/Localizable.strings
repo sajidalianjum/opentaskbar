@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ کو زبردستی بند کریں";
 
 "tooltip.searchSpotlight" = "تلاش (Spotlight)";
+"tooltip.apps" = "ایپس";
 "accessibility.search" = "تلاش";
 "accessibility.moreApps" = "مزید ایپس";
 "overflow.more" = "+%d مزید";

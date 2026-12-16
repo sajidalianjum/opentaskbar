@@ -58,6 +58,7 @@ enum L10n {
         case menuForceQuitApp = "menu.forceQuitApp"
 
         case tooltipSearchSpotlight = "tooltip.searchSpotlight"
+        case tooltipApps = "tooltip.apps"
         case accessibilitySearch = "accessibility.search"
         case accessibilityMoreApps = "accessibility.moreApps"
         case overflowMore = "overflow.more"
@@ -375,6 +376,10 @@ enum L10n {
 
     static var searchSpotlightTooltip: String {
         text(.tooltipSearchSpotlight, fallback: "Search (Spotlight)")
+    }
+
+    static var appsTooltip: String {
+        text(.tooltipApps, fallback: "Apps")
     }
 
     static var searchAccessibility: String {

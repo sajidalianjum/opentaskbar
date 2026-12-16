@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "强制退出 %@";
 
 "tooltip.searchSpotlight" = "搜索（聚焦）";
+"tooltip.apps" = "应用";
 "accessibility.search" = "搜索";
 "accessibility.moreApps" = "更多应用";
 "overflow.more" = "+%d 个";

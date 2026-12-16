@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ को बलपूर्वक बंद करें";
 
 "tooltip.searchSpotlight" = "खोजें (Spotlight)";
+"tooltip.apps" = "ऐप्स";
 "accessibility.search" = "खोजें";
 "accessibility.moreApps" = "अधिक ऐप्स";
 "overflow.more" = "+%d और";

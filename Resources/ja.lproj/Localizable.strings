@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@を強制終了";
 
 "tooltip.searchSpotlight" = "検索（Spotlight）";
+"tooltip.apps" = "アプリ";
 "accessibility.search" = "検索";
 "accessibility.moreApps" = "その他のアプリ";
 "overflow.more" = "+%d個";

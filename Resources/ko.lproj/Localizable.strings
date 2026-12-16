@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ 강제 종료";
 
 "tooltip.searchSpotlight" = "검색(Spotlight)";
+"tooltip.apps" = "앱";
 "accessibility.search" = "검색";
 "accessibility.moreApps" = "더 많은 앱";
 "overflow.more" = "+%d개 더";

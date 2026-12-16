@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "إنهاء %@ بالقوة";
 
 "tooltip.searchSpotlight" = "بحث (Spotlight)";
+"tooltip.apps" = "التطبيقات";
 "accessibility.search" = "بحث";
 "accessibility.moreApps" = "المزيد من التطبيقات";
 "overflow.more" = "+%d إضافية";

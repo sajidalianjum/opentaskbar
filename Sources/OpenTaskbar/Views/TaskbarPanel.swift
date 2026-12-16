@@ -109,18 +109,12 @@ final class TaskbarPanel: NSPanel {
         contentView_?.reloadData()
     }
 
+    // Ordering a .canJoinAllSpaces panel out and back in during a Space transition pins it
+    // to that one Space, so hide by making it transparent and click-through instead.
     func setHiddenForFullscreen(_ hidden: Bool) {
         hiddenForFullscreen = hidden
-        if hidden {
-            if isVisible { orderOut(nil) }
-        } else {
-            if !isVisible { orderFront(nil) }
-        }
-    }
-
-    override func orderFront(_ sender: Any?) {
-        guard !hiddenForFullscreen else { return }
-        super.orderFront(sender)
+        alphaValue = hidden ? 0 : 1
+        ignoresMouseEvents = hidden
     }
 
     private var expectedPanelHeight: CGFloat {

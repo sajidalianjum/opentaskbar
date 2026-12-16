@@ -39,12 +39,14 @@ enum SpaceMembership {
     private typealias MainConnectionID = @convention(c) () -> Int32
     private typealias CopyManagedDisplaySpaces = @convention(c) (Int32) -> Unmanaged<CFArray>?
     private typealias WindowsToSpaces = @convention(c) (Int32, CFArray, CFArray) -> Void
+    private typealias SpacesForWindows = @convention(c) (Int32, Int32, CFArray) -> Unmanaged<CFArray>?
 
     private struct API {
         let connection: Int32
         let copySpaces: CopyManagedDisplaySpaces
         let add: WindowsToSpaces
         let remove: WindowsToSpaces
+        let spacesForWindows: SpacesForWindows?
     }
 
     private static let api: API? = {
@@ -58,7 +60,8 @@ enum SpaceMembership {
             connection: unsafeBitCast(main, to: MainConnectionID.self)(),
             copySpaces: unsafeBitCast(copy, to: CopyManagedDisplaySpaces.self),
             add: unsafeBitCast(add, to: WindowsToSpaces.self),
-            remove: unsafeBitCast(remove, to: WindowsToSpaces.self)
+            remove: unsafeBitCast(remove, to: WindowsToSpaces.self),
+            spacesForWindows: dlsym(rtldDefault, "CGSCopySpacesForWindows").map { unsafeBitCast($0, to: SpacesForWindows.self) }
         )
     }()
 
@@ -70,6 +73,15 @@ enum SpaceMembership {
               let managed = api.copySpaces(api.connection)?.takeRetainedValue() as? [[String: Any]]
         else { return nil }
         return displaySpaces(from: managed, displayUUID: CFUUIDCreateString(nil, uuidRef) as String)
+    }
+
+    // Whether a window is placed on any Space (all-Spaces mask). Without the private call, no
+    // window counts, which keeps the taskbar to the current Space as before.
+    static func isOnASpace(_ windowID: CGWindowID) -> Bool {
+        guard let api, let query = api.spacesForWindows,
+              let spaces = query(api.connection, 0x7, [NSNumber(value: windowID)] as CFArray)?.takeRetainedValue()
+        else { return false }
+        return CFArrayGetCount(spaces) > 0
     }
 
     static func setPresence(_ present: Bool, windowNumber: Int, spaces: [UInt64]) {

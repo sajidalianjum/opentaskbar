@@ -286,7 +286,8 @@ final class WindowManager {
     }
 
     private func pollWindows() {
-        let cgWindows = CGWindowExtensions.eligibleWindows()
+        // Windows on other Spaces count too: the taskbar lists every Space's windows, like the Dock.
+        let cgWindows = CGWindowExtensions.eligibleWindows() + CGWindowExtensions.otherSpaceWindows()
         let cgPIDs = Set(cgWindows.map(\.pid))
         let groups = appGroups
         let trackedPIDs = Set(groups.compactMap { $0.runningApplication?.processIdentifier })
@@ -389,7 +390,7 @@ final class WindowManager {
         cleanupExpiredLaunches()
 
         let runningApps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
-        let cgWindows = CGWindowExtensions.eligibleWindows()
+        let cgWindows = CGWindowExtensions.eligibleWindows() + CGWindowExtensions.otherSpaceWindows()
         log.log("refreshAppGroups: appGroups=\(appGroups.count) runningApps=\(runningApps.count) cgWindows=\(cgWindows.count)")
 
         let chromePids = runningApps.filter { $0.bundleIdentifier?.contains("chrome") == true || $0.bundleIdentifier?.contains("Chrom") == true }.map { "\($0.processIdentifier):\($0.bundleIdentifier ?? "?")" }

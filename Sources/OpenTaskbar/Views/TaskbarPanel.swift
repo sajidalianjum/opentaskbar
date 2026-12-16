@@ -37,6 +37,8 @@ final class TaskbarPanel: NSPanel {
     private let settings = TaskbarSettings.shared
     private var contentView_: TaskbarContentView?
     private var hiddenForFullscreen: Bool = false
+    private var syncedFullscreenSpaces: [UInt64]?
+    private var syncedHideOnFullscreen: Bool?
 
     init(screen: NSScreen, windowManager: WindowManager) {
         self.windowManager = windowManager
@@ -97,12 +99,27 @@ final class TaskbarPanel: NSPanel {
     @objc private func settingsChanged() {
         guard let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }) else { return }
         updateFrame(for: screen)
+        syncSpaces()
     }
 
     func updateFrame(for screen: NSScreen) {
         let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(settings.iconSize))
         let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: settings.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: screen))
         setFrame(rect, display: true, animate: true)
+    }
+
+    // Polled: a fullscreen Space must lose the panel before the user swipes back into it.
+    func syncSpaces() {
+        guard SpaceMembership.isAvailable,
+              let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }),
+              let fullscreen = SpaceMembership.spaces(for: screen)?.fullscreen
+        else { return }
+        let hide = settings.hideOnFullscreen
+        // Removal repeats every tick, as in the spike that proved this approach; re-adding runs once.
+        guard hide || fullscreen != syncedFullscreenSpaces || hide != syncedHideOnFullscreen else { return }
+        syncedFullscreenSpaces = fullscreen
+        syncedHideOnFullscreen = hide
+        SpaceMembership.setPresence(!hide, windowNumber: windowNumber, spaces: fullscreen)
     }
 
     func reloadContent() {

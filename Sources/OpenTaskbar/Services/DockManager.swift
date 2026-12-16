@@ -119,12 +119,23 @@ final class DockManager {
         process.waitUntilExit()
     }
 
+    // shortcut: a fixed settle time measured on macOS 27 (the Dock ignored the Apps toggle for
+    // ~2-3 s after `killall Dock`); upgrade to a real readiness signal if one becomes available.
+    static let restartSettleTime: TimeInterval = 3
+    private(set) static var lastRestart: Date?
+
+    static func delayUntilReady(now: Date = Date(), lastRestart: Date? = DockManager.lastRestart) -> TimeInterval {
+        guard let lastRestart else { return 0 }
+        return max(0, restartSettleTime - now.timeIntervalSince(lastRestart))
+    }
+
     private func restartDock() {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
         process.arguments = ["Dock"]
         try? process.run()
         process.waitUntilExit()
+        Self.lastRestart = Date()
     }
 
     private func shellReadDefaults(_ args: String...) -> String? {

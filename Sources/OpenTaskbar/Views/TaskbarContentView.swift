@@ -502,7 +502,15 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             startMenuClicked(sender)
             return
         }
-        NSWorkspace.shared.openApplication(at: launcher, configuration: NSWorkspace.OpenConfiguration())
+        // The launcher only asks the Dock to toggle the Apps view, and a Dock that OpenTaskbar just
+        // restarted (to hide it at launch) drops that request, so wait until it listens again.
+        let open = { NSWorkspace.shared.openApplication(at: launcher, configuration: NSWorkspace.OpenConfiguration()) }
+        let delay = DockManager.delayUntilReady()
+        if delay > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { open() }
+        } else {
+            open()
+        }
     }
 
     @objc private func startMenuClicked(_ sender: StartMenuButton) {

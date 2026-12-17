@@ -10,6 +10,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     private var solidBackgroundView: NSView?
     private var shadowBackgroundView: NSView?
 
+    private var appsButton: StartMenuButton!
     private var startMenuButton: StartMenuButton!
     private var startSeparator: NSView!
     private var appButtons: [AppButtonView] = []
@@ -49,6 +50,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         wantsLayer = true
         subviews.forEach { $0.removeFromSuperview() }
         activeConstraints.removeAll()
+        appsButton = nil
         startMenuButton = nil
         startSeparator = nil
         appButtons.removeAll()
@@ -79,6 +81,12 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         insertionIndicator.isHidden = true
         insertionIndicator.translatesAutoresizingMaskIntoConstraints = false
 
+        appsButton = StartMenuButton(symbolName: "square.grid.3x3.fill", accessibilityDescription: L10n.appsTooltip)
+        appsButton.target = self
+        appsButton.action = #selector(appsClicked(_:))
+        appsButton.toolTip = L10n.appsTooltip
+        appsButton.isHidden = !settings.showAppsButton
+
         startMenuButton = StartMenuButton()
         startMenuButton.target = self
         startMenuButton.action = #selector(startMenuClicked(_:))
@@ -90,11 +98,14 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         startSeparator.layer?.backgroundColor = NSColor(red: 66/255, green: 97/255, blue: 123/255, alpha: 0.9).cgColor
         startSeparator.setContentHuggingPriority(.required, for: .horizontal)
         startSeparator.setContentCompressionResistancePriority(.required, for: .horizontal)
-        startSeparator.isHidden = !settings.showStartButton
+        startSeparator.isHidden = !(settings.showStartButton || settings.showAppsButton)
 
+        appsButton.translatesAutoresizingMaskIntoConstraints = false
         startMenuButton.translatesAutoresizingMaskIntoConstraints = false
         startSeparator.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
+            appsButton.widthAnchor.constraint(equalToConstant: 36),
+            appsButton.heightAnchor.constraint(equalToConstant: max(taskbarHeight - 4, 1)),
             startMenuButton.widthAnchor.constraint(equalToConstant: 36),
             startMenuButton.heightAnchor.constraint(equalToConstant: max(taskbarHeight - 4, 1)),
         ])
@@ -104,6 +115,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             contentStackView.orientation = .horizontal
             contentStackView.alignment = .centerY
             contentStackView.spacing = 8
+            contentStackView.addArrangedSubview(appsButton)
             contentStackView.addArrangedSubview(startMenuButton)
             contentStackView.addArrangedSubview(startSeparator)
             contentStackView.addArrangedSubview(appStackView)
@@ -155,6 +167,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
             switch settings.barAlignment {
             case .center:
+                contentStackView.addArrangedSubview(appsButton)
                 contentStackView.addArrangedSubview(startMenuButton)
                 contentStackView.addArrangedSubview(startSeparator)
                 contentStackView.addArrangedSubview(appStackView)
@@ -163,6 +176,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
                 let rightSpacer = NSView()
                 rightSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
                 rightSpacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+                contentStackView.addArrangedSubview(appsButton)
                 contentStackView.addArrangedSubview(startMenuButton)
                 contentStackView.addArrangedSubview(startSeparator)
                 contentStackView.addArrangedSubview(appStackView)
@@ -172,6 +186,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
                 leftSpacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
                 leftSpacer.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
                 contentStackView.addArrangedSubview(leftSpacer)
+                contentStackView.addArrangedSubview(appsButton)
                 contentStackView.addArrangedSubview(startMenuButton)
                 contentStackView.addArrangedSubview(startSeparator)
                 contentStackView.addArrangedSubview(appStackView)
@@ -220,8 +235,10 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
     func forgivingHitTarget(at point: NSPoint) -> NSView? {
         var candidates: [NSView] = appButtons
-        if let start = startMenuButton, !start.isHidden {
-            candidates.append(start)
+        for start in [appsButton, startMenuButton] {
+            if let start, !start.isHidden {
+                candidates.append(start)
+            }
         }
         if let chevron = overflowChevronButton, !chevron.isHidden {
             candidates.append(chevron)
@@ -344,19 +361,16 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         }
 
         let showStart = settings.showStartButton
+        appsButton?.isHidden = !settings.showAppsButton
         startMenuButton?.isHidden = !showStart
-        startSeparator?.isHidden = !showStart
+        startSeparator?.isHidden = !(showStart || settings.showAppsButton)
     }
 
     private func computeAvailableWidthForAppStack() -> CGFloat {
         let totalWidth = bounds.width > 0 ? bounds.width : (window?.screen?.frame.width ?? NSScreen.main?.frame.width ?? 800)
         let horizontalPadding: CGFloat = 16
-        let startSectionWidth: CGFloat
-        if settings.showStartButton {
-            startSectionWidth = 36 + 1 + 16
-        } else {
-            startSectionWidth = 0
-        }
+        let buttonCount = [settings.showAppsButton, settings.showStartButton].filter { $0 }.count
+        let startSectionWidth: CGFloat = buttonCount == 0 ? 0 : CGFloat(buttonCount) * (36 + 8) + 1 + 8
         return max(100, totalWidth - horizontalPadding - startSectionWidth)
     }
 
@@ -473,6 +487,26 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
     @objc private func appButtonClicked(_ sender: AppButtonView) {
         windowManager.activateApp(at: sender.index)
+    }
+
+    // Apps.app (macOS 26+) replaced Launchpad; older systems keep Launchpad, then Spotlight.
+    @objc private func appsClicked(_ sender: StartMenuButton) {
+        let launcher = ["com.apple.apps.launcher", "com.apple.launchpad.launcher"].lazy
+            .compactMap { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }
+            .first
+        guard let launcher else {
+            startMenuClicked(sender)
+            return
+        }
+        // The launcher only asks the Dock to toggle the Apps view, and a Dock that OpenTaskbar just
+        // restarted (to hide it at launch) drops that request, so wait until it listens again.
+        let open = { NSWorkspace.shared.openApplication(at: launcher, configuration: NSWorkspace.OpenConfiguration()) }
+        let delay = DockManager.delayUntilReady()
+        if delay > 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { open() }
+        } else {
+            open()
+        }
     }
 
     @objc private func startMenuClicked(_ sender: StartMenuButton) {

@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "Forçar encerramento de %@";
 
 "tooltip.searchSpotlight" = "Buscar (Spotlight)";
+"tooltip.apps" = "Apps";
 "accessibility.search" = "Buscar";
 "accessibility.moreApps" = "Mais apps";
 "overflow.more" = "+%d a mais";
@@ -91,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "Minimizar ou alternar janelas ao clicar no app ativo";
 "settings.showAppNames" = "Mostrar nomes dos apps";
 "settings.showSpotlightButton" = "Mostrar botão do Spotlight";
+"settings.showAppsButton" = "Mostrar botão de Apps";
 "settings.hideOnFullscreen" = "Ocultar a barra de tarefas em tela cheia";
 "settings.quitAppsWhenWindowsClose" = "Sair dos apps quando todas as janelas forem fechadas";
 "settings.keepZoomedWindowsAboveTaskbar" = "Manter janelas ampliadas acima da barra de tarefas";

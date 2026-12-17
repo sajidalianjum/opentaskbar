@@ -159,6 +159,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Show Window Thumbnails on Hover | Off | Live thumbnails vs. window list; requires Screen Recording |
 | Display Options | Show App Names | Off | App name text next to icons |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
+| Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
 | Display Options | Keep Zoomed Windows Above Taskbar | Off | Prevent zoomed windows from overlapping the bar |

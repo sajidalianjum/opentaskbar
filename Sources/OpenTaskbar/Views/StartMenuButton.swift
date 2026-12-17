@@ -10,8 +10,13 @@ final class StartMenuButton: NSView {
     var target: AnyObject?
     var action: Selector?
 
-    override init(frame: NSRect) {
-        super.init(frame: frame)
+    private let symbolName: String
+    private let symbolDescription: String
+
+    init(symbolName: String = "magnifyingglass", accessibilityDescription: String = L10n.searchAccessibility) {
+        self.symbolName = symbolName
+        self.symbolDescription = accessibilityDescription
+        super.init(frame: .zero)
         setupView()
     }
 
@@ -31,7 +36,7 @@ final class StartMenuButton: NSView {
         hoverOverlay.isHidden = true
         addSubview(hoverOverlay)
 
-        let image = NSImage(systemSymbolName: "magnifyingglass", accessibilityDescription: L10n.searchAccessibility)
+        let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: symbolDescription)
         imageView = NSImageView(image: image ?? NSImage())
         imageView.imageScaling = .scaleProportionallyUpOrDown
         imageView.contentTintColor = .labelColor

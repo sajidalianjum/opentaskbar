@@ -87,16 +87,30 @@ enum WindowGroupingEngine {
         return widthRatio >= 0.98 && heightRatio >= 0.98
     }
 
-    static func constrainedTargetHeight(
-        frame: CGRect,
+    // AX frames use a top-left origin on the primary screen; AppKit uses bottom-left.
+    static func cocoaFrame(fromAX frame: CGRect, primaryScreenHeight: CGFloat) -> CGRect {
+        CGRect(x: frame.minX, y: primaryScreenHeight - frame.maxY, width: frame.width, height: frame.height)
+    }
+
+    // Shortens a window whose bottom edge dips behind the taskbar. The gap between the
+    // window top and the visible area (macOS tiling margin, 0 when zoomed) is mirrored
+    // above the taskbar so tiled windows keep an even margin.
+    static func constrainedFrame(
+        axFrame: CGRect,
         visibleFrame: CGRect,
+        primaryScreenHeight: CGFloat,
         taskbarTop: CGFloat,
         minimumHeight: CGFloat = 100
-    ) -> CGFloat? {
-        let targetHeight = visibleFrame.maxY - taskbarTop
-        guard targetHeight >= minimumHeight else { return nil }
-        guard abs(frame.height - targetHeight) > 1 else { return nil }
-        return targetHeight
+    ) -> CGRect? {
+        let bottom = primaryScreenHeight - axFrame.maxY
+        guard bottom < taskbarTop else { return nil }
+        let visibleTop = primaryScreenHeight - visibleFrame.maxY
+        let gap = max(0, axFrame.minY - visibleTop)
+        let targetHeight = primaryScreenHeight - taskbarTop - gap - axFrame.minY
+        guard targetHeight >= minimumHeight, abs(axFrame.height - targetHeight) > 1 else { return nil }
+        var frame = axFrame
+        frame.size.height = targetHeight
+        return frame
     }
 
     static func coverageRatio(_ frame: CGRect, in screen: CGRect) -> CGFloat {

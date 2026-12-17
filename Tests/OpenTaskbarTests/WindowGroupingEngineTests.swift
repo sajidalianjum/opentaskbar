@@ -572,31 +572,57 @@ final class WindowGroupingEngineTests: XCTestCase {
         XCTAssertFalse(WindowGroupingEngine.isZoomedFrame(CGRect(x: 0, y: 0, width: 1000, height: 800), visibleFrame: visible))
     }
 
-    func testConstrainedTargetHeightIsVisibleMaxYMinusTaskbarTop() {
-        let visible = CGRect(x: 0, y: 0, width: 1440, height: 874)
-        let frame = CGRect(x: 0, y: 0, width: 1440, height: 900)
+    // Real MacBook geometry: 1728x1117 screen, 34pt menu bar, taskbar top at 44.
+    private let screenHeight: CGFloat = 1117
+    private let visible = CGRect(x: 0, y: 0, width: 1728, height: 1083)
+
+    func testConstrainedFrameKeepsTiledMarginAboveTaskbar() {
+        // macOS "Fill" with tiling margins: 8pt gap on every side (AX, top-left origin).
+        let tiled = CGRect(x: 8, y: 42, width: 1712, height: 1067)
+        let result = WindowGroupingEngine.constrainedFrame(
+            axFrame: tiled, visibleFrame: visible, primaryScreenHeight: screenHeight, taskbarTop: 44
+        )
+        XCTAssertEqual(result, CGRect(x: 8, y: 42, width: 1712, height: 1023))
+        // Bottom edge sits one margin above the taskbar, matching the top gap.
+        XCTAssertEqual(screenHeight - result!.maxY, 44 + 8)
+    }
+
+    func testConstrainedFrameStopsZoomedWindowAtTaskbarTop() {
+        let zoomed = CGRect(x: 0, y: 34, width: 1728, height: 1083)
         XCTAssertEqual(
-            WindowGroupingEngine.constrainedTargetHeight(frame: frame, visibleFrame: visible, taskbarTop: 44),
-            830
+            WindowGroupingEngine.constrainedFrame(
+                axFrame: zoomed, visibleFrame: visible, primaryScreenHeight: screenHeight, taskbarTop: 44
+            ),
+            CGRect(x: 0, y: 34, width: 1728, height: 1039)
         )
     }
 
-    func testConstrainedTargetHeightSkipsWhenHeightAlreadyMatches() {
-        let visible = CGRect(x: 0, y: 0, width: 1440, height: 874)
-        let frame = CGRect(x: 0, y: 0, width: 1440, height: 830)
-        XCTAssertNil(WindowGroupingEngine.constrainedTargetHeight(frame: frame, visibleFrame: visible, taskbarTop: 44))
+    func testConstrainedFrameSkipsWindowAlreadyAboveTaskbar() {
+        let fitted = CGRect(x: 0, y: 34, width: 1728, height: 1039)
+        XCTAssertNil(WindowGroupingEngine.constrainedFrame(
+            axFrame: fitted, visibleFrame: visible, primaryScreenHeight: screenHeight, taskbarTop: 44
+        ))
     }
 
-    func testConstrainedTargetHeightSkipsSubPixelDifference() {
-        let visible = CGRect(x: 0, y: 0, width: 1440, height: 874)
-        let frame = CGRect(x: 0, y: 0, width: 1440, height: 831)
-        XCTAssertNil(WindowGroupingEngine.constrainedTargetHeight(frame: frame, visibleFrame: visible, taskbarTop: 44))
+    func testConstrainedFrameSkipsSubPixelDifference() {
+        let nearlyFitted = CGRect(x: 0, y: 34, width: 1728, height: 1039.5)
+        XCTAssertNil(WindowGroupingEngine.constrainedFrame(
+            axFrame: nearlyFitted, visibleFrame: visible, primaryScreenHeight: screenHeight, taskbarTop: 44.5
+        ))
     }
 
-    func testConstrainedTargetHeightSkipsWhenTargetTooSmall() {
-        let visible = CGRect(x: 0, y: 0, width: 1440, height: 150)
-        let frame = CGRect(x: 0, y: 0, width: 1440, height: 150)
-        XCTAssertNil(WindowGroupingEngine.constrainedTargetHeight(frame: frame, visibleFrame: visible, taskbarTop: 60))
+    func testConstrainedFrameSkipsWhenTargetTooSmall() {
+        let short = CGRect(x: 0, y: 1000, width: 1728, height: 117)
+        XCTAssertNil(WindowGroupingEngine.constrainedFrame(
+            axFrame: short, visibleFrame: visible, primaryScreenHeight: screenHeight, taskbarTop: 44
+        ))
+    }
+
+    func testCocoaFrameFlipsAccessibilityOrigin() {
+        XCTAssertEqual(
+            WindowGroupingEngine.cocoaFrame(fromAX: CGRect(x: 8, y: 42, width: 100, height: 200), primaryScreenHeight: screenHeight),
+            CGRect(x: 8, y: 875, width: 100, height: 200)
+        )
     }
 
     // MARK: fullscreen coverage math

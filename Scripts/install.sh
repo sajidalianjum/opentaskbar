@@ -152,6 +152,8 @@ if [ "${SIGNATURE_KIND}" = "adhoc" ] && [ -n "${PREVIOUS_CDHASH}" ] && [ "${PREV
     if tccutil reset Accessibility com.opentaskbar.app >/dev/null 2>&1; then
         TCC_RESET=true
     fi
+    # Screen Recording (thumbnails) is keyed the same way; the app asks for it again on launch.
+    tccutil reset ScreenCapture com.opentaskbar.app >/dev/null 2>&1 || true
 fi
 
 if [ -n "${CDHASH}" ]; then

@@ -498,6 +498,7 @@ final class UpdateInstallerTests: XCTestCase {
         XCTAssertTrue(script.contains("/tmp/staged/OpenTaskbar.app"))
         XCTAssertTrue(script.contains("/Applications/OpenTaskbar.app"))
         XCTAssertTrue(script.contains("tccutil reset Accessibility"))
+        XCTAssertTrue(script.contains("tccutil reset ScreenCapture"))
         XCTAssertTrue(script.contains("com.apple.quarantine"))
         // The helper must relaunch the app it just replaced.
         XCTAssertTrue(script.contains("/usr/bin/open \"$DEST\""))

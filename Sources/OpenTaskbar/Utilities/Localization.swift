@@ -78,6 +78,7 @@ enum L10n {
         case settingsStyle = "settings.style"
         case settingsTaskbar = "settings.taskbar"
         case settingsDock = "settings.dock"
+        case settingsDroplet = "settings.droplet"
         case settingsBarAlignment = "settings.barAlignment"
         case settingsLeft = "settings.left"
         case settingsCenter = "settings.center"
@@ -447,6 +448,10 @@ enum L10n {
 
     static var dock: String {
         text(.settingsDock, fallback: "Dock")
+    }
+
+    static var droplet: String {
+        text(.settingsDroplet, fallback: "Droplet")
     }
 
     static var barAlignment: String {

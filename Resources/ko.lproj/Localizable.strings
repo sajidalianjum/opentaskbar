@@ -70,6 +70,7 @@
 "settings.style" = "스타일";
 "settings.taskbar" = "작업 표시줄";
 "settings.dock" = "Dock";
+"settings.droplet" = "물방울";
 "settings.barAlignment" = "작업 표시줄 정렬";
 "settings.left" = "왼쪽";
 "settings.center" = "가운데";

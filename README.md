@@ -23,7 +23,7 @@ A lightweight, macOS menubar utility that replaces the Dock with a customizable,
 - **Rich context menus** — per-window activate/close, Close All, Quit / Force Quit / Quit Apps to the Right, "Don't Quit When Closed" protection, and Finder extras (New Window, Open folder, Empty Trash)
 - **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable)
 - **Multi-screen support** — one taskbar per display (configurable)
-- **Two styles** — a full-width *Taskbar* or a floating *Dock*-style pill
+- **Three styles** — a full-width *Taskbar*, a floating *Dock*-style pill, or *Droplet*: a full-width floating bar of live macOS 26+ glass (clear system glass that follows the theme; a plain bar on older macOS)
 - **Themes** — system / dark / light / custom background color, with automatic translucency (vibrancy)
 - **Zoomed-window handling** — optionally keep zoomed (green-button) windows above the taskbar
 - **Launch animation** — apps animate in when they launch; minimize/restore bounce animations
@@ -147,7 +147,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 
 | Section | Setting | Default | Description |
 |---|---|---|---|
-| General | Style | Taskbar | `Taskbar` (full-width bar) or `Dock` (floating pill) |
+| General | Style | Taskbar | `Taskbar` (full-width bar), `Dock` (floating pill) or `Droplet` (full-width floating bar, water-drop system glass on macOS 26+) |
 | General | Bar Alignment | Center | Left / center / right placement of the bar on screen |
 | General | Show on All Screens | On | One taskbar per display vs. primary display only |
 | Appearance | Background Theme | System | System / Dark / Light / Custom |

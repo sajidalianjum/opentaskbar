@@ -9,6 +9,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     private var contentStackView: NSStackView!
     private var solidBackgroundView: NSView?
     private var shadowBackgroundView: NSView?
+    private var dropletView: NSView?
 
     private var startMenuButton: StartMenuButton!
     private var startSeparator: NSView!
@@ -55,13 +56,14 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         overflowChevronButton = nil
         overflowButtonWidthConstraint = nil
         solidBackgroundView = nil
+        dropletView = nil
 
         backgroundView = NSVisualEffectView(frame: .zero)
         backgroundView.material = .sidebar
         backgroundView.blendingMode = .behindWindow
         backgroundView.state = .active
         backgroundView.wantsLayer = true
-        backgroundView.layer?.cornerRadius = settings.style == .dock ? 10 : 0
+        backgroundView.layer?.cornerRadius = settings.style == .dock ? 10 : (settings.style == .droplet ? DropletSurfaceView.cornerRadius : 0)
         backgroundView.layer?.masksToBounds = true
 
         appStackView = NSStackView()
@@ -184,13 +186,21 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             backgroundView.translatesAutoresizingMaskIntoConstraints = false
             contentStackView.translatesAutoresizingMaskIntoConstraints = false
 
+            // Droplet: the full-width bar floats with a small margin on the sides and
+            // (via the dock-style panel offset) below, like the Dock does.
+            let isDroplet = settings.style == .droplet
+            let margin: CGFloat = isDroplet ? ScreenGeometry.dockStyleBottomOffset : 0
+            if isDroplet { addDropletSurface() }
+
             activeConstraints = [
-                backgroundView.leadingAnchor.constraint(equalTo: leadingAnchor),
-                backgroundView.trailingAnchor.constraint(equalTo: trailingAnchor),
+                backgroundView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: margin),
+                backgroundView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -margin),
                 backgroundView.topAnchor.constraint(equalTo: topAnchor),
                 // Include the off-screen hot zone so the full-width bar covers
                 // the bottommost display pixel instead of leaving a hairline.
-                backgroundView.bottomAnchor.constraint(equalTo: bottomAnchor),
+                isDroplet
+                    ? backgroundView.heightAnchor.constraint(equalToConstant: taskbarHeight)
+                    : backgroundView.bottomAnchor.constraint(equalTo: bottomAnchor),
 
                 contentStackView.topAnchor.constraint(equalTo: topAnchor),
                 contentStackView.heightAnchor.constraint(equalToConstant: taskbarHeight),
@@ -201,12 +211,12 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
             if settings.barAlignment == .center {
                 activeConstraints.append(contentStackView.centerXAnchor.constraint(equalTo: centerXAnchor))
-                contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 8).isActive = true
-                contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -8).isActive = true
+                contentStackView.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor, constant: 8 + margin).isActive = true
+                contentStackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -8 - margin).isActive = true
             } else {
                 activeConstraints.append(contentsOf: [
-                    contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
-                    contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
+                    contentStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8 + margin),
+                    contentStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8 - margin),
                 ])
             }
         }
@@ -236,7 +246,35 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         return sorted[index].view
     }
 
+    private func addDropletSurface() {
+        let surface = DropletSurfaceView()
+        surface.identifier = NSUserInterfaceItemIdentifier("dropletSurface")
+        surface.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(surface, positioned: .above, relativeTo: backgroundView)
+        NSLayoutConstraint.activate([
+            surface.leadingAnchor.constraint(equalTo: backgroundView.leadingAnchor),
+            surface.trailingAnchor.constraint(equalTo: backgroundView.trailingAnchor),
+            surface.topAnchor.constraint(equalTo: backgroundView.topAnchor),
+            surface.bottomAnchor.constraint(equalTo: backgroundView.bottomAnchor),
+        ])
+        dropletView = surface
+    }
+
     private func applyTheme() {
+        if let surface = dropletView as? DropletSurfaceView {
+            backgroundView.isHidden = true
+            switch settings.backgroundTheme {
+            case .system: appearance = nil
+            case .dark: appearance = NSAppearance(named: .darkAqua)
+            case .light: appearance = NSAppearance(named: .aqua)
+            case .custom: appearance = ThemeManager.appearance(for: settings.customBackgroundColor)
+            }
+            surface.customTint = settings.backgroundTheme == .custom ? settings.customBackgroundColor : nil
+            // Reduce Transparency: an opaque bar, as the other styles do.
+            surface.isOpaqueFallback = !settings.translucentBar
+            surface.updateFill()
+            return
+        }
         ThemeManager.apply(
             to: backgroundView,
             solidView: &solidBackgroundView,

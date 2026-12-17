@@ -242,7 +242,8 @@ final class SettingsWindowController {
         let styleSelect = NSPopUpButton()
         styleSelect.addItem(withTitle: L10n.taskbar)
         styleSelect.addItem(withTitle: L10n.dock)
-        styleSelect.selectItem(at: settings.style == .taskbar ? 0 : 1)
+        styleSelect.addItem(withTitle: L10n.droplet)
+        styleSelect.selectItem(at: Self.styles.firstIndex(of: settings.style) ?? 0)
         styleSelect.target = self
         styleSelect.action = #selector(styleChanged(_:))
         labeled(L10n.style, control: styleSelect)
@@ -430,8 +431,10 @@ final class SettingsWindowController {
         }
     }
 
+    private static let styles: [TaskbarSettings.TaskbarStyle] = [.taskbar, .dock, .droplet]
+
     @objc private func styleChanged(_ sender: NSPopUpButton) {
-        settings.style = sender.indexOfSelectedItem == 0 ? .taskbar : .dock
+        settings.style = Self.styles[sender.indexOfSelectedItem]
     }
 
     @objc private func languageChanged(_ sender: NSPopUpButton) {

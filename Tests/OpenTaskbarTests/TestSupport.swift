@@ -30,12 +30,13 @@ func makeGroup(
     windows: [WindowInfo] = [],
     isLaunching: Bool = false,
     insertionOrder: Int = 0,
-    runningApplication: NSRunningApplication? = nil
+    runningApplication: NSRunningApplication? = nil,
+    icon: NSImage = NSImage()
 ) -> AppGroup {
     AppGroup(
         bundleIdentifier: bundleID,
         localizedName: bundleID,
-        icon: NSImage(),
+        icon: icon,
         runningApplication: runningApplication,
         windows: windows,
         isActive: false,

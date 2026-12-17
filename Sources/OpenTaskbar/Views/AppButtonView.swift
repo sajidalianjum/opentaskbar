@@ -6,7 +6,7 @@ final class AppButtonView: NSView {
     private var appGroup: AppGroup
     private var showName: Bool
 
-    private var iconView: NSImageView!
+    private(set) var iconView: NSImageView!
     private var nameLabel: NSTextField?
     private var activeIndicator: NSView!
     private var hoverOverlay: NSView!
@@ -285,6 +285,13 @@ final class AppButtonView: NSView {
         let newlyUnminimized = oldMinIDs.subtracting(newMinIDs)
 
         appGroup = newGroup
+
+        // A pinned button outlives quits and relaunches; a new process may bring a new icon.
+        // Pinned icons are a new NSImage on every refresh, so compare processes, not images.
+        if oldGroup.runningApplication != newGroup.runningApplication {
+            let iconSize = CGFloat(TaskbarSettings.shared.iconSize)
+            iconView.image = newGroup.icon.resized(to: NSSize(width: iconSize, height: iconSize))
+        }
 
         if !wasLaunching && isNowLaunching {
             didAnimateEntry = false

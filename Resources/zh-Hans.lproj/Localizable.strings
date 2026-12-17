@@ -70,6 +70,7 @@
 "settings.style" = "样式";
 "settings.taskbar" = "任务栏";
 "settings.dock" = "Dock";
+"settings.droplet" = "水滴";
 "settings.barAlignment" = "任务栏对齐方式";
 "settings.left" = "左";
 "settings.center" = "居中";

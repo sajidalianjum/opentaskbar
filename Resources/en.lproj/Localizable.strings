@@ -71,6 +71,7 @@
 "settings.style" = "Style";
 "settings.taskbar" = "Taskbar";
 "settings.dock" = "Dock";
+"settings.droplet" = "Droplet";
 "settings.barAlignment" = "Bar Alignment";
 "settings.left" = "Left";
 "settings.center" = "Center";

@@ -41,7 +41,7 @@ final class TaskbarPanel: NSPanel {
     init(screen: NSScreen, windowManager: WindowManager) {
         self.windowManager = windowManager
         let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(TaskbarSettings.shared.iconSize))
-        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: TaskbarSettings.shared.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: screen))
+        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: TaskbarSettings.shared.style != .taskbar, hotZoneSlop: Self.hotZoneSlop(for: screen))
 
         super.init(
             contentRect: rect,
@@ -101,7 +101,7 @@ final class TaskbarPanel: NSPanel {
 
     func updateFrame(for screen: NSScreen) {
         let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(settings.iconSize))
-        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: settings.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: screen))
+        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: settings.style != .taskbar, hotZoneSlop: Self.hotZoneSlop(for: screen))
         setFrame(rect, display: true, animate: true)
     }
 
@@ -163,7 +163,7 @@ final class TaskbarPanel: NSPanel {
         guard let targetScreen = screen ?? NSScreen.main else {
             return frameRect
         }
-        return ScreenGeometry.taskbarRect(for: targetScreen, height: height, isDockStyle: settings.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: targetScreen))
+        return ScreenGeometry.taskbarRect(for: targetScreen, height: height, isDockStyle: settings.style != .taskbar, hotZoneSlop: Self.hotZoneSlop(for: targetScreen))
     }
 
     override var canBecomeKey: Bool { false }

@@ -653,7 +653,7 @@ final class WindowManager {
 
     private func taskbarTop(for screen: NSScreen) -> CGFloat {
         let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(TaskbarSettings.shared.iconSize))
-        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: TaskbarSettings.shared.style == .dock)
+        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: TaskbarSettings.shared.style != .taskbar)
         return rect.maxY
     }
 

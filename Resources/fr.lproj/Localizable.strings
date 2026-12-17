@@ -68,6 +68,7 @@
 "settings.style" = "Style";
 "settings.taskbar" = "Barre des tâches";
 "settings.dock" = "Dock";
+"settings.droplet" = "Goutte d'eau";
 "settings.barAlignment" = "Alignement de la barre";
 "settings.left" = "Gauche";
 "settings.center" = "Centre";

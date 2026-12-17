@@ -37,6 +37,10 @@ final class TaskbarPanel: NSPanel {
     private let settings = TaskbarSettings.shared
     private var contentView_: TaskbarContentView?
     private var hiddenForFullscreen: Bool = false
+    private var syncedFullscreenSpaces: [UInt64]?
+    private var syncedHideOnFullscreen: Bool?
+    // The fullscreen Space this panel is temporarily shown on (bottom-edge reveal), if any.
+    private(set) var revealedSpace: UInt64?
 
     init(screen: NSScreen, windowManager: WindowManager) {
         self.windowManager = windowManager
@@ -97,30 +101,63 @@ final class TaskbarPanel: NSPanel {
     @objc private func settingsChanged() {
         guard let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }) else { return }
         updateFrame(for: screen)
+        syncSpaces()
     }
 
     func updateFrame(for screen: NSScreen) {
+        setFrame(normalFrame(for: screen), display: true, animate: true)
+    }
+
+    private func normalFrame(for screen: NSScreen) -> NSRect {
         let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(settings.iconSize))
-        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: settings.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: screen))
-        setFrame(rect, display: true, animate: true)
+        return ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: settings.style == .dock, hotZoneSlop: Self.hotZoneSlop(for: screen))
+    }
+
+    // Slide up on the current fullscreen Space. Adding a window to the *active* Space takes effect
+    // immediately (unlike other Spaces), so the panel can join it on demand.
+    func reveal(in space: UInt64, on screen: NSScreen) {
+        guard revealedSpace == nil else { return }
+        revealedSpace = space
+        let target = normalFrame(for: screen)
+        setFrame(target.offsetBy(dx: 0, dy: -target.height), display: false)
+        SpaceMembership.setPresence(true, windowNumber: windowNumber, spaces: [space])
+        setFrame(target, display: true, animate: settings.animationsEnabled)
+    }
+
+    // Slide back down, then leave the fullscreen Space and return to the normal frame.
+    func conceal(on screen: NSScreen) {
+        guard let space = revealedSpace else { return }
+        let target = normalFrame(for: screen)
+        setFrame(target.offsetBy(dx: 0, dy: -target.height), display: true, animate: settings.animationsEnabled)
+        SpaceMembership.setPresence(false, windowNumber: windowNumber, spaces: [space])
+        revealedSpace = nil
+        setFrame(target, display: false)
+    }
+
+    // Polled: a fullscreen Space must lose the panel before the user swipes back into it.
+    func syncSpaces() {
+        guard SpaceMembership.isAvailable,
+              let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }),
+              let fullscreen = SpaceMembership.spaces(for: screen)?.fullscreen
+        else { return }
+        let hide = settings.hideOnFullscreen
+        // Removal repeats every tick, as in the spike that proved this approach; re-adding runs once.
+        guard hide || fullscreen != syncedFullscreenSpaces || hide != syncedHideOnFullscreen else { return }
+        syncedFullscreenSpaces = fullscreen
+        syncedHideOnFullscreen = hide
+        SpaceMembership.setPresence(!hide, windowNumber: windowNumber, spaces: fullscreen.filter { $0 != revealedSpace })
     }
 
     func reloadContent() {
         contentView_?.reloadData()
     }
 
+    // Ordering a .canJoinAllSpaces panel out and back in during a Space transition pins it
+    // to that one Space, so hide by making it transparent and click-through instead.
     func setHiddenForFullscreen(_ hidden: Bool) {
         hiddenForFullscreen = hidden
-        if hidden {
-            if isVisible { orderOut(nil) }
-        } else {
-            if !isVisible { orderFront(nil) }
-        }
-    }
-
-    override func orderFront(_ sender: Any?) {
-        guard !hiddenForFullscreen else { return }
-        super.orderFront(sender)
+        alphaValue = hidden ? 0 : 1
+        ignoresMouseEvents = hidden
     }
 
     private var expectedPanelHeight: CGFloat {

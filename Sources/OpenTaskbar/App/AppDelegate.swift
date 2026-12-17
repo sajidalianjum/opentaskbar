@@ -2,6 +2,7 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var taskbarPanels: [CGDirectDisplayID: TaskbarPanel] = [:]
+    private var spaceSyncTimer: Timer?
     private let windowManager = WindowManager()
     private let dockManager = DockManager()
     private let crashGuard: CrashGuard
@@ -124,10 +125,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.updatePanelVisibility(fullscreenScreens: screens)
         }
 
+        if SpaceMembership.isAvailable {
+            spaceSyncTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+                self?.taskbarPanels.values.forEach { $0.syncSpaces() }
+            }
+            spaceSyncTimer?.tolerance = 0.05
+        }
+
         for screen in NSScreen.screens {
             let panel = TaskbarPanel(screen: screen, windowManager: windowManager)
             taskbarPanels[screen.displayID] = panel
             panel.orderFront(nil)
+            panel.syncSpaces()
         }
 
         NotificationCenter.default.addObserver(
@@ -155,6 +164,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let panel = TaskbarPanel(screen: screen, windowManager: windowManager)
             taskbarPanels[screen.displayID] = panel
             panel.orderFront(nil)
+            panel.syncSpaces()
         }
 
         for id in existingIDs.subtracting(currentIDs) {

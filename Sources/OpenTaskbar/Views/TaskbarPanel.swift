@@ -37,6 +37,8 @@ final class TaskbarPanel: NSPanel {
     private let settings = TaskbarSettings.shared
     private var contentView_: TaskbarContentView?
     private var hiddenForFullscreen: Bool = false
+    private var syncedFullscreenSpaces: [UInt64]?
+    private var syncedHideOnFullscreen: Bool?
 
     init(screen: NSScreen, windowManager: WindowManager) {
         self.windowManager = windowManager
@@ -97,6 +99,7 @@ final class TaskbarPanel: NSPanel {
     @objc private func settingsChanged() {
         guard let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }) else { return }
         updateFrame(for: screen)
+        syncSpaces()
     }
 
     func updateFrame(for screen: NSScreen) {
@@ -105,22 +108,30 @@ final class TaskbarPanel: NSPanel {
         setFrame(rect, display: true, animate: true)
     }
 
+    // Polled: a fullscreen Space must lose the panel before the user swipes back into it.
+    func syncSpaces() {
+        guard SpaceMembership.isAvailable,
+              let screen = NSScreen.screens.first(where: { NSIntersectsRect($0.frame, frame) }),
+              let fullscreen = SpaceMembership.spaces(for: screen)?.fullscreen
+        else { return }
+        let hide = settings.hideOnFullscreen
+        // Removal repeats every tick, as in the spike that proved this approach; re-adding runs once.
+        guard hide || fullscreen != syncedFullscreenSpaces || hide != syncedHideOnFullscreen else { return }
+        syncedFullscreenSpaces = fullscreen
+        syncedHideOnFullscreen = hide
+        SpaceMembership.setPresence(!hide, windowNumber: windowNumber, spaces: fullscreen)
+    }
+
     func reloadContent() {
         contentView_?.reloadData()
     }
 
+    // Ordering a .canJoinAllSpaces panel out and back in during a Space transition pins it
+    // to that one Space, so hide by making it transparent and click-through instead.
     func setHiddenForFullscreen(_ hidden: Bool) {
         hiddenForFullscreen = hidden
-        if hidden {
-            if isVisible { orderOut(nil) }
-        } else {
-            if !isVisible { orderFront(nil) }
-        }
-    }
-
-    override func orderFront(_ sender: Any?) {
-        guard !hiddenForFullscreen else { return }
-        super.orderFront(sender)
+        alphaValue = hidden ? 0 : 1
+        ignoresMouseEvents = hidden
     }
 
     private var expectedPanelHeight: CGFloat {

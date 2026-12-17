@@ -286,7 +286,8 @@ final class WindowManager {
     }
 
     private func pollWindows() {
-        let cgWindows = CGWindowExtensions.eligibleWindows()
+        // Windows on other Spaces count too: the taskbar lists every Space's windows, like the Dock.
+        let cgWindows = CGWindowExtensions.eligibleWindows() + CGWindowExtensions.otherSpaceWindows()
         let cgPIDs = Set(cgWindows.map(\.pid))
         let groups = appGroups
         let trackedPIDs = Set(groups.compactMap { $0.runningApplication?.processIdentifier })
@@ -389,7 +390,7 @@ final class WindowManager {
         cleanupExpiredLaunches()
 
         let runningApps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
-        let cgWindows = CGWindowExtensions.eligibleWindows()
+        let cgWindows = CGWindowExtensions.eligibleWindows() + CGWindowExtensions.otherSpaceWindows()
         log.log("refreshAppGroups: appGroups=\(appGroups.count) runningApps=\(runningApps.count) cgWindows=\(cgWindows.count)")
 
         let chromePids = runningApps.filter { $0.bundleIdentifier?.contains("chrome") == true || $0.bundleIdentifier?.contains("Chrom") == true }.map { "\($0.processIdentifier):\($0.bundleIdentifier ?? "?")" }
@@ -831,14 +832,18 @@ final class WindowManager {
         var screens: [NSScreen] = []
         var ids = Set<CGDirectDisplayID>()
 
-        for screen in screensWithCoveringWindows() {
+        // The panel is removed from native fullscreen Spaces (SpaceMembership), so it is simply absent there;
+        // only borderless "fake fullscreen" windows on a desktop Space still need hiding.
+        let nativeSpaces = SpaceMembership.isAvailable
+        for screen in screensWithCoveringWindows()
+            where !(nativeSpaces && SpaceMembership.spaces(for: screen)?.isFullscreenActive == true) {
             let id = screen.displayID
             if ids.insert(id).inserted {
                 screens.append(screen)
             }
         }
 
-        for group in appGroups {
+        for group in appGroups where !nativeSpaces {
             for window in group.windows where !window.isMinimized && window.isFullscreen {
                 guard let screen = screenContaining(frame: window.frame) else { continue }
                 let id = screen.displayID
@@ -848,7 +853,7 @@ final class WindowManager {
             }
         }
 
-        if let frontApp = NSWorkspace.shared.frontmostApplication {
+        if let frontApp = NSWorkspace.shared.frontmostApplication, !nativeSpaces {
             for screen in screensWithAXFullscreen(app: frontApp) {
                 let id = screen.displayID
                 if ids.insert(id).inserted {

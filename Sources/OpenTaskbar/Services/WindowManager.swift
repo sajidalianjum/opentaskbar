@@ -831,14 +831,18 @@ final class WindowManager {
         var screens: [NSScreen] = []
         var ids = Set<CGDirectDisplayID>()
 
-        for screen in screensWithCoveringWindows() {
+        // The panel is removed from native fullscreen Spaces (SpaceMembership), so it is simply absent there;
+        // only borderless "fake fullscreen" windows on a desktop Space still need hiding.
+        let nativeSpaces = SpaceMembership.isAvailable
+        for screen in screensWithCoveringWindows()
+            where !(nativeSpaces && SpaceMembership.spaces(for: screen)?.isFullscreenActive == true) {
             let id = screen.displayID
             if ids.insert(id).inserted {
                 screens.append(screen)
             }
         }
 
-        for group in appGroups {
+        for group in appGroups where !nativeSpaces {
             for window in group.windows where !window.isMinimized && window.isFullscreen {
                 guard let screen = screenContaining(frame: window.frame) else { continue }
                 let id = screen.displayID
@@ -848,7 +852,7 @@ final class WindowManager {
             }
         }
 
-        if let frontApp = NSWorkspace.shared.frontmostApplication {
+        if let frontApp = NSWorkspace.shared.frontmostApplication, !nativeSpaces {
             for screen in screensWithAXFullscreen(app: frontApp) {
                 let id = screen.displayID
                 if ids.insert(id).inserted {

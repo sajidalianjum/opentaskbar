@@ -90,6 +90,7 @@
 "settings.minimizeOnActiveAppClick" = "Fenster beim Klick auf aktive App minimieren oder durchwechseln";
 "settings.showAppNames" = "App-Namen anzeigen";
 "settings.showSpotlightButton" = "Spotlight-Taste anzeigen";
+"settings.showAppsButton" = "Apps-Taste anzeigen";
 "settings.hideOnFullscreen" = "Taskleiste im Vollbildmodus ausblenden";
 "settings.quitAppsWhenWindowsClose" = "Apps beenden, wenn alle Fenster geschlossen werden";
 "settings.keepZoomedWindowsAboveTaskbar" = "Vergrößerte Fenster über der Taskleiste halten";

@@ -62,7 +62,7 @@ OpenTaskbar/
 │   ├── Models/
 │   │   ├── WindowInfo.swift        # CGWindowID, pid, title, frame, minimized, fullscreen, layer, alpha, ownerName, isValid (Hashable)
 │   │   ├── AppGroup.swift          # Bundle grouping: windows[WindowInfo], icon, active state, insertionOrder, isRunning, isPinned, hasMultipleWindows (Hashable)
-│   │   └── TaskbarSettings.swift   # Singleton, @Published + NotificationCenter, UserDefaults persistence (style, barAlignment, barSpacing, iconSize, showStartButton, showAppNames, showThumbnails, showOnAllScreens, backgroundTheme, constrainZoomedWindows, hideOnFullscreen, quitOnLastWindowClose, launchAtLogin, animationsEnabled, hoverDelay, customBackgroundColor, pinnedBundleIdentifiers, neverQuitBundleIdentifiers, showRunningAppsWithoutWindows, language)
+│   │   └── TaskbarSettings.swift   # Singleton, @Published + NotificationCenter, UserDefaults persistence (style, barAlignment, barSpacing, iconSize, showStartButton, showAppsButton, showAppNames, showThumbnails, showOnAllScreens, backgroundTheme, constrainZoomedWindows, hideOnFullscreen, quitOnLastWindowClose, launchAtLogin, animationsEnabled, hoverDelay, customBackgroundColor, pinnedBundleIdentifiers, neverQuitBundleIdentifiers, showRunningAppsWithoutWindows, language)
 │   ├── Services/
 │   │   ├── WindowManager.swift     # Central orchestrator: app groups, polling (0.5s), activate/cycle apps, context menus, drag-to-reorder, pin/unpin, focus tracking, MenuItemActions singleton
 │   │   ├── WindowGroupingEngine.swift # Pure window-grouping logic (merge/dedup, sort, closed-app eligibility, resurrection filter, insertion-order TTL, launch grace, zoomed-window math, miss tracker) — unit tested

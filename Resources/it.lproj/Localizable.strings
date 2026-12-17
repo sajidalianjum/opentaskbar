@@ -90,6 +90,7 @@
 "settings.minimizeOnActiveAppClick" = "Riduci o scorri le finestre facendo clic sull'app attiva";
 "settings.showAppNames" = "Mostra nomi delle app";
 "settings.showSpotlightButton" = "Mostra pulsante Spotlight";
+"settings.showAppsButton" = "Mostra pulsante App";
 "settings.hideOnFullscreen" = "Nascondi la barra delle applicazioni a schermo intero";
 "settings.quitAppsWhenWindowsClose" = "Esci dalle app quando tutte le finestre sono chiuse";
 "settings.keepZoomedWindowsAboveTaskbar" = "Mantieni le finestre ingrandite sopra la barra delle applicazioni";

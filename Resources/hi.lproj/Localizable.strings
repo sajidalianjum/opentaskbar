@@ -92,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "सक्रिय ऐप पर क्लिक करने पर विंडो मिनिमाइज़ या साइकल करें";
 "settings.showAppNames" = "ऐप के नाम दिखाएँ";
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";
+"settings.showAppsButton" = "ऐप्स बटन दिखाएँ";
 "settings.hideOnFullscreen" = "फ़ुलस्क्रीन पर टास्कबार छिपाएँ";
 "settings.quitAppsWhenWindowsClose" = "सभी विंडो बंद होने पर ऐप्स से बाहर निकलें";
 "settings.keepZoomedWindowsAboveTaskbar" = "ज़ूम की गई विंडो को टास्कबार के ऊपर रखें";

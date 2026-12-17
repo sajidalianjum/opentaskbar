@@ -90,6 +90,7 @@
 "settings.minimizeOnActiveAppClick" = "Minimizar o alternar ventanas al hacer clic en la app activa";
 "settings.showAppNames" = "Mostrar nombres de apps";
 "settings.showSpotlightButton" = "Mostrar botón de Spotlight";
+"settings.showAppsButton" = "Mostrar botón de Aplicaciones";
 "settings.hideOnFullscreen" = "Ocultar la barra de tareas en pantalla completa";
 "settings.quitAppsWhenWindowsClose" = "Salir de las apps al cerrar todas las ventanas";
 "settings.keepZoomedWindowsAboveTaskbar" = "Mantener las ventanas ampliadas sobre la barra de tareas";

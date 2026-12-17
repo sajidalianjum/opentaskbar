@@ -59,6 +59,10 @@ final class TaskbarSettings {
         didSet { UserDefaults.standard.set(showStartButton, forKey: "showStartButton"); postChange() }
     }
 
+    @Published var showAppsButton: Bool {
+        didSet { UserDefaults.standard.set(showAppsButton, forKey: "showAppsButton"); postChange() }
+    }
+
         @Published var backgroundTheme: BackgroundTheme {
             didSet {
                 UserDefaults.standard.set(backgroundTheme.rawValue, forKey: "backgroundTheme")
@@ -208,6 +212,7 @@ final class TaskbarSettings {
         self.showThumbnails = defaults.object(forKey: "showThumbnails") as? Bool ?? false
         self.minimizeOnActiveAppClick = defaults.object(forKey: "minimizeOnActiveAppClick") as? Bool ?? true
         self.showStartButton = defaults.object(forKey: "showStartButton") as? Bool ?? true
+        self.showAppsButton = defaults.object(forKey: "showAppsButton") as? Bool ?? true
         self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? false
         self.showOnAllScreens = defaults.object(forKey: "showOnAllScreens") as? Bool ?? true
         self.barAlignment = BarAlignment(rawValue: defaults.string(forKey: "barAlignment") ?? "") ?? .center

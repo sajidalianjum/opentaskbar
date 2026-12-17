@@ -93,6 +93,7 @@
 "settings.minimizeOnActiveAppClick" = "Minimize or Cycle Windows on Active App Click";
 "settings.showAppNames" = "Show App Names";
 "settings.showSpotlightButton" = "Show Spotlight Button";
+"settings.showAppsButton" = "Show Apps Button";
 "settings.hideOnFullscreen" = "Hide Taskbar on Fullscreen";
 "settings.quitAppsWhenWindowsClose" = "Quit Apps When All Windows Close";
 "settings.keepZoomedWindowsAboveTaskbar" = "Keep Zoomed Windows Above Taskbar";

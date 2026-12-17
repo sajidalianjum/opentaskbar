@@ -100,6 +100,7 @@ enum L10n {
         case settingsMinimizeOnActiveAppClick = "settings.minimizeOnActiveAppClick"
         case settingsShowAppNames = "settings.showAppNames"
         case settingsShowSpotlightButton = "settings.showSpotlightButton"
+        case settingsShowAppsButton = "settings.showAppsButton"
         case settingsHideOnFullscreen = "settings.hideOnFullscreen"
         case settingsQuitAppsWhenWindowsClose = "settings.quitAppsWhenWindowsClose"
         case settingsKeepZoomedWindowsAboveTaskbar = "settings.keepZoomedWindowsAboveTaskbar"
@@ -536,6 +537,10 @@ enum L10n {
 
     static var showSpotlightButton: String {
         text(.settingsShowSpotlightButton, fallback: "Show Spotlight Button")
+    }
+
+    static var showAppsButton: String {
+        text(.settingsShowAppsButton, fallback: "Show Apps Button")
     }
 
     static var hideOnFullscreen: String {

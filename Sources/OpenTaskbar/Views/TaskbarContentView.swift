@@ -85,7 +85,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         appsButton.target = self
         appsButton.action = #selector(appsClicked(_:))
         appsButton.toolTip = L10n.appsTooltip
-        appsButton.isHidden = !settings.showStartButton
+        appsButton.isHidden = !settings.showAppsButton
 
         startMenuButton = StartMenuButton()
         startMenuButton.target = self
@@ -98,7 +98,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         startSeparator.layer?.backgroundColor = NSColor(red: 66/255, green: 97/255, blue: 123/255, alpha: 0.9).cgColor
         startSeparator.setContentHuggingPriority(.required, for: .horizontal)
         startSeparator.setContentCompressionResistancePriority(.required, for: .horizontal)
-        startSeparator.isHidden = !settings.showStartButton
+        startSeparator.isHidden = !(settings.showStartButton || settings.showAppsButton)
 
         appsButton.translatesAutoresizingMaskIntoConstraints = false
         startMenuButton.translatesAutoresizingMaskIntoConstraints = false
@@ -361,20 +361,16 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         }
 
         let showStart = settings.showStartButton
-        appsButton?.isHidden = !showStart
+        appsButton?.isHidden = !settings.showAppsButton
         startMenuButton?.isHidden = !showStart
-        startSeparator?.isHidden = !showStart
+        startSeparator?.isHidden = !(showStart || settings.showAppsButton)
     }
 
     private func computeAvailableWidthForAppStack() -> CGFloat {
         let totalWidth = bounds.width > 0 ? bounds.width : (window?.screen?.frame.width ?? NSScreen.main?.frame.width ?? 800)
         let horizontalPadding: CGFloat = 16
-        let startSectionWidth: CGFloat
-        if settings.showStartButton {
-            startSectionWidth = 36 + 8 + 36 + 1 + 16
-        } else {
-            startSectionWidth = 0
-        }
+        let buttonCount = [settings.showAppsButton, settings.showStartButton].filter { $0 }.count
+        let startSectionWidth: CGFloat = buttonCount == 0 ? 0 : CGFloat(buttonCount) * (36 + 8) + 1 + 8
         return max(100, totalWidth - horizontalPadding - startSectionWidth)
     }
 

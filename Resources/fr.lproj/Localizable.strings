@@ -90,6 +90,7 @@
 "settings.minimizeOnActiveAppClick" = "Réduire ou faire défiler les fenêtres en cliquant sur l'app active";
 "settings.showAppNames" = "Afficher les noms des apps";
 "settings.showSpotlightButton" = "Afficher le bouton Spotlight";
+"settings.showAppsButton" = "Afficher le bouton Applications";
 "settings.hideOnFullscreen" = "Masquer la barre des tâches en plein écran";
 "settings.quitAppsWhenWindowsClose" = "Quitter les apps lorsque toutes les fenêtres sont fermées";
 "settings.keepZoomedWindowsAboveTaskbar" = "Garder les fenêtres agrandies au-dessus de la barre des tâches";

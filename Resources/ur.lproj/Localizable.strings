@@ -92,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "فعال ایپ پر کلک کرنے پر ونڈوز کو منیمائز یا سائیکل کریں";
 "settings.showAppNames" = "ایپ کے نام دکھائیں";
 "settings.showSpotlightButton" = "Spotlight بٹن دکھائیں";
+"settings.showAppsButton" = "ایپس بٹن دکھائیں";
 "settings.hideOnFullscreen" = "فل اسکرین پر ٹاسک بار چھپائیں";
 "settings.quitAppsWhenWindowsClose" = "تمام ونڈوز بند ہونے پر ایپس بند کریں";
 "settings.keepZoomedWindowsAboveTaskbar" = "زوم کی گئی ونڈوز کو ٹاسک بار کے اوپر رکھیں";

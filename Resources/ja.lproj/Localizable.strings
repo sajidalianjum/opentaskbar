@@ -92,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "アクティブなアプリのクリックでウィンドウを最小化または切り替え";
 "settings.showAppNames" = "アプリ名を表示";
 "settings.showSpotlightButton" = "Spotlightボタンを表示";
+"settings.showAppsButton" = "アプリボタンを表示";
 "settings.hideOnFullscreen" = "フルスクリーン時にタスクバーを隠す";
 "settings.quitAppsWhenWindowsClose" = "すべてのウインドウを閉じたときにアプリを終了";
 "settings.keepZoomedWindowsAboveTaskbar" = "拡大したウインドウをタスクバーの上に表示";

@@ -89,11 +89,11 @@
 "settings.enableAnimations" = "اینیمیشنز فعال کریں";
 "settings.showWindowThumbnails" = "ہوور کرنے پر ونڈو کے تھمب نیلز دکھائیں";
 "settings.minimizeOnActiveAppClick" = "فعال ایپ پر کلک کرنے پر ونڈوز کو منیمائز یا سائیکل کریں";
-"settings.showAppNames" = "ایپ کے نام دکھائیں";
+"settings.showAppNames" = "ونڈوز کے عنوانات دکھائیں";
 "settings.showSpotlightButton" = "Spotlight بٹن دکھائیں";
 "settings.hideOnFullscreen" = "فل اسکرین پر ٹاسک بار چھپائیں";
 "settings.quitAppsWhenWindowsClose" = "تمام ونڈوز بند ہونے پر ایپس بند کریں";
-"settings.keepZoomedWindowsAboveTaskbar" = "زوم کی گئی ونڈوز کو ٹاسک بار کے اوپر رکھیں";
+"settings.keepZoomedWindowsAboveTaskbar" = "ونڈوز کو ٹاسک بار کے اوپر رکھیں";
 "settings.showRunningAppsWithoutWindows" = "بغیر ونڈوز کے چلنے والی ایپس دکھائیں";
 "settings.resetDefaults" = "ڈیفالٹس پر ری سیٹ کریں";
 "settings.language" = "زبان";

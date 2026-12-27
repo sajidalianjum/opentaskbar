@@ -526,7 +526,7 @@ enum L10n {
     }
 
     static var showAppNames: String {
-        text(.settingsShowAppNames, fallback: "Show App Names")
+        text(.settingsShowAppNames, fallback: "Show Window Titles")
     }
 
     static var showSpotlightButton: String {
@@ -542,7 +542,7 @@ enum L10n {
     }
 
     static var keepZoomedWindowsAboveTaskbar: String {
-        text(.settingsKeepZoomedWindowsAboveTaskbar, fallback: "Keep Zoomed Windows Above Taskbar")
+        text(.settingsKeepZoomedWindowsAboveTaskbar, fallback: "Keep Windows Above Taskbar")
     }
 
     static var showRunningAppsWithoutWindows: String {

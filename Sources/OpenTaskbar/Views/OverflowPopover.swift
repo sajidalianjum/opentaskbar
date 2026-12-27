@@ -9,6 +9,7 @@ final class OverflowPopover: NSWindow {
     private let visualEffect: NSVisualEffectView
     private var solidBackgroundView: NSView?
     private let stackView: NSStackView
+    private let scrollView: NSScrollView
 
     static let rowHeight: CGFloat = 36
     static let popoverWidth: CGFloat = 240
@@ -20,6 +21,7 @@ final class OverflowPopover: NSWindow {
 
     init() {
         visualEffect = NSVisualEffectView()
+        scrollView = NSScrollView()
         stackView = NSStackView()
         stackView.orientation = .vertical
         stackView.alignment = .leading
@@ -49,21 +51,25 @@ final class OverflowPopover: NSWindow {
         visualEffect.state = .active
         visualEffect.translatesAutoresizingMaskIntoConstraints = false
 
-        stackView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.drawsBackground = false
+        scrollView.hasVerticalScroller = true
+        scrollView.autohidesScrollers = true
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.documentView = stackView
 
         contentView!.addSubview(visualEffect)
-        contentView!.addSubview(stackView)
 
         let trackingView = PopoverTrackingView()
         trackingView.popover = self
         trackingView.translatesAutoresizingMaskIntoConstraints = false
         contentView!.addSubview(trackingView)
+        contentView!.addSubview(scrollView)
 
         NSLayoutConstraint.activate([
-            stackView.leadingAnchor.constraint(equalTo: contentView!.leadingAnchor, constant: Self.padding),
-            stackView.trailingAnchor.constraint(equalTo: contentView!.trailingAnchor, constant: -Self.padding),
-            stackView.topAnchor.constraint(equalTo: contentView!.topAnchor, constant: Self.padding),
-            stackView.bottomAnchor.constraint(equalTo: contentView!.bottomAnchor, constant: -Self.padding),
+            scrollView.leadingAnchor.constraint(equalTo: contentView!.leadingAnchor, constant: Self.padding),
+            scrollView.trailingAnchor.constraint(equalTo: contentView!.trailingAnchor, constant: -Self.padding),
+            scrollView.topAnchor.constraint(equalTo: contentView!.topAnchor, constant: Self.padding),
+            scrollView.bottomAnchor.constraint(equalTo: contentView!.bottomAnchor, constant: -Self.padding),
 
             visualEffect.leadingAnchor.constraint(equalTo: contentView!.leadingAnchor),
             visualEffect.trailingAnchor.constraint(equalTo: contentView!.trailingAnchor),
@@ -87,9 +93,7 @@ final class OverflowPopover: NSWindow {
         appRows.removeAll()
 
         let visibleCount = min(groups.count, Self.maxVisibleRows)
-        let hasOverflow = groups.count > Self.maxVisibleRows
-
-        for i in 0..<visibleCount {
+        for i in groups.indices {
             let group = groups[i]
             let row = OverflowRowView(appGroup: group)
             let capturedIndex = i
@@ -106,25 +110,11 @@ final class OverflowPopover: NSWindow {
             ])
         }
 
-        if hasOverflow {
-            let overflowCount = groups.count - Self.maxVisibleRows
-            let moreLabel = NSTextField(labelWithString: L10n.moreOverflow(count: overflowCount))
-            moreLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
-            moreLabel.textColor = .secondaryLabelColor
-            moreLabel.alignment = .center
-            moreLabel.translatesAutoresizingMaskIntoConstraints = false
-            stackView.addArrangedSubview(moreLabel)
-            NSLayoutConstraint.activate([
-                moreLabel.leadingAnchor.constraint(equalTo: stackView.leadingAnchor),
-                moreLabel.trailingAnchor.constraint(equalTo: stackView.trailingAnchor),
-                moreLabel.heightAnchor.constraint(equalToConstant: 20),
-            ])
-        }
-
-        let rowCount = min(groups.count, Self.maxVisibleRows) + (hasOverflow ? 1 : 0)
-        let contentHeight = CGFloat(rowCount) * Self.rowHeight
-            + CGFloat(max(rowCount - 1, 0)) * stackView.spacing
-            + Self.padding * 2
+        let fullHeight = CGFloat(groups.count) * Self.rowHeight
+            + CGFloat(max(groups.count - 1, 0)) * stackView.spacing
+        let visibleHeight = CGFloat(visibleCount) * Self.rowHeight
+            + CGFloat(max(visibleCount - 1, 0)) * stackView.spacing
+        let contentHeight = min(visibleHeight + Self.padding * 2, screen.visibleFrame.height)
 
         let popoverX = anchorPoint.x - Self.popoverWidth / 2
         let popoverY = anchorPoint.y + Self.gapAboveButton
@@ -134,6 +124,10 @@ final class OverflowPopover: NSWindow {
         let clampedY = min(popoverY, screen.visibleFrame.maxY - contentHeight)
 
         setFrame(NSRect(x: clampedX, y: clampedY, width: Self.popoverWidth, height: contentHeight), display: true)
+        stackView.frame = NSRect(x: 0, y: 0, width: Self.popoverWidth - 2 * Self.padding, height: fullHeight)
+        contentView?.layoutSubtreeIfNeeded()
+        scrollView.contentView.scroll(to: NSPoint(x: 0, y: max(0, fullHeight - scrollView.contentSize.height)))
+        scrollView.reflectScrolledClipView(scrollView.contentView)
         orderFront(nil)
         invalidateShadow()
     }
@@ -242,7 +236,7 @@ private final class OverflowRowView: NSView {
         iconImageView = NSImageView(image: icon)
         iconImageView.imageScaling = .scaleProportionallyUpOrDown
 
-        nameLabel = NSTextField(labelWithString: appGroup.localizedName)
+        nameLabel = NSTextField(labelWithString: appGroup.taskbarTitle)
         nameLabel.font = NSFont.systemFont(ofSize: 12, weight: .medium)
         nameLabel.lineBreakMode = .byTruncatingTail
         nameLabel.maximumNumberOfLines = 1

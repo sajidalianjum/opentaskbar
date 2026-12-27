@@ -27,6 +27,12 @@ struct AppGroup: Hashable {
 
     var isLaunching: Bool = false
 
+    var taskbarTitle: String {
+        guard windows.count == 1 else { return localizedName }
+        let title = windows[0].title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return title.isEmpty ? localizedName : title
+    }
+
     func hash(into hasher: inout Hasher) {
         hasher.combine(bundleIdentifier)
     }

@@ -2,6 +2,55 @@ import Foundation
 import CoreGraphics
 
 enum WindowGroupingEngine {
+    struct TaskbarItem {
+        struct ID: Hashable {
+            let bundleIdentifier: String
+            let windowID: CGWindowID?
+        }
+
+        let groupIndex: Int
+        let group: AppGroup
+        let windowID: CGWindowID?
+
+        var id: ID {
+            ID(bundleIdentifier: group.bundleIdentifier, windowID: windowID)
+        }
+    }
+
+    static func taskbarItems(groups: [AppGroup], focusedWindowID: CGWindowID?) -> [TaskbarItem] {
+        groups.enumerated().flatMap { index, group -> [TaskbarItem] in
+            guard !group.windows.isEmpty else {
+                return [TaskbarItem(groupIndex: index, group: group, windowID: nil)]
+            }
+            return group.windows.sorted { $0.windowID < $1.windowID }.map { window in
+                var windowGroup = group
+                windowGroup.windows = [window]
+                windowGroup.isActive = group.isActive && window.windowID == focusedWindowID && !window.isMinimized
+                return TaskbarItem(groupIndex: index, group: windowGroup, windowID: window.windowID)
+            }
+        }
+    }
+
+    static func groupIndex(for bundleIdentifier: String, windowID: CGWindowID?, in groups: [AppGroup]) -> Int? {
+        groups.firstIndex { group in
+            guard group.bundleIdentifier == bundleIdentifier else { return false }
+            guard let windowID else { return group.windows.isEmpty }
+            return group.windows.contains { $0.windowID == windowID }
+        }
+    }
+
+    static func frameAboveTaskbar(_ frame: CGRect, screen: CGRect, taskbar: CGRect, minimumHeight: CGFloat = 100) -> CGRect? {
+        guard frame.intersects(taskbar), frame.intersects(screen),
+              frame.maxY > taskbar.minY + 1 else { return nil }
+        let bottom = taskbar.minY
+        guard bottom - screen.minY >= minimumHeight else { return nil }
+        let height = max(min(minimumHeight, frame.height), min(frame.height, bottom - frame.minY))
+        var result = frame
+        result.size.height = height
+        result.origin.y = min(frame.minY, bottom - height)
+        return result
+    }
+
     static func mergeWindows(axWindows: [WindowInfo], cgWindows: [WindowInfo]) -> [WindowInfo] {
         var result: [WindowInfo] = []
         var seenIDs = Set<CGWindowID>()

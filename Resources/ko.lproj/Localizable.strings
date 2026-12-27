@@ -89,11 +89,11 @@
 "settings.enableAnimations" = "애니메이션 활성화";
 "settings.showWindowThumbnails" = "마우스를 올리면 윈도우 축소판 표시";
 "settings.minimizeOnActiveAppClick" = "활성 앱 클릭 시 창 최소화 또는 순환";
-"settings.showAppNames" = "앱 이름 표시";
+"settings.showAppNames" = "윈도우 제목 표시";
 "settings.showSpotlightButton" = "Spotlight 버튼 표시";
 "settings.hideOnFullscreen" = "전체 화면에서 작업 표시줄 숨기기";
 "settings.quitAppsWhenWindowsClose" = "모든 윈도우가 닫히면 앱 종료";
-"settings.keepZoomedWindowsAboveTaskbar" = "확대된 윈도우를 작업 표시줄 위에 유지";
+"settings.keepZoomedWindowsAboveTaskbar" = "윈도우를 작업 표시줄 위에 유지";
 "settings.showRunningAppsWithoutWindows" = "윈도우가 없는 실행 중인 앱 표시";
 "settings.resetDefaults" = "기본값으로 재설정";
 "settings.language" = "언어";

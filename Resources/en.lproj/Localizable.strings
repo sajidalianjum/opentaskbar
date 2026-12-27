@@ -90,11 +90,11 @@
 "settings.enableAnimations" = "Enable Animations";
 "settings.showWindowThumbnails" = "Show Window Thumbnails on Hover";
 "settings.minimizeOnActiveAppClick" = "Minimize or Cycle Windows on Active App Click";
-"settings.showAppNames" = "Show App Names";
+"settings.showAppNames" = "Show Window Titles";
 "settings.showSpotlightButton" = "Show Spotlight Button";
 "settings.hideOnFullscreen" = "Hide Taskbar on Fullscreen";
 "settings.quitAppsWhenWindowsClose" = "Quit Apps When All Windows Close";
-"settings.keepZoomedWindowsAboveTaskbar" = "Keep Zoomed Windows Above Taskbar";
+"settings.keepZoomedWindowsAboveTaskbar" = "Keep Windows Above Taskbar";
 "settings.showRunningAppsWithoutWindows" = "Show Running Apps With No Windows";
 "settings.resetDefaults" = "Reset to Defaults";
 "settings.language" = "Language";

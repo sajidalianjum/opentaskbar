@@ -208,7 +208,7 @@ final class TaskbarSettings {
         self.showThumbnails = defaults.object(forKey: "showThumbnails") as? Bool ?? false
         self.minimizeOnActiveAppClick = defaults.object(forKey: "minimizeOnActiveAppClick") as? Bool ?? true
         self.showStartButton = defaults.object(forKey: "showStartButton") as? Bool ?? true
-        self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? false
+        self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? true
         self.showOnAllScreens = defaults.object(forKey: "showOnAllScreens") as? Bool ?? true
         self.barAlignment = BarAlignment(rawValue: defaults.string(forKey: "barAlignment") ?? "") ?? .center
         self.style = TaskbarStyle(rawValue: defaults.string(forKey: "style") ?? "") ?? .taskbar
@@ -221,7 +221,7 @@ final class TaskbarSettings {
         self.autoCheckForUpdates = defaults.object(forKey: "autoCheckForUpdates") as? Bool ?? true
         self.installUpdatesAutomatically = defaults.object(forKey: "installUpdatesAutomatically") as? Bool ?? false
         self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? false
-        self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? false
+        self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? true
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
         self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? false
         self.language = defaults.string(forKey: "language") ?? ""

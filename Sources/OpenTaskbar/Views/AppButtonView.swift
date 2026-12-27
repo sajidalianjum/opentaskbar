@@ -3,6 +3,8 @@ import AppKit
 final class AppButtonView: NSView {
     var index: Int
     let bundleIdentifier: String
+    let taskbarID: WindowGroupingEngine.TaskbarItem.ID
+    var windowID: CGWindowID? { taskbarID.windowID }
     private var appGroup: AppGroup
     private var showName: Bool
 
@@ -41,6 +43,7 @@ final class AppButtonView: NSView {
         self.appGroup = appGroup
         self.index = index
         self.bundleIdentifier = appGroup.bundleIdentifier
+        self.taskbarID = .init(bundleIdentifier: appGroup.bundleIdentifier, windowID: appGroup.windows.first?.windowID)
         self.showName = showName
         self.didAnimateEntry = !animateEntry
         super.init(frame: .zero)
@@ -72,7 +75,7 @@ final class AppButtonView: NSView {
         addSubview(iconView)
 
         if showName {
-            nameLabel = NSTextField(labelWithString: appGroup.localizedName)
+            nameLabel = NSTextField(labelWithString: appGroup.taskbarTitle)
             nameLabel?.font = NSFont.systemFont(ofSize: 12, weight: .medium)
             nameLabel?.textColor = appGroup.isActive ? .labelColor : .secondaryLabelColor
             nameLabel?.lineBreakMode = .byTruncatingTail
@@ -333,6 +336,7 @@ final class AppButtonView: NSView {
 
 
         if showName, let label = nameLabel {
+            label.stringValue = newGroup.taskbarTitle
             label.textColor = newGroup.isActive ? .labelColor : .secondaryLabelColor
         }
     }
@@ -372,9 +376,9 @@ final class AppButtonView: NSView {
         guard !appGroup.windows.isEmpty else { return }
         let settings = TaskbarSettings.shared
 
-        if settings.showThumbnails {
+        if settings.showThumbnails && PermissionsManager.shared.isScreenRecordingGranted {
             showThumbnailPopover()
-        } else if appGroup.hasMultipleWindows {
+        } else if settings.showThumbnails || appGroup.hasMultipleWindows {
             showWindowListPopover()
         }
     }

@@ -89,11 +89,11 @@
 "settings.enableAnimations" = "启用动画";
 "settings.showWindowThumbnails" = "悬停时显示窗口缩略图";
 "settings.minimizeOnActiveAppClick" = "点击活动应用时最小化或切换窗口";
-"settings.showAppNames" = "显示应用名称";
+"settings.showAppNames" = "显示窗口标题";
 "settings.showSpotlightButton" = "显示聚焦按钮";
 "settings.hideOnFullscreen" = "全屏时隐藏任务栏";
 "settings.quitAppsWhenWindowsClose" = "所有窗口关闭时退出应用";
-"settings.keepZoomedWindowsAboveTaskbar" = "将缩放窗口保持在任务栏上方";
+"settings.keepZoomedWindowsAboveTaskbar" = "将窗口保持在任务栏上方";
 "settings.showRunningAppsWithoutWindows" = "显示没有窗口的正在运行的应用";
 "settings.resetDefaults" = "恢复默认设置";
 "settings.language" = "语言";

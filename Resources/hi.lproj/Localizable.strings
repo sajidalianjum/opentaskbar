@@ -89,11 +89,11 @@
 "settings.enableAnimations" = "एनिमेशन सक्षम करें";
 "settings.showWindowThumbnails" = "होवर करने पर विंडो थंबनेल दिखाएँ";
 "settings.minimizeOnActiveAppClick" = "सक्रिय ऐप पर क्लिक करने पर विंडो मिनिमाइज़ या साइकल करें";
-"settings.showAppNames" = "ऐप के नाम दिखाएँ";
+"settings.showAppNames" = "विंडो के शीर्षक दिखाएँ";
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";
 "settings.hideOnFullscreen" = "फ़ुलस्क्रीन पर टास्कबार छिपाएँ";
 "settings.quitAppsWhenWindowsClose" = "सभी विंडो बंद होने पर ऐप्स से बाहर निकलें";
-"settings.keepZoomedWindowsAboveTaskbar" = "ज़ूम की गई विंडो को टास्कबार के ऊपर रखें";
+"settings.keepZoomedWindowsAboveTaskbar" = "विंडो को टास्कबार के ऊपर रखें";
 "settings.showRunningAppsWithoutWindows" = "बिना विंडो वाले चल रहे ऐप्स दिखाएँ";
 "settings.resetDefaults" = "डिफ़ॉल्ट पर रीसेट करें";
 "settings.language" = "भाषा";

@@ -89,11 +89,11 @@
 "settings.enableAnimations" = "تفعيل الحركات";
 "settings.showWindowThumbnails" = "إظهار صور النوافذ المصغرة عند التمرير فوقها";
 "settings.minimizeOnActiveAppClick" = "تصغير النوافذ أو التبديل بينها عند النقر على التطبيق النشط";
-"settings.showAppNames" = "إظهار أسماء التطبيقات";
+"settings.showAppNames" = "إظهار عناوين النوافذ";
 "settings.showSpotlightButton" = "إظهار زر Spotlight";
 "settings.hideOnFullscreen" = "إخفاء شريط المهام في وضع ملء الشاشة";
 "settings.quitAppsWhenWindowsClose" = "إنهاء التطبيقات عند إغلاق جميع النوافذ";
-"settings.keepZoomedWindowsAboveTaskbar" = "إبقاء النوافذ المكبرة فوق شريط المهام";
+"settings.keepZoomedWindowsAboveTaskbar" = "إبقاء النوافذ فوق شريط المهام";
 "settings.showRunningAppsWithoutWindows" = "إظهار التطبيقات قيد التشغيل التي بلا نوافذ";
 "settings.resetDefaults" = "إعادة التعيين إلى الإعدادات الافتراضية";
 "settings.language" = "اللغة";

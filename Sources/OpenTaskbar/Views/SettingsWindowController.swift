@@ -549,7 +549,7 @@ final class SettingsWindowController {
         settings.beginBatchUpdates()
         settings.showThumbnails = false
         settings.minimizeOnActiveAppClick = true
-        settings.showAppNames = false
+        settings.showAppNames = true
         settings.showStartButton = true
         settings.showOnAllScreens = true
         settings.barAlignment = .center
@@ -560,7 +560,7 @@ final class SettingsWindowController {
         settings.hideOnFullscreen = true
         settings.launchAtLogin = true
         settings.animationsEnabled = true
-        settings.constrainZoomedWindows = false
+        settings.constrainZoomedWindows = true
         settings.showRunningAppsWithoutWindows = false
         settings.autoCheckForUpdates = true
         settings.installUpdatesAutomatically = false

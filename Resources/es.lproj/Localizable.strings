@@ -87,11 +87,11 @@
 "settings.enableAnimations" = "Activar animaciones";
 "settings.showWindowThumbnails" = "Mostrar miniaturas de ventanas al pasar el cursor";
 "settings.minimizeOnActiveAppClick" = "Minimizar o alternar ventanas al hacer clic en la app activa";
-"settings.showAppNames" = "Mostrar nombres de apps";
+"settings.showAppNames" = "Mostrar títulos de las ventanas";
 "settings.showSpotlightButton" = "Mostrar botón de Spotlight";
 "settings.hideOnFullscreen" = "Ocultar la barra de tareas en pantalla completa";
 "settings.quitAppsWhenWindowsClose" = "Salir de las apps al cerrar todas las ventanas";
-"settings.keepZoomedWindowsAboveTaskbar" = "Mantener las ventanas ampliadas sobre la barra de tareas";
+"settings.keepZoomedWindowsAboveTaskbar" = "Mantener las ventanas sobre la barra de tareas";
 "settings.showRunningAppsWithoutWindows" = "Mostrar apps en ejecución sin ventanas";
 "settings.resetDefaults" = "Restablecer valores por defecto";
 "settings.language" = "Idioma";

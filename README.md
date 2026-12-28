@@ -160,7 +160,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Show Windows From All Spaces | Off | Include windows from other desktop Spaces in the taskbar; requires Screen Recording for window titles |
 | Display Options | Show App Names | Off | App name text next to icons |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
-| Display Options | Show Apps Button | Off | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
+| Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
 | Display Options | Reveal Taskbar at Bottom Edge on Fullscreen | On | With Hide Taskbar on Fullscreen, move the pointer to the bottom edge of a fullscreen Space to reveal the taskbar |
 | Display Options | Shrink Dock in Mission Control | Off | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |

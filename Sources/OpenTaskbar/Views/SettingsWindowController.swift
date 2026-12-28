@@ -582,7 +582,7 @@ final class SettingsWindowController {
         settings.minimizeOnActiveAppClick = true
         settings.showAppNames = false
         settings.showStartButton = true
-        settings.showAppsButton = false
+        settings.showAppsButton = true
         settings.showOnAllScreens = true
         settings.barAlignment = .center
         settings.style = .taskbar

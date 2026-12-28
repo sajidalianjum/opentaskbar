@@ -19,6 +19,7 @@ final class TaskbarSettings {
     enum TaskbarStyle: String {
         case taskbar
         case dock
+        case droplet
     }
 
     static let settingsDidChange = Notification.Name("TaskbarSettingsDidChange")

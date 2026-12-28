@@ -23,7 +23,7 @@ enum SpaceMembership {
         else { return nil }
 
         var result = DisplaySpaces(desktop: [], fullscreen: [], current: nil)
-        for space in entry["Spaces"] as? [[String: Any]] ?? [] {
+        for case let space as [String: Any] in entry["Spaces"] as? [Any] ?? [] {
             guard let id = (space["ManagedSpaceID"] as? NSNumber)?.uint64Value,
                   let type = space["type"] as? Int
             else { continue }

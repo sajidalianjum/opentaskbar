@@ -48,4 +48,47 @@ final class SpaceMembershipTests: XCTestCase {
     func testUnknownDisplayYieldsNil() {
         XCTAssertNil(SpaceMembership.displaySpaces(from: managed, displayUUID: "MISSING"))
     }
+
+    func testIgnoresMalformedEntriesAndNonDesktopOrFullscreenTypes() {
+        let mixed: [[String: Any]] = [[
+            "Display Identifier": "D",
+            "Current Space": ["ManagedSpaceID": 7],
+            "Spaces": [
+                ["ManagedSpaceID": 1, "type": 0],
+                ["ManagedSpaceID": 2, "type": 4],
+                ["ManagedSpaceID": 3, "type": 2],
+                ["ManagedSpaceID": 4],
+                ["type": 0],
+                "not-a-dictionary",
+            ],
+        ]]
+        XCTAssertEqual(
+            SpaceMembership.displaySpaces(from: mixed, displayUUID: "D"),
+            .init(desktop: [1], fullscreen: [2], current: 7)
+        )
+    }
+
+    func testMissingCurrentSpaceIsNeverFullscreenActive() {
+        let noCurrent: [[String: Any]] = [[
+            "Display Identifier": "D",
+            "Spaces": [["ManagedSpaceID": 2, "type": 4]],
+        ]]
+        let spaces = SpaceMembership.displaySpaces(from: noCurrent, displayUUID: "D")
+        XCTAssertEqual(spaces, .init(desktop: [], fullscreen: [2], current: nil))
+        XCTAssertEqual(spaces?.isFullscreenActive, false)
+    }
+
+    func testOtherSpaceSupportImpliesTheSpaceAPIIsAvailable() {
+        if SpaceMembership.supportsOtherSpaceWindows {
+            XCTAssertTrue(SpaceMembership.isAvailable)
+        }
+    }
+
+    func testEmptySpaceListIsANoOp() {
+        // Guards the callers that pass an empty display-space array.
+        SpaceMembership.setPresence(true, windowNumber: -1, spaces: [])
+        SpaceMembership.setPresence(false, windowNumber: -1, spaces: [])
+        XCTAssertFalse(SpaceMembership.isOnASpace(0))
+        XCTAssertFalse(SpaceMembership.isOnASpace(CGWindowID.max))
+    }
 }

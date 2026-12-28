@@ -6,8 +6,20 @@ enum FullscreenReveal {
     // Slack around the bar and its popovers so a slightly overshooting pointer keeps it up.
     static let keepSlack: CGFloat = 8
 
-    static func shouldReveal(mouse: NSPoint, screenFrame: NSRect) -> Bool {
-        mouse.y <= screenFrame.minY + 1 && mouse.x >= screenFrame.minX && mouse.x < screenFrame.maxX
+    static func shouldReveal(mouse: NSPoint, screenFrame: NSRect, otherScreenFrames: [NSRect] = []) -> Bool {
+        guard mouse.x >= screenFrame.minX, mouse.x < screenFrame.maxX else { return false }
+        guard mouse.y <= screenFrame.minY + 1 else { return false }
+        // A vertically stacked display owns the pixels below this screen's bottom edge.
+        if mouse.y < screenFrame.minY,
+           otherScreenFrames.contains(where: { $0 != screenFrame && $0.contains(mouse) }) {
+            return false
+        }
+        return true
+    }
+
+    static func activeFullscreenSpace(from spaces: SpaceMembership.DisplaySpaces?) -> UInt64? {
+        guard let spaces, spaces.isFullscreenActive, let current = spaces.current else { return nil }
+        return current
     }
 
     static func shouldConceal(mouse: NSPoint, keepAreas: [NSRect]) -> Bool {

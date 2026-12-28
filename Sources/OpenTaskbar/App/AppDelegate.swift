@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = TaskbarSettings.shared
     private var statusItem: NSStatusItem?
     private var permissionsCheckTimer: Timer?
+    private var holdsInstanceLock = false
 
     override init() {
         crashGuard = CrashGuard(dockManager: dockManager)
@@ -25,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.terminate(nil)
             return
         }
+        holdsInstanceLock = true
 
         crashGuard.install()
 
@@ -41,6 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         Logger.shared.log("OpenTaskbar terminating")
+        guard holdsInstanceLock else { return }
         CrashGuard.markCleanExit()
         SingleInstanceLock.release()
     }
@@ -66,6 +69,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 return
             }
         }
+
+        // The previous run is now accounted for. Clear the marker so a later hard
+        // crash is detected even after a run that started cleanly.
+        CrashGuard.clearCleanExit()
 
         if settings.launchAtLogin {
             LoginItemManager.setLaunchAtLogin(true)
@@ -205,13 +212,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func revealIfPointerAtBottomEdge() {
         guard isFullscreenRevealActive else { return }
         let mouse = NSEvent.mouseLocation
+        let screenFrames = NSScreen.screens.map(\.frame)
         for (displayID, panel) in taskbarPanels where panel.revealedSpace == nil {
             guard let screen = screen(for: displayID),
-                  FullscreenReveal.shouldReveal(mouse: mouse, screenFrame: screen.frame),
-                  let spaces = SpaceMembership.spaces(for: screen), spaces.isFullscreenActive,
-                  let current = spaces.current
+                  FullscreenReveal.shouldReveal(mouse: mouse, screenFrame: screen.frame, otherScreenFrames: screenFrames),
+                  let space = FullscreenReveal.activeFullscreenSpace(from: SpaceMembership.spaces(for: screen))
             else { continue }
-            panel.reveal(in: current, on: screen)
+            panel.reveal(in: space, on: screen)
             if concealTimer == nil {
                 let timer = Timer(timeInterval: 0.15, repeats: true) { [weak self] _ in
                     self?.concealRevealedPanels(force: false)

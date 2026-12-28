@@ -16,6 +16,26 @@ final class FullscreenRevealTests: XCTestCase {
         XCTAssertTrue(FullscreenReveal.shouldReveal(mouse: NSPoint(x: 2000, y: 0), screenFrame: secondScreen))
     }
 
+    func testStackedDisplayBelowDoesNotTriggerTheUpperScreen() {
+        let lower = NSRect(x: 0, y: -1080, width: 1728, height: 1080)
+        let screens = [screen, lower, secondScreen]
+        // Pixels just below the shared edge belong to the lower display.
+        XCTAssertFalse(FullscreenReveal.shouldReveal(mouse: NSPoint(x: 800, y: -0.5), screenFrame: screen, otherScreenFrames: screens))
+        XCTAssertFalse(FullscreenReveal.shouldReveal(mouse: NSPoint(x: 800, y: -200), screenFrame: screen, otherScreenFrames: screens))
+        // The upper display's own edge still works, as do side-by-side screens.
+        XCTAssertTrue(FullscreenReveal.shouldReveal(mouse: NSPoint(x: 800, y: 0.5), screenFrame: screen, otherScreenFrames: screens))
+        XCTAssertTrue(FullscreenReveal.shouldReveal(mouse: NSPoint(x: 2000, y: 0), screenFrame: secondScreen, otherScreenFrames: screens))
+    }
+
+    func testRevealOnlyTargetsTheCurrentFullscreenSpace() {
+        let fullscreen = SpaceMembership.DisplaySpaces(desktop: [1], fullscreen: [2], current: 2)
+        XCTAssertEqual(FullscreenReveal.activeFullscreenSpace(from: fullscreen), 2)
+        XCTAssertNil(FullscreenReveal.activeFullscreenSpace(from: nil))
+        XCTAssertNil(FullscreenReveal.activeFullscreenSpace(from: .init(desktop: [1], fullscreen: [], current: 1)))
+        XCTAssertNil(FullscreenReveal.activeFullscreenSpace(from: .init(desktop: [1], fullscreen: [2], current: 1)))
+        XCTAssertNil(FullscreenReveal.activeFullscreenSpace(from: .init(desktop: [1], fullscreen: [2], current: nil)))
+    }
+
     func testStaysWhileThePointerIsOnTheBarOrOneOfItsPopovers() {
         let bar = NSRect(x: 6, y: 6, width: 1716, height: 44)
         let popover = NSRect(x: 600, y: 60, width: 300, height: 200)

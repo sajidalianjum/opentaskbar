@@ -615,6 +615,7 @@ final class WindowManager {
         guard TaskbarSettings.shared.constrainZoomedWindows else { return }
 
         let ownPID = ProcessInfo.processInfo.processIdentifier
+        guard let primaryHeight = NSScreen.screens.first(where: { $0.frame.origin == .zero })?.frame.height else { return }
 
         for group in appGroups {
             guard let app = group.runningApplication else { continue }
@@ -629,23 +630,17 @@ final class WindowManager {
                       liveFrame.width > 0, liveFrame.height > 0
                 else { continue }
 
-                guard let screen = screenContaining(frame: liveFrame),
-                      WindowGroupingEngine.isZoomedFrame(liveFrame, visibleFrame: screen.visibleFrame)
-                else { continue }
-
-                let tbTop = taskbarTop(for: screen)
-                let windowBottom = liveFrame.minY
-
-                guard windowBottom < tbTop,
-                      let targetHeight = WindowGroupingEngine.constrainedTargetHeight(
-                          frame: liveFrame,
+                let cocoaFrame = WindowGroupingEngine.cocoaFrame(fromAX: liveFrame, primaryScreenHeight: primaryHeight)
+                guard let screen = screenContaining(frame: cocoaFrame),
+                      WindowGroupingEngine.isZoomedFrame(liveFrame, visibleFrame: screen.visibleFrame),
+                      let newFrame = WindowGroupingEngine.constrainedFrame(
+                          axFrame: liveFrame,
                           visibleFrame: screen.visibleFrame,
-                          taskbarTop: tbTop
+                          primaryScreenHeight: primaryHeight,
+                          taskbarTop: taskbarTop(for: screen)
                       )
                 else { continue }
 
-                var newFrame = liveFrame
-                newFrame.size.height = targetHeight
                 accessibilityService.setFrame(element, frame: newFrame)
             }
         }

@@ -20,6 +20,27 @@ final class TaskbarLayoutTests: XCTestCase {
         XCTAssertEqual(background.height, barHeight)
     }
 
+    // Ordering a .canJoinAllSpaces panel out and back in during a Space transition
+    // pins it to that one Space, so fullscreen hiding must keep the panel ordered in.
+    func testFullscreenHideKeepsPanelOrderedIn() throws {
+        let screen = try XCTUnwrap(NSScreen.screens.first)
+        let windowManager = WindowManager()
+        defer { windowManager.stop() }
+        let panel = TaskbarPanel(screen: screen, windowManager: windowManager)
+        panel.orderFront(nil)
+        defer { panel.orderOut(nil) }
+
+        panel.setHiddenForFullscreen(true)
+        XCTAssertTrue(panel.isVisible)
+        XCTAssertEqual(panel.alphaValue, 0)
+        XCTAssertTrue(panel.ignoresMouseEvents)
+
+        panel.setHiddenForFullscreen(false)
+        XCTAssertTrue(panel.isVisible)
+        XCTAssertEqual(panel.alphaValue, 1)
+        XCTAssertFalse(panel.ignoresMouseEvents)
+    }
+
     private func backgroundFrame(style: TaskbarSettings.TaskbarStyle, panelHeight: CGFloat) -> NSRect {
         let settings = TaskbarSettings.shared
         let originalStyle = settings.style

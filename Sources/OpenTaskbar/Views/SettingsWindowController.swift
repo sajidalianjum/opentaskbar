@@ -367,6 +367,10 @@ final class SettingsWindowController {
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
         checkbox(L10n.showAppsButton, action: #selector(appsButtonChanged(_:)), state: settings.showAppsButton ? .on : .off)
         checkbox(L10n.hideOnFullscreen, action: #selector(hideOnFullscreenChanged(_:)), state: settings.hideOnFullscreen ? .on : .off)
+        let revealCheckbox = checkbox(L10n.revealTaskbarOnFullscreenEdge, action: #selector(revealTaskbarOnFullscreenEdgeChanged(_:)), state: settings.revealTaskbarOnFullscreenEdge ? .on : .off)
+        if !SpaceMembership.isAvailable {
+            revealCheckbox.isEnabled = false
+        }
         checkbox(L10n.shrinkDockInMissionControl, action: #selector(shrinkDockInMissionControlChanged(_:)), state: settings.shrinkDockInMissionControl ? .on : .off)
         checkbox(L10n.quitAppsWhenWindowsClose, action: #selector(quitOnCloseChanged(_:)), state: settings.quitOnLastWindowClose ? .on : .off)
         checkbox(L10n.keepZoomedWindowsAboveTaskbar, action: #selector(constrainZoomedChanged(_:)), state: settings.constrainZoomedWindows ? .on : .off)
@@ -498,6 +502,10 @@ final class SettingsWindowController {
         settings.hideOnFullscreen = sender.state == .on
     }
 
+    @objc private func revealTaskbarOnFullscreenEdgeChanged(_ sender: NSButton) {
+        settings.revealTaskbarOnFullscreenEdge = sender.state == .on
+    }
+
     @objc private func shrinkDockInMissionControlChanged(_ sender: NSButton) {
         settings.shrinkDockInMissionControl = sender.state == .on
     }
@@ -582,6 +590,7 @@ final class SettingsWindowController {
         settings.iconSize = 32.0
         settings.quitOnLastWindowClose = false
         settings.hideOnFullscreen = true
+        settings.revealTaskbarOnFullscreenEdge = true
         settings.shrinkDockInMissionControl = false
         settings.launchAtLogin = true
         settings.animationsEnabled = true

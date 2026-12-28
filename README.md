@@ -21,7 +21,7 @@ A lightweight, macOS menubar utility that replaces the Dock with a customizable,
 - **Pin/unpin** — pinned apps stay on the taskbar even when not running
 - **Per-app window cycling** — click an app with multiple windows to raise/cycle its windows; click again to bring the next window forward
 - **Rich context menus** — per-window activate/close, Close All, Quit / Force Quit / Quit Apps to the Right, "Don't Quit When Closed" protection, and Finder extras (New Window, Open folder, Empty Trash)
-- **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable)
+- **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable) and can be revealed from the bottom edge on fullscreen Spaces
 - **Multi-screen support** — one taskbar per display (configurable)
 - **Two styles** — a full-width *Taskbar* or a floating *Dock*-style pill
 - **Themes** — system / dark / light / custom background color, with automatic translucency (vibrancy)
@@ -162,6 +162,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
 | Display Options | Show Apps Button | Off | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
+| Display Options | Reveal Taskbar at Bottom Edge on Fullscreen | On | With Hide Taskbar on Fullscreen, move the pointer to the bottom edge of a fullscreen Space to reveal the taskbar |
 | Display Options | Shrink Dock in Mission Control | Off | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
 | Display Options | Keep Zoomed Windows Above Taskbar | Off | Prevent zoomed windows from overlapping the bar |
@@ -189,7 +190,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Thumbnails don't show; window list appears instead | Grant **Screen Recording** permission in System Settings to enable thumbnails; the window list is the fallback when capture is unavailable |
 | Thumbnails are black/empty | Screen Recording was granted after launch — relaunch OpenTaskbar |
 | Spotlight button does nothing | The shortcut was remapped or Spotlight is disabled; OpenTaskbar simulates `Cmd+Space` |
-| Taskbar hidden | A fullscreen window is active (disable "Hide Taskbar on Fullscreen"), or check "Show on All Screens" |
+| Taskbar hidden | A fullscreen window is active (disable "Hide Taskbar on Fullscreen"), or check "Show on All Screens". On a fullscreen Space, move the pointer to the bottom edge to reveal it |
 | Dock is gone after an OpenTaskbar crash | If OpenTaskbar crashed and the Dock wasn't restored, bring it back with `defaults write com.apple.dock autohide -bool false && defaults delete com.apple.dock tilesize; killall Dock` (see [Restore the Dock after a crash](#restore-the-dock-after-a-crash)) |
 | Gatekeeper blocks the app ("Apple cannot check it…" / "unidentified developer") | Expected for ad-hoc-signed browser downloads. On **macOS 15+**, right-click → Open no longer works — use **System Settings → Privacy & Security → Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/OpenTaskbar.app`. The [one-line `curl` installer](#from-a-release) avoids this entirely |
 | Access granted but permissions reset after an update | Ad-hoc release builds change signature between versions; re-grant Accessibility / Screen Recording once after updating. Releases signed with a stable identity do not have this issue |

@@ -103,6 +103,7 @@ enum L10n {
         case settingsShowSpotlightButton = "settings.showSpotlightButton"
         case settingsShowAppsButton = "settings.showAppsButton"
         case settingsHideOnFullscreen = "settings.hideOnFullscreen"
+        case settingsRevealTaskbarOnFullscreenEdge = "settings.revealTaskbarOnFullscreenEdge"
         case settingsShrinkDockInMissionControl = "settings.shrinkDockInMissionControl"
         case settingsQuitAppsWhenWindowsClose = "settings.quitAppsWhenWindowsClose"
         case settingsKeepZoomedWindowsAboveTaskbar = "settings.keepZoomedWindowsAboveTaskbar"
@@ -551,6 +552,10 @@ enum L10n {
 
     static var hideOnFullscreen: String {
         text(.settingsHideOnFullscreen, fallback: "Hide Taskbar on Fullscreen")
+    }
+
+    static var revealTaskbarOnFullscreenEdge: String {
+        text(.settingsRevealTaskbarOnFullscreenEdge, fallback: "Reveal Taskbar at Bottom Edge on Fullscreen")
     }
 
     static var shrinkDockInMissionControl: String {

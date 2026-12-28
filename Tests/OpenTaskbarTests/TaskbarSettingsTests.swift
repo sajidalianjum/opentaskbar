@@ -209,6 +209,20 @@ final class TaskbarSettingsTests: XCTestCase {
         XCTAssertEqual(UserDefaults.standard.object(forKey: "showWindowsFromAllSpaces") as? Bool, false)
     }
 
+    func testRevealTaskbarOnFullscreenEdgePersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.revealTaskbarOnFullscreenEdge
+        defer { settings.revealTaskbarOnFullscreenEdge = original }
+
+        settings.revealTaskbarOnFullscreenEdge = false
+        XCTAssertFalse(settings.revealTaskbarOnFullscreenEdge)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool, false)
+
+        settings.revealTaskbarOnFullscreenEdge = true
+        XCTAssertTrue(settings.revealTaskbarOnFullscreenEdge)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool, true)
+    }
+
     func testLanguageChangePersistsToUserDefaults() {
         let settings = TaskbarSettings.shared
         let original = settings.language

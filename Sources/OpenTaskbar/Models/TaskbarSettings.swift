@@ -86,6 +86,10 @@ final class TaskbarSettings {
         didSet { UserDefaults.standard.set(hideOnFullscreen, forKey: "hideOnFullscreen"); postChange() }
     }
 
+    @Published var revealTaskbarOnFullscreenEdge: Bool {
+        didSet { UserDefaults.standard.set(revealTaskbarOnFullscreenEdge, forKey: "revealTaskbarOnFullscreenEdge"); postChange() }
+    }
+
     @Published var shrinkDockInMissionControl: Bool {
         didSet { UserDefaults.standard.set(shrinkDockInMissionControl, forKey: "shrinkDockInMissionControl"); postChange() }
     }
@@ -237,6 +241,7 @@ final class TaskbarSettings {
         self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? false
         self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? false
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
+        self.revealTaskbarOnFullscreenEdge = defaults.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool ?? true
         self.shrinkDockInMissionControl = defaults.object(forKey: "shrinkDockInMissionControl") as? Bool ?? false
         self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? false
         self.language = defaults.string(forKey: "language") ?? ""

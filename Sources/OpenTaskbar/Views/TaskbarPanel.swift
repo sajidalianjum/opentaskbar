@@ -132,6 +132,9 @@ final class TaskbarPanel: NSPanel {
         SpaceMembership.setPresence(false, windowNumber: windowNumber, spaces: [space])
         revealedSpace = nil
         setFrame(target, display: false)
+        syncedFullscreenSpaces = nil
+        syncedHideOnFullscreen = nil
+        syncSpaces()
     }
 
     // Polled: a fullscreen Space must lose the panel before the user swipes back into it.

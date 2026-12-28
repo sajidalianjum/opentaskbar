@@ -95,6 +95,7 @@
 "settings.showSpotlightButton" = "Spotlight 버튼 표시";
 "settings.showAppsButton" = "앱 버튼 표시";
 "settings.hideOnFullscreen" = "전체 화면에서 작업 표시줄 숨기기";
+"settings.revealTaskbarOnFullscreenEdge" = "전체 화면에서 아래 가장자리로 작업 표시줄 표시";
 "settings.shrinkDockInMissionControl" = "Mission Control에서 Dock 축소";
 "settings.quitAppsWhenWindowsClose" = "모든 윈도우가 닫히면 앱 종료";
 "settings.keepZoomedWindowsAboveTaskbar" = "확대된 윈도우를 작업 표시줄 위에 유지";

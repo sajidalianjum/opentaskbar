@@ -87,6 +87,7 @@
 "settings.launchAtLogin" = "Beim Anmelden starten";
 "settings.enableAnimations" = "Animationen aktivieren";
 "settings.showWindowThumbnails" = "Fensterminiaturen beim Überfahren anzeigen";
+"settings.showWindowsFromAllSpaces" = "Fenster aus allen Spaces anzeigen";
 "settings.minimizeOnActiveAppClick" = "Fenster beim Klick auf aktive App minimieren oder durchwechseln";
 "settings.showAppNames" = "App-Namen anzeigen";
 "settings.showSpotlightButton" = "Spotlight-Taste anzeigen";

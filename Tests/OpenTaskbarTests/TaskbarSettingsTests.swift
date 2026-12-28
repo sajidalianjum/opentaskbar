@@ -195,6 +195,20 @@ final class TaskbarSettingsTests: XCTestCase {
         XCTAssertEqual(UserDefaults.standard.object(forKey: "shrinkDockInMissionControl") as? Bool, false)
     }
 
+    func testShowWindowsFromAllSpacesPersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.showWindowsFromAllSpaces
+        defer { settings.showWindowsFromAllSpaces = original }
+
+        settings.showWindowsFromAllSpaces = true
+        XCTAssertTrue(settings.showWindowsFromAllSpaces)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showWindowsFromAllSpaces") as? Bool, true)
+
+        settings.showWindowsFromAllSpaces = false
+        XCTAssertFalse(settings.showWindowsFromAllSpaces)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showWindowsFromAllSpaces") as? Bool, false)
+    }
+
     func testLanguageChangePersistsToUserDefaults() {
         let settings = TaskbarSettings.shared
         let original = settings.language

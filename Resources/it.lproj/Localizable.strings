@@ -87,6 +87,7 @@
 "settings.launchAtLogin" = "Avvia al login";
 "settings.enableAnimations" = "Abilita animazioni";
 "settings.showWindowThumbnails" = "Mostra miniature delle finestre al passaggio del mouse";
+"settings.showWindowsFromAllSpaces" = "Mostra finestre da tutti gli spazi";
 "settings.minimizeOnActiveAppClick" = "Riduci o scorri le finestre facendo clic sull'app attiva";
 "settings.showAppNames" = "Mostra nomi delle app";
 "settings.showSpotlightButton" = "Mostra pulsante Spotlight";

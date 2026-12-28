@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "लॉगिन पर लॉन्च करें";
 "settings.enableAnimations" = "एनिमेशन सक्षम करें";
 "settings.showWindowThumbnails" = "होवर करने पर विंडो थंबनेल दिखाएँ";
+"settings.showWindowsFromAllSpaces" = "सभी स्पेस की विंडो दिखाएँ";
 "settings.minimizeOnActiveAppClick" = "सक्रिय ऐप पर क्लिक करने पर विंडो मिनिमाइज़ या साइकल करें";
 "settings.showAppNames" = "ऐप के नाम दिखाएँ";
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";

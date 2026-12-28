@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "로그인 시 실행";
 "settings.enableAnimations" = "애니메이션 활성화";
 "settings.showWindowThumbnails" = "마우스를 올리면 윈도우 축소판 표시";
+"settings.showWindowsFromAllSpaces" = "모든 공간의 윈도우 표시";
 "settings.minimizeOnActiveAppClick" = "활성 앱 클릭 시 창 최소화 또는 순환";
 "settings.showAppNames" = "앱 이름 표시";
 "settings.showSpotlightButton" = "Spotlight 버튼 표시";

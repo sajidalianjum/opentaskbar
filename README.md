@@ -157,6 +157,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Launch at Login | On | Start automatically at login |
 | Display Options | Enable Animations | On | Launch / minimize / restore animations |
 | Display Options | Show Window Thumbnails on Hover | Off | Live thumbnails vs. window list; requires Screen Recording |
+| Display Options | Show Windows From All Spaces | Off | Include windows from other desktop Spaces in the taskbar; requires Screen Recording for window titles |
 | Display Options | Show App Names | Off | App name text next to icons |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
 | Display Options | Show Apps Button | Off | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
@@ -216,7 +217,7 @@ killall Dock
 
 - **No telemetry or analytics.** Automatic update checks are enabled by default and contact the GitHub Releases API over HTTPS once a day to look for a new version. If you install an update, OpenTaskbar also downloads its release archive (and may request its checksum sidecar) from GitHub. The release installer likewise downloads from GitHub when you run it. GitHub receives ordinary request metadata, such as your IP address and request headers; OpenTaskbar does not send your settings, window titles, app usage, or diagnostic logs.
 - **Local logs only** — a debug log is written to `/tmp/opentaskbar.log`; crash state to `/tmp/opentaskbar.crash`. These logs are not uploaded. Disable **Automatically Check for Updates** in Preferences → Updates to stop scheduled update checks.
-- **Permissions are scoped** — Accessibility is used solely to control windows; Screen Recording is used solely to render your own thumbnails on hover.
+- **Permissions are scoped** — Accessibility is used solely to control windows; Screen Recording is used to render your own thumbnails on hover and, when **Show Windows From All Spaces** is enabled, to read window titles from other Spaces.
 - **Private API** — window identification uses the private `_AXUIElementGetWindow` symbol, loaded at runtime via `dlsym`. This is why OpenTaskbar cannot be distributed through the Mac App Store. The prebuilt release is not notarized with an Apple Developer ID — verify the build from source if you'd prefer.
 
 ## FAQ

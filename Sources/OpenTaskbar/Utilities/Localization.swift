@@ -97,6 +97,7 @@ enum L10n {
         case settingsLaunchAtLogin = "settings.launchAtLogin"
         case settingsEnableAnimations = "settings.enableAnimations"
         case settingsShowWindowThumbnails = "settings.showWindowThumbnails"
+        case settingsShowWindowsFromAllSpaces = "settings.showWindowsFromAllSpaces"
         case settingsMinimizeOnActiveAppClick = "settings.minimizeOnActiveAppClick"
         case settingsShowAppNames = "settings.showAppNames"
         case settingsShowSpotlightButton = "settings.showSpotlightButton"
@@ -526,6 +527,10 @@ enum L10n {
 
     static var showWindowThumbnails: String {
         text(.settingsShowWindowThumbnails, fallback: "Show Window Thumbnails on Hover")
+    }
+
+    static var showWindowsFromAllSpaces: String {
+        text(.settingsShowWindowsFromAllSpaces, fallback: "Show Windows From All Spaces")
     }
 
     static var minimizeOnActiveAppClick: String {

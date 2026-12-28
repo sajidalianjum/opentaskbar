@@ -90,6 +90,7 @@
 "settings.launchAtLogin" = "Launch at Login";
 "settings.enableAnimations" = "Enable Animations";
 "settings.showWindowThumbnails" = "Show Window Thumbnails on Hover";
+"settings.showWindowsFromAllSpaces" = "Show Windows From All Spaces";
 "settings.minimizeOnActiveAppClick" = "Minimize or Cycle Windows on Active App Click";
 "settings.showAppNames" = "Show App Names";
 "settings.showSpotlightButton" = "Show Spotlight Button";

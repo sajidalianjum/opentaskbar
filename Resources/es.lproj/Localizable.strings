@@ -87,6 +87,7 @@
 "settings.launchAtLogin" = "Iniciar al iniciar sesión";
 "settings.enableAnimations" = "Activar animaciones";
 "settings.showWindowThumbnails" = "Mostrar miniaturas de ventanas al pasar el cursor";
+"settings.showWindowsFromAllSpaces" = "Mostrar ventanas de todos los espacios";
 "settings.minimizeOnActiveAppClick" = "Minimizar o alternar ventanas al hacer clic en la app activa";
 "settings.showAppNames" = "Mostrar nombres de apps";
 "settings.showSpotlightButton" = "Mostrar botón de Spotlight";

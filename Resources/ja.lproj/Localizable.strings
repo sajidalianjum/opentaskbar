@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "ログイン時に起動";
 "settings.enableAnimations" = "アニメーションを有効にする";
 "settings.showWindowThumbnails" = "ホバー時にウインドウのサムネールを表示";
+"settings.showWindowsFromAllSpaces" = "すべてのスペースのウインドウを表示";
 "settings.minimizeOnActiveAppClick" = "アクティブなアプリのクリックでウィンドウを最小化または切り替え";
 "settings.showAppNames" = "アプリ名を表示";
 "settings.showSpotlightButton" = "Spotlightボタンを表示";

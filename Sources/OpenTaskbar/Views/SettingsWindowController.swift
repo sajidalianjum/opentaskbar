@@ -358,6 +358,10 @@ final class SettingsWindowController {
         checkbox(L10n.launchAtLogin, action: #selector(launchAtLoginChanged(_:)), state: settings.launchAtLogin ? .on : .off)
         checkbox(L10n.enableAnimations, action: #selector(animationsChanged(_:)), state: settings.animationsEnabled ? .on : .off)
         checkbox(L10n.showWindowThumbnails, action: #selector(thumbnailsChanged(_:)), state: settings.showThumbnails ? .on : .off)
+        let allSpacesCheckbox = checkbox(L10n.showWindowsFromAllSpaces, action: #selector(showWindowsFromAllSpacesChanged(_:)), state: settings.showWindowsFromAllSpaces ? .on : .off)
+        if !SpaceMembership.supportsOtherSpaceWindows {
+            allSpacesCheckbox.isEnabled = false
+        }
         checkbox(L10n.minimizeOnActiveAppClick, action: #selector(minimizeOnActiveAppClickChanged(_:)), state: settings.minimizeOnActiveAppClick ? .on : .off)
         checkbox(L10n.showAppNames, action: #selector(namesChanged(_:)), state: settings.showAppNames ? .on : .off)
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
@@ -452,6 +456,14 @@ final class SettingsWindowController {
             PermissionsManager.shared.requestScreenRecording()
         }
         settings.showThumbnails = enabled
+    }
+
+    @objc private func showWindowsFromAllSpacesChanged(_ sender: NSButton) {
+        let enabled = sender.state == .on
+        if enabled && !PermissionsManager.shared.isScreenRecordingGranted {
+            PermissionsManager.shared.requestScreenRecording()
+        }
+        settings.showWindowsFromAllSpaces = enabled
     }
 
     @objc private func namesChanged(_ sender: NSButton) {
@@ -558,6 +570,7 @@ final class SettingsWindowController {
     @objc private func resetDefaults() {
         settings.beginBatchUpdates()
         settings.showThumbnails = false
+        settings.showWindowsFromAllSpaces = false
         settings.minimizeOnActiveAppClick = true
         settings.showAppNames = false
         settings.showStartButton = true

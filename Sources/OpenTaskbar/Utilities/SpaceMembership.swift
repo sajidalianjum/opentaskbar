@@ -67,6 +67,8 @@ enum SpaceMembership {
 
     static var isAvailable: Bool { api != nil }
 
+    static var supportsOtherSpaceWindows: Bool { api?.spacesForWindows != nil }
+
     static func spaces(for screen: NSScreen) -> DisplaySpaces? {
         guard let api,
               let uuidRef = CGDisplayCreateUUIDFromDisplayID(screen.displayID)?.takeRetainedValue(),

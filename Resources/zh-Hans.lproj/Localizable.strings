@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "登录时启动";
 "settings.enableAnimations" = "启用动画";
 "settings.showWindowThumbnails" = "悬停时显示窗口缩略图";
+"settings.showWindowsFromAllSpaces" = "显示所有空间中的窗口";
 "settings.minimizeOnActiveAppClick" = "点击活动应用时最小化或切换窗口";
 "settings.showAppNames" = "显示应用名称";
 "settings.showSpotlightButton" = "显示聚焦按钮";

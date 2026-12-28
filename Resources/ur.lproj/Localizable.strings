@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "لاگ اِن پر شروع کریں";
 "settings.enableAnimations" = "اینیمیشنز فعال کریں";
 "settings.showWindowThumbnails" = "ہوور کرنے پر ونڈو کے تھمب نیلز دکھائیں";
+"settings.showWindowsFromAllSpaces" = "تمام اسپیسز کی ونڈوز دکھائیں";
 "settings.minimizeOnActiveAppClick" = "فعال ایپ پر کلک کرنے پر ونڈوز کو منیمائز یا سائیکل کریں";
 "settings.showAppNames" = "ایپ کے نام دکھائیں";
 "settings.showSpotlightButton" = "Spotlight بٹن دکھائیں";

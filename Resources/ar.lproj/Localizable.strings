@@ -89,6 +89,7 @@
 "settings.launchAtLogin" = "التشغيل عند تسجيل الدخول";
 "settings.enableAnimations" = "تفعيل الحركات";
 "settings.showWindowThumbnails" = "إظهار صور النوافذ المصغرة عند التمرير فوقها";
+"settings.showWindowsFromAllSpaces" = "إظهار النوافذ من جميع المساحات";
 "settings.minimizeOnActiveAppClick" = "تصغير النوافذ أو التبديل بينها عند النقر على التطبيق النشط";
 "settings.showAppNames" = "إظهار أسماء التطبيقات";
 "settings.showSpotlightButton" = "إظهار زر Spotlight";

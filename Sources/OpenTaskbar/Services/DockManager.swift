@@ -1,19 +1,18 @@
 import Foundation
 
 final class DockManager {
+    static let shrunkTileSize: Double = 1
+
     struct DockState: Equatable {
         var autohide: Bool
         var autohideDelay: Double?
         // nil: not recorded (leave the Dock's size alone); 0: the key was unset (delete it).
         var tileSize: Double?
-        // nil: not recorded; "": the key was unset (delete it).
-        var orientation: String?
 
-        init(autohide: Bool, autohideDelay: Double?, tileSize: Double? = nil, orientation: String? = nil) {
+        init(autohide: Bool, autohideDelay: Double?, tileSize: Double? = nil) {
             self.autohide = autohide
             self.autohideDelay = autohideDelay
             self.tileSize = tileSize
-            self.orientation = orientation
         }
 
         init(dict: [String: Any]) {
@@ -25,8 +24,7 @@ final class DockManager {
             } else {
                 autohideDelay = nil
             }
-            tileSize = (dict["tilesize"] as? NSNumber)?.doubleValue
-            orientation = dict["orientation"] as? String
+            tileSize = DockManager.tileSizeValue(from: dict)
         }
 
         var asDictionary: [String: Any] {
@@ -36,9 +34,6 @@ final class DockManager {
             }
             if let tileSize {
                 dict["tilesize"] = tileSize
-            }
-            if let orientation {
-                dict["orientation"] = orientation
             }
             return dict
         }
@@ -57,11 +52,6 @@ final class DockManager {
                     ? ["write", domain, "tilesize", "-float", "\(tileSize)"]
                     : ["delete", domain, "tilesize"])
             }
-            if let orientation {
-                commands.append(orientation.isEmpty
-                    ? ["delete", domain, "orientation"]
-                    : ["write", domain, "orientation", "-string", orientation])
-            }
             return commands
         }
     }
@@ -78,32 +68,53 @@ final class DockManager {
         }
     }
 
-    func hideDock() {
+    func hideDock(shrinkDockInMissionControl: Bool = false) {
         if !hasSavedState() {
             saveCurrentDockState()
         } else {
-            recordMissingDockState()
+            loadStateFromFile()
         }
         runDefaults(["write", "com.apple.dock", "autohide", "-bool", "true"])
         runDefaults(["write", "com.apple.dock", "autohide-delay", "-float", "1000"])
-        // Mission Control always shows the Dock; at size 1 it is only a sliver (smaller is ignored),
-        // and at the bottom that sliver sits behind the taskbar.
-        runDefaults(["write", "com.apple.dock", "tilesize", "-float", "1"])
-        runDefaults(["write", "com.apple.dock", "orientation", "-string", "bottom"])
+        if shrinkDockInMissionControl {
+            _ = shrinkDockForMissionControl()
+        }
         restartDock()
     }
 
-    /// A state file from an older build lacks the size and position; record the current ones before changing them.
-    func recordMissingDockState() {
+    func applyDockShrink(enabled: Bool) {
+        guard hasSavedState() else { return }
         loadStateFromFile()
-        guard savedState["tilesize"] == nil || savedState["orientation"] == nil else { return }
-        if savedState["tilesize"] == nil { savedState["tilesize"] = currentTileSize() }
-        if savedState["orientation"] == nil { savedState["orientation"] = currentOrientation() }
-        writeSavedState()
+        let changed = enabled ? shrinkDockForMissionControl() : restoreTileSizeFromShrink()
+        if changed {
+            restartDock()
+        }
     }
 
-    private func currentOrientation() -> String {
-        shellReadDefaults("read", "com.apple.dock", "orientation") ?? ""
+    @discardableResult
+    private func shrinkDockForMissionControl() -> Bool {
+        if savedState["tilesize"] == nil {
+            savedState["tilesize"] = currentTileSize()
+            writeSavedState()
+        }
+        guard abs(currentTileSize() - Self.shrunkTileSize) > 0.001 else { return false }
+        runDefaults(["write", "com.apple.dock", "tilesize", "-float", "\(Self.shrunkTileSize)"])
+        return true
+    }
+
+    @discardableResult
+    private func restoreTileSizeFromShrink() -> Bool {
+        guard let savedTile = Self.tileSizeValue(from: savedState) else { return false }
+        var changed = false
+        if abs(currentTileSize() - Self.shrunkTileSize) <= 0.001 {
+            runDefaults(savedTile > 0
+                ? ["write", "com.apple.dock", "tilesize", "-float", "\(savedTile)"]
+                : ["delete", "com.apple.dock", "tilesize"])
+            changed = true
+        }
+        savedState.removeValue(forKey: "tilesize")
+        writeSavedState()
+        return changed
     }
 
     private func currentTileSize() -> Double {
@@ -127,13 +138,29 @@ final class DockManager {
             loadStateFromFile()
         }
 
-        let state = DockState(dict: savedState)
+        let state = Self.restoreState(from: savedState, currentTileSize: currentTileSize())
         for args in state.restoreCommandArgs(for: "com.apple.dock") {
             runDefaults(args)
         }
 
         deleteSavedState()
         restartDock()
+    }
+
+    static func restoreState(from saved: [String: Any], currentTileSize: Double) -> DockState {
+        var dict = saved
+        if tileSizeValue(from: dict) != nil,
+           abs(currentTileSize - shrunkTileSize) > 0.001 {
+            dict.removeValue(forKey: "tilesize")
+        }
+        return DockState(dict: dict)
+    }
+
+    static func tileSizeValue(from dict: [String: Any]) -> Double? {
+        if let number = dict["tilesize"] as? NSNumber {
+            return number.doubleValue
+        }
+        return dict["tilesize"] as? Double
     }
 
     private func deleteSavedState() {
@@ -150,9 +177,7 @@ final class DockManager {
     func saveCurrentDockState() {
         savedState = [
             "autohide": shellReadDefaults("read", "com.apple.dock", "autohide") == "1",
-            "autohide-delay": Double(shellReadDefaults("read", "com.apple.dock", "autohide-delay") ?? "0.5") ?? 0.5,
-            "tilesize": currentTileSize(),
-            "orientation": currentOrientation()
+            "autohide-delay": Double(shellReadDefaults("read", "com.apple.dock", "autohide-delay") ?? "0.5") ?? 0.5
         ]
         writeSavedState()
     }

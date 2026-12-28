@@ -92,6 +92,7 @@
 "settings.showSpotlightButton" = "Mostra pulsante Spotlight";
 "settings.showAppsButton" = "Mostra pulsante App";
 "settings.hideOnFullscreen" = "Nascondi la barra delle applicazioni a schermo intero";
+"settings.shrinkDockInMissionControl" = "Riduci il Dock in Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Esci dalle app quando tutte le finestre sono chiuse";
 "settings.keepZoomedWindowsAboveTaskbar" = "Mantieni le finestre ingrandite sopra la barra delle applicazioni";
 "settings.showRunningAppsWithoutWindows" = "Mostra le app in esecuzione senza finestre";

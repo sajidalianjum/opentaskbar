@@ -181,6 +181,20 @@ final class TaskbarSettingsTests: XCTestCase {
         XCTAssertEqual(UserDefaults.standard.object(forKey: "showAppsButton") as? Bool, true)
     }
 
+    func testShrinkDockInMissionControlPersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.shrinkDockInMissionControl
+        defer { settings.shrinkDockInMissionControl = original }
+
+        settings.shrinkDockInMissionControl = true
+        XCTAssertTrue(settings.shrinkDockInMissionControl)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "shrinkDockInMissionControl") as? Bool, true)
+
+        settings.shrinkDockInMissionControl = false
+        XCTAssertFalse(settings.shrinkDockInMissionControl)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "shrinkDockInMissionControl") as? Bool, false)
+    }
+
     func testLanguageChangePersistsToUserDefaults() {
         let settings = TaskbarSettings.shared
         let original = settings.language

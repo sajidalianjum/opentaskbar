@@ -62,14 +62,14 @@ OpenTaskbar/
 │   ├── Models/
 │   │   ├── WindowInfo.swift        # CGWindowID, pid, title, frame, minimized, fullscreen, layer, alpha, ownerName, isValid (Hashable)
 │   │   ├── AppGroup.swift          # Bundle grouping: windows[WindowInfo], icon, active state, insertionOrder, isRunning, isPinned, hasMultipleWindows (Hashable)
-│   │   └── TaskbarSettings.swift   # Singleton, @Published + NotificationCenter, UserDefaults persistence (style, barAlignment, barSpacing, iconSize, showStartButton, showAppsButton, showAppNames, showThumbnails, showOnAllScreens, backgroundTheme, constrainZoomedWindows, hideOnFullscreen, quitOnLastWindowClose, launchAtLogin, animationsEnabled, hoverDelay, customBackgroundColor, pinnedBundleIdentifiers, neverQuitBundleIdentifiers, showRunningAppsWithoutWindows, language)
+│   │   └── TaskbarSettings.swift   # Singleton, @Published + NotificationCenter, UserDefaults persistence (style, barAlignment, barSpacing, iconSize, showStartButton, showAppsButton, showAppNames, showThumbnails, showOnAllScreens, backgroundTheme, constrainZoomedWindows, hideOnFullscreen, shrinkDockInMissionControl, quitOnLastWindowClose, launchAtLogin, animationsEnabled, hoverDelay, customBackgroundColor, pinnedBundleIdentifiers, neverQuitBundleIdentifiers, showRunningAppsWithoutWindows, language)
 │   ├── Services/
 │   │   ├── WindowManager.swift     # Central orchestrator: app groups, polling (0.5s), activate/cycle apps, context menus, drag-to-reorder, pin/unpin, focus tracking, MenuItemActions singleton
 │   │   ├── WindowGroupingEngine.swift # Pure window-grouping logic (merge/dedup, sort, closed-app eligibility, resurrection filter, insertion-order TTL, launch grace, zoomed-window math, miss tracker) — unit tested
 │   │   ├── AccessibilityService.swift# AX wrappers: raise/minimize/unminimize/close/toggle-fullscreen windows, windowsForPID, windowElement lookup
 │   │   ├── AXObserverManager.swift # Per-PID AXObserver C callbacks for window events
 │   │   ├── WorkspaceMonitor.swift  # NSWorkspace notifications (launch/terminate/activate/deactivate/screens)
-│   │   ├── DockManager.swift       # Save/restore Dock autohide/coexist via defaults + killall, ~/.config/opentaskbar/dock-state.plist
+│   │   ├── DockManager.swift       # Save/restore Dock autohide + opt-in Mission Control shrink via defaults + killall, ~/.config/opentaskbar/dock-state.plist
 │   │   ├── ThemeManager.swift      # Background theme resolution (system/dark/light/custom; translucent vibrancy)
 │   │   ├── ThumbnailService.swift  # Async SCScreenshotManager (macOS 14+) / CGWindowList fallback
 │   │   └── Update/                 # Self-update pipeline (see docs/AUTO_UPDATE.md)

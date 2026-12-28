@@ -94,6 +94,7 @@
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";
 "settings.showAppsButton" = "ऐप्स बटन दिखाएँ";
 "settings.hideOnFullscreen" = "फ़ुलस्क्रीन पर टास्कबार छिपाएँ";
+"settings.shrinkDockInMissionControl" = "Mission Control में Dock को छोटा करें";
 "settings.quitAppsWhenWindowsClose" = "सभी विंडो बंद होने पर ऐप्स से बाहर निकलें";
 "settings.keepZoomedWindowsAboveTaskbar" = "ज़ूम की गई विंडो को टास्कबार के ऊपर रखें";
 "settings.showRunningAppsWithoutWindows" = "बिना विंडो वाले चल रहे ऐप्स दिखाएँ";

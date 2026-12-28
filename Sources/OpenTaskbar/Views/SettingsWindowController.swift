@@ -363,6 +363,7 @@ final class SettingsWindowController {
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
         checkbox(L10n.showAppsButton, action: #selector(appsButtonChanged(_:)), state: settings.showAppsButton ? .on : .off)
         checkbox(L10n.hideOnFullscreen, action: #selector(hideOnFullscreenChanged(_:)), state: settings.hideOnFullscreen ? .on : .off)
+        checkbox(L10n.shrinkDockInMissionControl, action: #selector(shrinkDockInMissionControlChanged(_:)), state: settings.shrinkDockInMissionControl ? .on : .off)
         checkbox(L10n.quitAppsWhenWindowsClose, action: #selector(quitOnCloseChanged(_:)), state: settings.quitOnLastWindowClose ? .on : .off)
         checkbox(L10n.keepZoomedWindowsAboveTaskbar, action: #selector(constrainZoomedChanged(_:)), state: settings.constrainZoomedWindows ? .on : .off)
         checkbox(L10n.showRunningAppsWithoutWindows, action: #selector(showRunningAppsWithoutWindowsChanged(_:)), state: settings.showRunningAppsWithoutWindows ? .on : .off)
@@ -485,6 +486,10 @@ final class SettingsWindowController {
         settings.hideOnFullscreen = sender.state == .on
     }
 
+    @objc private func shrinkDockInMissionControlChanged(_ sender: NSButton) {
+        settings.shrinkDockInMissionControl = sender.state == .on
+    }
+
     @objc private func showRunningAppsWithoutWindowsChanged(_ sender: NSButton) {
         settings.showRunningAppsWithoutWindows = sender.state == .on
     }
@@ -564,6 +569,7 @@ final class SettingsWindowController {
         settings.iconSize = 32.0
         settings.quitOnLastWindowClose = false
         settings.hideOnFullscreen = true
+        settings.shrinkDockInMissionControl = false
         settings.launchAtLogin = true
         settings.animationsEnabled = true
         settings.constrainZoomedWindows = false

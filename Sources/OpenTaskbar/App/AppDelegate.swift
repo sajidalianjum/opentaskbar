@@ -67,7 +67,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if settings.launchAtLogin {
             LoginItemManager.setLaunchAtLogin(true)
         }
-        dockManager.hideDock()
+        dockManager.hideDock(shrinkDockInMissionControl: settings.shrinkDockInMissionControl)
         createTaskbarPanels()
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
         let askedKey = "screenRecordingRequestedForBuild"
@@ -89,7 +89,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.rebuildStatusMenu()
+            guard let self else { return }
+            self.rebuildStatusMenu()
+            self.dockManager.applyDockShrink(enabled: self.settings.shrinkDockInMissionControl)
         }
     }
 

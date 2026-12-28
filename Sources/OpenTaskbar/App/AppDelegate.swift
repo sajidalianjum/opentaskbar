@@ -68,6 +68,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         dockManager.hideDock()
         createTaskbarPanels()
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        let askedKey = "screenRecordingRequestedForBuild"
+        if PermissionsManager.shouldAskForScreenRecording(
+            showThumbnails: settings.showThumbnails,
+            granted: PermissionsManager.shared.isScreenRecordingGranted,
+            askedForBuild: UserDefaults.standard.string(forKey: askedKey),
+            currentBuild: build
+        ) {
+            UserDefaults.standard.set(build, forKey: askedKey)
+            PermissionsManager.shared.requestScreenRecording()
+        }
         windowManager.start()
         setupStatusItem()
         setupAutoUpdate()

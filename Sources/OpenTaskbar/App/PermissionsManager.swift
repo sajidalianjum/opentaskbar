@@ -25,4 +25,10 @@ final class PermissionsManager {
     func requestScreenRecording() {
         CGRequestScreenCaptureAccess()
     }
+
+    /// The setting only asks when it is switched on. After an update the installer resets the grant
+    /// while the setting stays on, so hover would silently fall back to the list: ask once per build.
+    static func shouldAskForScreenRecording(showThumbnails: Bool, granted: Bool, askedForBuild: String?, currentBuild: String) -> Bool {
+        showThumbnails && !granted && askedForBuild != currentBuild
+    }
 }

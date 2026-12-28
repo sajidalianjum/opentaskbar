@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "إنهاء %@ بالقوة";
 
 "tooltip.searchSpotlight" = "بحث (Spotlight)";
+"tooltip.apps" = "التطبيقات";
 "accessibility.search" = "بحث";
 "accessibility.moreApps" = "المزيد من التطبيقات";
 "overflow.more" = "+%d إضافية";
@@ -91,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "تصغير النوافذ أو التبديل بينها عند النقر على التطبيق النشط";
 "settings.showAppNames" = "إظهار أسماء التطبيقات";
 "settings.showSpotlightButton" = "إظهار زر Spotlight";
+"settings.showAppsButton" = "إظهار زر التطبيقات";
 "settings.hideOnFullscreen" = "إخفاء شريط المهام في وضع ملء الشاشة";
 "settings.quitAppsWhenWindowsClose" = "إنهاء التطبيقات عند إغلاق جميع النوافذ";
 "settings.keepZoomedWindowsAboveTaskbar" = "إبقاء النوافذ المكبرة فوق شريط المهام";

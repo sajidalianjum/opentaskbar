@@ -98,4 +98,12 @@ final class DockManagerTests: XCTestCase {
         manager.loadStateFromFile()
         XCTAssertTrue(manager.savedState.isEmpty)
     }
+
+    // A Dock that was just restarted drops the Apps toggle for ~2-3 s, so Apps clicks wait.
+    func testAppsToggleWaitsUntilARestartedDockIsReady() {
+        let restart = Date(timeIntervalSince1970: 1_000)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart.addingTimeInterval(1), lastRestart: restart), 2, accuracy: 0.001)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart.addingTimeInterval(5), lastRestart: restart), 0)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart, lastRestart: nil), 0)
+    }
 }

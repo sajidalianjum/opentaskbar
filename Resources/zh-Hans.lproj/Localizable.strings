@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "强制退出 %@";
 
 "tooltip.searchSpotlight" = "搜索（聚焦）";
+"tooltip.apps" = "应用";
 "accessibility.search" = "搜索";
 "accessibility.moreApps" = "更多应用";
 "overflow.more" = "+%d 个";
@@ -91,6 +92,7 @@
 "settings.minimizeOnActiveAppClick" = "点击活动应用时最小化或切换窗口";
 "settings.showAppNames" = "显示应用名称";
 "settings.showSpotlightButton" = "显示聚焦按钮";
+"settings.showAppsButton" = "显示应用按钮";
 "settings.hideOnFullscreen" = "全屏时隐藏任务栏";
 "settings.quitAppsWhenWindowsClose" = "所有窗口关闭时退出应用";
 "settings.keepZoomedWindowsAboveTaskbar" = "将缩放窗口保持在任务栏上方";

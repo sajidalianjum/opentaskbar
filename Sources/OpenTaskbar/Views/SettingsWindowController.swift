@@ -361,6 +361,7 @@ final class SettingsWindowController {
         checkbox(L10n.minimizeOnActiveAppClick, action: #selector(minimizeOnActiveAppClickChanged(_:)), state: settings.minimizeOnActiveAppClick ? .on : .off)
         checkbox(L10n.showAppNames, action: #selector(namesChanged(_:)), state: settings.showAppNames ? .on : .off)
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
+        checkbox(L10n.showAppsButton, action: #selector(appsButtonChanged(_:)), state: settings.showAppsButton ? .on : .off)
         checkbox(L10n.hideOnFullscreen, action: #selector(hideOnFullscreenChanged(_:)), state: settings.hideOnFullscreen ? .on : .off)
         checkbox(L10n.quitAppsWhenWindowsClose, action: #selector(quitOnCloseChanged(_:)), state: settings.quitOnLastWindowClose ? .on : .off)
         checkbox(L10n.keepZoomedWindowsAboveTaskbar, action: #selector(constrainZoomedChanged(_:)), state: settings.constrainZoomedWindows ? .on : .off)
@@ -464,6 +465,10 @@ final class SettingsWindowController {
         settings.showStartButton = sender.state == .on
     }
 
+    @objc private func appsButtonChanged(_ sender: NSButton) {
+        settings.showAppsButton = sender.state == .on
+    }
+
     @objc private func allScreensChanged(_ sender: NSButton) {
         settings.showOnAllScreens = sender.state == .on
     }
@@ -551,6 +556,7 @@ final class SettingsWindowController {
         settings.minimizeOnActiveAppClick = true
         settings.showAppNames = false
         settings.showStartButton = true
+        settings.showAppsButton = true
         settings.showOnAllScreens = true
         settings.barAlignment = .center
         settings.style = .taskbar

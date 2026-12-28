@@ -167,6 +167,20 @@ final class TaskbarSettingsTests: XCTestCase {
         settings.minimizeOnActiveAppClick = original
     }
 
+    func testShowAppsButtonPersistsIndependentlyOfSpotlightButton() {
+        let settings = TaskbarSettings.shared
+        let original = (settings.showAppsButton, settings.showStartButton)
+        defer { (settings.showAppsButton, settings.showStartButton) = original }
+
+        settings.showStartButton = true
+        settings.showAppsButton = false
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showAppsButton") as? Bool, false)
+        XCTAssertTrue(settings.showStartButton)
+
+        settings.showAppsButton = true
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showAppsButton") as? Bool, true)
+    }
+
     func testLanguageChangePersistsToUserDefaults() {
         let settings = TaskbarSettings.shared
         let original = settings.language

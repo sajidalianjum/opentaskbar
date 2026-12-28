@@ -4,10 +4,16 @@ final class DockManager {
     struct DockState: Equatable {
         var autohide: Bool
         var autohideDelay: Double?
+        // nil: not recorded (leave the Dock's size alone); 0: the key was unset (delete it).
+        var tileSize: Double?
+        // nil: not recorded; "": the key was unset (delete it).
+        var orientation: String?
 
-        init(autohide: Bool, autohideDelay: Double?) {
+        init(autohide: Bool, autohideDelay: Double?, tileSize: Double? = nil, orientation: String? = nil) {
             self.autohide = autohide
             self.autohideDelay = autohideDelay
+            self.tileSize = tileSize
+            self.orientation = orientation
         }
 
         init(dict: [String: Any]) {
@@ -19,12 +25,20 @@ final class DockManager {
             } else {
                 autohideDelay = nil
             }
+            tileSize = (dict["tilesize"] as? NSNumber)?.doubleValue
+            orientation = dict["orientation"] as? String
         }
 
         var asDictionary: [String: Any] {
             var dict: [String: Any] = ["autohide": autohide]
             if let autohideDelay {
                 dict["autohide-delay"] = autohideDelay
+            }
+            if let tileSize {
+                dict["tilesize"] = tileSize
+            }
+            if let orientation {
+                dict["orientation"] = orientation
             }
             return dict
         }
@@ -37,6 +51,16 @@ final class DockManager {
                 commands.append(["write", domain, "autohide-delay", "-float", "\(autohideDelay)"])
             } else {
                 commands.append(["delete", domain, "autohide-delay"])
+            }
+            if let tileSize {
+                commands.append(tileSize > 0
+                    ? ["write", domain, "tilesize", "-float", "\(tileSize)"]
+                    : ["delete", domain, "tilesize"])
+            }
+            if let orientation {
+                commands.append(orientation.isEmpty
+                    ? ["delete", domain, "orientation"]
+                    : ["write", domain, "orientation", "-string", orientation])
             }
             return commands
         }
@@ -57,10 +81,33 @@ final class DockManager {
     func hideDock() {
         if !hasSavedState() {
             saveCurrentDockState()
+        } else {
+            recordMissingDockState()
         }
         runDefaults(["write", "com.apple.dock", "autohide", "-bool", "true"])
         runDefaults(["write", "com.apple.dock", "autohide-delay", "-float", "1000"])
+        // Mission Control always shows the Dock; at size 1 it is only a sliver (smaller is ignored),
+        // and at the bottom that sliver sits behind the taskbar.
+        runDefaults(["write", "com.apple.dock", "tilesize", "-float", "1"])
+        runDefaults(["write", "com.apple.dock", "orientation", "-string", "bottom"])
         restartDock()
+    }
+
+    /// A state file from an older build lacks the size and position; record the current ones before changing them.
+    func recordMissingDockState() {
+        loadStateFromFile()
+        guard savedState["tilesize"] == nil || savedState["orientation"] == nil else { return }
+        if savedState["tilesize"] == nil { savedState["tilesize"] = currentTileSize() }
+        if savedState["orientation"] == nil { savedState["orientation"] = currentOrientation() }
+        writeSavedState()
+    }
+
+    private func currentOrientation() -> String {
+        shellReadDefaults("read", "com.apple.dock", "orientation") ?? ""
+    }
+
+    private func currentTileSize() -> Double {
+        Double(shellReadDefaults("read", "com.apple.dock", "tilesize") ?? "") ?? 0
     }
 
     func autoHideDock() {
@@ -103,9 +150,14 @@ final class DockManager {
     func saveCurrentDockState() {
         savedState = [
             "autohide": shellReadDefaults("read", "com.apple.dock", "autohide") == "1",
-            "autohide-delay": Double(shellReadDefaults("read", "com.apple.dock", "autohide-delay") ?? "0.5") ?? 0.5
+            "autohide-delay": Double(shellReadDefaults("read", "com.apple.dock", "autohide-delay") ?? "0.5") ?? 0.5,
+            "tilesize": currentTileSize(),
+            "orientation": currentOrientation()
         ]
+        writeSavedState()
+    }
 
+    private func writeSavedState() {
         let dir = (defaultsPath as NSString).deletingLastPathComponent
         try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         (savedState as NSDictionary).write(toFile: defaultsPath, atomically: true)

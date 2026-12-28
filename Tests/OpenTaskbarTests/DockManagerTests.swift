@@ -58,6 +58,70 @@ final class DockManagerTests: XCTestCase {
         XCTAssertEqual(commands[1], ["delete", "com.apple.dock", "autohide-delay"])
     }
 
+    // MARK: tile size — shrunk while running so Mission Control shows only a sliver
+
+    func testRestoreArgsWriteRecordedTileSize() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 31)
+        let commands = state.restoreCommandArgs(for: "com.apple.dock")
+        XCTAssertEqual(commands.last, ["write", "com.apple.dock", "tilesize", "-float", "31.0"])
+    }
+
+    func testRestoreArgsDeleteTileSizeThatWasNotSet() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 0)
+        let commands = state.restoreCommandArgs(for: "com.apple.dock")
+        XCTAssertEqual(commands.last, ["delete", "com.apple.dock", "tilesize"])
+    }
+
+    func testDockStateRoundTripWithTileSize() {
+        let original = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 31)
+        XCTAssertEqual(DockManager.DockState(dict: original.asDictionary), original)
+    }
+
+    // A state file saved by an older build has no tile size: record it before shrinking the Dock.
+    func testMissingTileSizeIsRecordedInAnOlderStateFile() {
+        (["autohide": true, "autohide-delay": 0.5] as NSDictionary).write(toFile: tempDefaultsPath(), atomically: true)
+        let manager = DockManager(defaultsPath: tempDefaultsPath())
+        manager.recordMissingDockState()
+        let plist = NSDictionary(contentsOfFile: tempDefaultsPath()) as? [String: Any]
+        XCTAssertNotNil(plist?["tilesize"])
+        XCTAssertEqual(plist?["autohide-delay"] as? Double, 0.5)
+    }
+
+    func testRecordedTileSizeIsNotOverwritten() {
+        (["autohide": true, "tilesize": 20.0] as NSDictionary).write(toFile: tempDefaultsPath(), atomically: true)
+        let manager = DockManager(defaultsPath: tempDefaultsPath())
+        manager.recordMissingDockState()
+        let plist = NSDictionary(contentsOfFile: tempDefaultsPath()) as? [String: Any]
+        XCTAssertEqual(plist?["tilesize"] as? Double, 20)
+    }
+
+    // At the bottom the shrunken Dock sits behind the taskbar in Mission Control.
+    func testRestoreArgsWriteRecordedOrientation() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, orientation: "left")
+        XCTAssertEqual(state.restoreCommandArgs(for: "com.apple.dock").last,
+                       ["write", "com.apple.dock", "orientation", "-string", "left"])
+    }
+
+    func testRestoreArgsDeleteOrientationThatWasNotSet() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, orientation: "")
+        XCTAssertEqual(state.restoreCommandArgs(for: "com.apple.dock").last,
+                       ["delete", "com.apple.dock", "orientation"])
+    }
+
+    func testDockStateRoundTripWithOrientation() {
+        let original = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 31, orientation: "left")
+        XCTAssertEqual(DockManager.DockState(dict: original.asDictionary), original)
+    }
+
+    func testMissingOrientationIsRecordedInAnOlderStateFile() {
+        (["autohide": true, "tilesize": 31.0] as NSDictionary).write(toFile: tempDefaultsPath(), atomically: true)
+        let manager = DockManager(defaultsPath: tempDefaultsPath())
+        manager.recordMissingDockState()
+        let plist = NSDictionary(contentsOfFile: tempDefaultsPath()) as? [String: Any]
+        XCTAssertNotNil(plist?["orientation"])
+        XCTAssertEqual(plist?["tilesize"] as? Double, 31)
+    }
+
     // MARK: file round-trip with injected temp path
 
     func testSaveWritesFileAndHasSavedState() {
@@ -75,6 +139,8 @@ final class DockManagerTests: XCTestCase {
         }
         XCTAssertNotNil(plist["autohide"])
         XCTAssertNotNil(plist["autohide-delay"])
+        XCTAssertNotNil(plist["tilesize"])
+        XCTAssertNotNil(plist["orientation"])
     }
 
     func testLoadStateFromFileRoundTripsSavedValues() {

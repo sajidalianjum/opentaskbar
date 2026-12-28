@@ -65,6 +65,7 @@ OpenTaskbar/
 │   │   └── TaskbarSettings.swift   # Singleton, @Published + NotificationCenter, UserDefaults persistence (style, barAlignment, barSpacing, iconSize, showStartButton, showAppsButton, showWindowsFromAllSpaces, showAppNames, showThumbnails, showOnAllScreens, backgroundTheme, constrainZoomedWindows, hideOnFullscreen, revealTaskbarOnFullscreenEdge, shrinkDockInMissionControl, quitOnLastWindowClose, launchAtLogin, animationsEnabled, hoverDelay, customBackgroundColor, pinnedBundleIdentifiers, neverQuitBundleIdentifiers, showRunningAppsWithoutWindows, language)
 │   ├── Services/
 │   │   ├── WindowManager.swift     # Central orchestrator: app groups, polling (0.5s), activate/cycle apps, context menus, drag-to-reorder, pin/unpin, focus tracking, MenuItemActions singleton
+│   │   ├── AppsLauncher.swift      # Direct Dock Apps-view toggle, transition queueing, Spotlight reconnect recovery
 │   │   ├── WindowGroupingEngine.swift # Pure window-grouping logic (merge/dedup, sort, closed-app eligibility, resurrection filter, insertion-order TTL, launch grace, zoomed-window math, miss tracker) — unit tested
 │   │   ├── AccessibilityService.swift# AX wrappers: raise/minimize/unminimize/close/toggle-fullscreen windows, windowsForPID, windowElement lookup
 │   │   ├── AXObserverManager.swift # Per-PID AXObserver C callbacks for window events

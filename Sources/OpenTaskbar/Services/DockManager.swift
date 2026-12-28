@@ -207,12 +207,21 @@ final class DockManager {
     }
 
     private func restartDock() {
+        runKillall(["Dock"])
+        Self.lastRestart = Date()
+        // On macOS 26 the Apps view is rendered by Spotlight through an XPC connection to
+        // Dock's com.apple.dock.spotlight service. Restarting Dock interrupts that connection
+        // and Spotlight does not always reconnect, which silently breaks Apps.app toggles
+        // ("No session to send message with"). Bounce Spotlight so it reconnects to the new Dock.
+        runKillall(["Spotlight"])
+    }
+
+    private func runKillall(_ names: [String]) {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
-        process.arguments = ["Dock"]
+        process.arguments = names
         try? process.run()
         process.waitUntilExit()
-        Self.lastRestart = Date()
     }
 
     private func shellReadDefaults(_ args: String...) -> String? {

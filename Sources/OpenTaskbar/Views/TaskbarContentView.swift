@@ -491,15 +491,16 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
     // Apps.app (macOS 26+) replaced Launchpad; older systems keep Launchpad, then Spotlight.
     @objc private func appsClicked(_ sender: StartMenuButton) {
-        let launcher = ["com.apple.apps.launcher", "com.apple.launchpad.launcher"].lazy
-            .compactMap { NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0) }
-            .first
+        if NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.apps.launcher") != nil,
+           AppsLauncher.isAvailable {
+            AppsLauncher.shared.toggle()
+            return
+        }
+        let launcher = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.launchpad.launcher")
         guard let launcher else {
             startMenuClicked(sender)
             return
         }
-        // The launcher only asks the Dock to toggle the Apps view, and a Dock that OpenTaskbar just
-        // restarted (to hide it at launch) drops that request, so wait until it listens again.
         let open = { NSWorkspace.shared.openApplication(at: launcher, configuration: NSWorkspace.OpenConfiguration()) }
         let delay = DockManager.delayUntilReady()
         if delay > 0 {

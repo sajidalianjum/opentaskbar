@@ -242,7 +242,7 @@ final class TaskbarSettings {
         self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? false
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
         self.revealTaskbarOnFullscreenEdge = defaults.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool ?? true
-        self.shrinkDockInMissionControl = defaults.object(forKey: "shrinkDockInMissionControl") as? Bool ?? false
+        self.shrinkDockInMissionControl = defaults.object(forKey: "shrinkDockInMissionControl") as? Bool ?? true
         self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? false
         self.language = defaults.string(forKey: "language") ?? ""
         self.backgroundTheme = BackgroundTheme(rawValue: defaults.string(forKey: "backgroundTheme") ?? "") ?? .system

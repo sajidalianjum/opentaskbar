@@ -591,7 +591,7 @@ final class SettingsWindowController {
         settings.quitOnLastWindowClose = false
         settings.hideOnFullscreen = true
         settings.revealTaskbarOnFullscreenEdge = true
-        settings.shrinkDockInMissionControl = false
+        settings.shrinkDockInMissionControl = true
         settings.launchAtLogin = true
         settings.animationsEnabled = true
         settings.constrainZoomedWindows = false

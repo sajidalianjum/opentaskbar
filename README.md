@@ -163,7 +163,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
 | Display Options | Reveal Taskbar at Bottom Edge on Fullscreen | On | With Hide Taskbar on Fullscreen, move the pointer to the bottom edge of a fullscreen Space to reveal the taskbar |
-| Display Options | Shrink Dock in Mission Control | Off | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |
+| Display Options | Shrink Dock in Mission Control | On | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
 | Display Options | Keep Zoomed Windows Above Taskbar | Off | Prevent zoomed windows from overlapping the bar |
 | Updates | Automatically Check for Updates | On | Check the release feed once a day |

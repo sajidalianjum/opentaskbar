@@ -2,6 +2,10 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var taskbarPanels: [CGDirectDisplayID: TaskbarPanel] = [:]
+    private var spaceSyncTimer: Timer?
+    private var revealMonitor: Any?
+    private var spaceChangeObserver: NSObjectProtocol?
+    private var concealTimer: Timer?
     private let windowManager = WindowManager()
     private let dockManager = DockManager()
     private let crashGuard: CrashGuard
@@ -72,12 +76,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
 
+        // The previous run is now accounted for. Clear the marker so a later hard
+        // crash is detected even after a run that started cleanly.
         CrashGuard.clearCleanExit()
+
         if settings.launchAtLogin {
             LoginItemManager.setLaunchAtLogin(true)
         }
-        dockManager.hideDock()
+        dockManager.hideDock(shrinkDockInMissionControl: settings.shrinkDockInMissionControl)
         createTaskbarPanels()
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        let askedKey = "screenRecordingRequestedForBuild"
+        if PermissionsManager.shouldAskForScreenRecording(
+            showThumbnails: settings.showThumbnails,
+            granted: PermissionsManager.shared.isScreenRecordingGranted,
+            askedForBuild: UserDefaults.standard.string(forKey: askedKey),
+            currentBuild: build
+        ) {
+            UserDefaults.standard.set(build, forKey: askedKey)
+            PermissionsManager.shared.requestScreenRecording()
+        }
         windowManager.start()
         setupStatusItem()
         setupAutoUpdate()
@@ -87,7 +105,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            self?.rebuildStatusMenu()
+            guard let self else { return }
+            self.rebuildStatusMenu()
+            self.dockManager.applyDockShrink(enabled: self.settings.shrinkDockInMissionControl)
+            self.updateFullscreenReveal()
         }
     }
 
@@ -134,11 +155,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.updatePanelVisibility(fullscreenScreens: screens)
         }
 
+        if SpaceMembership.isAvailable {
+            spaceSyncTimer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+                self?.taskbarPanels.values.forEach { $0.syncSpaces() }
+            }
+            spaceSyncTimer?.tolerance = 0.05
+        }
+
         for screen in NSScreen.screens {
             let panel = TaskbarPanel(screen: screen, windowManager: windowManager)
             taskbarPanels[screen.displayID] = panel
             panel.orderFront(nil)
+            panel.syncSpaces()
         }
+        updateFullscreenReveal()
 
         NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification,
@@ -146,6 +176,81 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             queue: .main
         ) { [weak self] _ in
             self?.updatePanelsForScreenChanges()
+        }
+    }
+
+    private func screen(for displayID: CGDirectDisplayID) -> NSScreen? {
+        NSScreen.screens.first { $0.displayID == displayID }
+    }
+
+    private var isFullscreenRevealActive: Bool {
+        SpaceMembership.isAvailable && settings.hideOnFullscreen && settings.revealTaskbarOnFullscreenEdge
+    }
+
+    private func updateFullscreenReveal() {
+        if isFullscreenRevealActive {
+            if revealMonitor == nil {
+                // Global monitors see the pointer while a fullscreen app (another process) is in front.
+                revealMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged]) { [weak self] _ in
+                    self?.revealIfPointerAtBottomEdge()
+                }
+            }
+            if spaceChangeObserver == nil {
+                spaceChangeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+                    forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main
+                ) { [weak self] _ in
+                    self?.concealRevealedPanels(force: true)
+                }
+            }
+        } else {
+            if let revealMonitor {
+                NSEvent.removeMonitor(revealMonitor)
+                self.revealMonitor = nil
+            }
+            if let spaceChangeObserver {
+                NSWorkspace.shared.notificationCenter.removeObserver(spaceChangeObserver)
+                self.spaceChangeObserver = nil
+            }
+            concealRevealedPanels(force: true)
+        }
+    }
+
+    private func revealIfPointerAtBottomEdge() {
+        guard isFullscreenRevealActive else { return }
+        let mouse = NSEvent.mouseLocation
+        let screenFrames = NSScreen.screens.map(\.frame)
+        for (displayID, panel) in taskbarPanels where panel.revealedSpace == nil {
+            guard let screen = screen(for: displayID),
+                  FullscreenReveal.shouldReveal(mouse: mouse, screenFrame: screen.frame, otherScreenFrames: screenFrames),
+                  let space = FullscreenReveal.activeFullscreenSpace(from: SpaceMembership.spaces(for: screen))
+            else { continue }
+            panel.reveal(in: space, on: screen)
+            if concealTimer == nil {
+                let timer = Timer(timeInterval: 0.15, repeats: true) { [weak self] _ in
+                    self?.concealRevealedPanels(force: false)
+                }
+                RunLoop.main.add(timer, forMode: .common)
+                concealTimer = timer
+            }
+        }
+    }
+
+    private func concealRevealedPanels(force: Bool) {
+        let mouse = NSEvent.mouseLocation
+        // The revealed bar plus visible popovers/tooltips it opened; hidden alpha-0 panels don't count.
+        let revealedFrames = taskbarPanels.values.filter { $0.revealedSpace != nil }.map(\.frame)
+        let popoverFrames = NSApp.windows.filter { window in
+            !(window is TaskbarPanel) && window.isVisible && window.alphaValue > 0.01
+        }.map(\.frame)
+        let keepAreas = revealedFrames + popoverFrames
+        for (displayID, panel) in taskbarPanels where panel.revealedSpace != nil {
+            guard force || FullscreenReveal.shouldConceal(mouse: mouse, keepAreas: keepAreas),
+                  let screen = screen(for: displayID) else { continue }
+            panel.conceal(on: screen)
+        }
+        if !taskbarPanels.values.contains(where: { $0.revealedSpace != nil }) {
+            concealTimer?.invalidate()
+            concealTimer = nil
         }
     }
 
@@ -165,6 +270,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let panel = TaskbarPanel(screen: screen, windowManager: windowManager)
             taskbarPanels[screen.displayID] = panel
             panel.orderFront(nil)
+            panel.syncSpaces()
         }
 
         for id in existingIDs.subtracting(currentIDs) {

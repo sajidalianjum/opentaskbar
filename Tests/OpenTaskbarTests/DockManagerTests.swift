@@ -58,6 +58,50 @@ final class DockManagerTests: XCTestCase {
         XCTAssertEqual(commands[1], ["delete", "com.apple.dock", "autohide-delay"])
     }
 
+    // MARK: tile size — shrunk while running so Mission Control shows only a sliver
+
+    func testRestoreArgsWriteRecordedTileSize() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 31)
+        let commands = state.restoreCommandArgs(for: "com.apple.dock")
+        XCTAssertEqual(commands.last, ["write", "com.apple.dock", "tilesize", "-float", "31.0"])
+    }
+
+    func testRestoreArgsDeleteTileSizeThatWasNotSet() {
+        let state = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 0)
+        let commands = state.restoreCommandArgs(for: "com.apple.dock")
+        XCTAssertEqual(commands.last, ["delete", "com.apple.dock", "tilesize"])
+    }
+
+    func testDockStateRoundTripWithTileSize() {
+        let original = DockManager.DockState(autohide: true, autohideDelay: 0.5, tileSize: 31)
+        XCTAssertEqual(DockManager.DockState(dict: original.asDictionary), original)
+    }
+
+    func testRestoreStateRestoresTileSizeWhileStillForced() {
+        let saved: [String: Any] = [
+            "autohide": true,
+            "autohide-delay": 0.5,
+            "tilesize": 31.0
+        ]
+        let state = DockManager.restoreState(from: saved, currentTileSize: DockManager.shrunkTileSize)
+        XCTAssertEqual(state.tileSize, 31)
+    }
+
+    func testRestoreStateKeepsUserChangedTileSize() {
+        let saved: [String: Any] = [
+            "autohide": true,
+            "autohide-delay": 0.5,
+            "tilesize": 31.0
+        ]
+        let state = DockManager.restoreState(from: saved, currentTileSize: 48)
+        XCTAssertNil(state.tileSize)
+    }
+
+    func testRestoreStateWithoutRecordedTileSizeLeavesItAlone() {
+        let state = DockManager.restoreState(from: ["autohide": true], currentTileSize: 1)
+        XCTAssertNil(state.tileSize)
+    }
+
     // MARK: file round-trip with injected temp path
 
     func testSaveWritesFileAndHasSavedState() {
@@ -75,6 +119,7 @@ final class DockManagerTests: XCTestCase {
         }
         XCTAssertNotNil(plist["autohide"])
         XCTAssertNotNil(plist["autohide-delay"])
+        XCTAssertNil(plist["tilesize"])
     }
 
     func testLoadStateFromFileRoundTripsSavedValues() {
@@ -97,5 +142,13 @@ final class DockManagerTests: XCTestCase {
         let manager = DockManager(defaultsPath: tempDefaultsPath())
         manager.loadStateFromFile()
         XCTAssertTrue(manager.savedState.isEmpty)
+    }
+
+    // A Dock that was just restarted drops the Apps toggle for ~2-3 s, so Apps clicks wait.
+    func testAppsToggleWaitsUntilARestartedDockIsReady() {
+        let restart = Date(timeIntervalSince1970: 1_000)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart.addingTimeInterval(1), lastRestart: restart), 2, accuracy: 0.001)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart.addingTimeInterval(5), lastRestart: restart), 0)
+        XCTAssertEqual(DockManager.delayUntilReady(now: restart, lastRestart: nil), 0)
     }
 }

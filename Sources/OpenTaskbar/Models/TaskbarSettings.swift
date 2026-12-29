@@ -59,6 +59,14 @@ final class TaskbarSettings {
         didSet { UserDefaults.standard.set(showStartButton, forKey: "showStartButton"); postChange() }
     }
 
+    @Published var showAppsButton: Bool {
+        didSet { UserDefaults.standard.set(showAppsButton, forKey: "showAppsButton"); postChange() }
+    }
+
+    @Published var showWindowsFromAllSpaces: Bool {
+        didSet { UserDefaults.standard.set(showWindowsFromAllSpaces, forKey: "showWindowsFromAllSpaces"); postChange() }
+    }
+
         @Published var backgroundTheme: BackgroundTheme {
             didSet {
                 UserDefaults.standard.set(backgroundTheme.rawValue, forKey: "backgroundTheme")
@@ -76,6 +84,14 @@ final class TaskbarSettings {
 
     @Published var hideOnFullscreen: Bool {
         didSet { UserDefaults.standard.set(hideOnFullscreen, forKey: "hideOnFullscreen"); postChange() }
+    }
+
+    @Published var revealTaskbarOnFullscreenEdge: Bool {
+        didSet { UserDefaults.standard.set(revealTaskbarOnFullscreenEdge, forKey: "revealTaskbarOnFullscreenEdge"); postChange() }
+    }
+
+    @Published var shrinkDockInMissionControl: Bool {
+        didSet { UserDefaults.standard.set(shrinkDockInMissionControl, forKey: "shrinkDockInMissionControl"); postChange() }
     }
 
     @Published var showRunningAppsWithoutWindows: Bool {
@@ -208,6 +224,8 @@ final class TaskbarSettings {
         self.showThumbnails = defaults.object(forKey: "showThumbnails") as? Bool ?? false
         self.minimizeOnActiveAppClick = defaults.object(forKey: "minimizeOnActiveAppClick") as? Bool ?? true
         self.showStartButton = defaults.object(forKey: "showStartButton") as? Bool ?? true
+        self.showAppsButton = defaults.object(forKey: "showAppsButton") as? Bool ?? true
+        self.showWindowsFromAllSpaces = defaults.object(forKey: "showWindowsFromAllSpaces") as? Bool ?? false
         self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? true
         self.showOnAllScreens = defaults.object(forKey: "showOnAllScreens") as? Bool ?? true
         self.barAlignment = BarAlignment(rawValue: defaults.string(forKey: "barAlignment") ?? "") ?? .center
@@ -223,6 +241,8 @@ final class TaskbarSettings {
         self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? false
         self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? true
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
+        self.revealTaskbarOnFullscreenEdge = defaults.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool ?? true
+        self.shrinkDockInMissionControl = defaults.object(forKey: "shrinkDockInMissionControl") as? Bool ?? true
         self.showRunningAppsWithoutWindows = defaults.object(forKey: "showRunningAppsWithoutWindows") as? Bool ?? false
         self.language = defaults.string(forKey: "language") ?? ""
         self.backgroundTheme = BackgroundTheme(rawValue: defaults.string(forKey: "backgroundTheme") ?? "") ?? .system

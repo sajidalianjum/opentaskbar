@@ -21,7 +21,7 @@ A lightweight, macOS menubar utility that replaces the Dock with a customizable,
 - **Pin/unpin** — pinned apps stay on the taskbar even when not running
 - **Per-window activation** — click a window's button to activate or minimize that window
 - **Rich context menus** — per-window activate/close, Close All, Quit / Force Quit / Quit Apps to the Right, "Don't Quit When Closed" protection, and Finder extras (New Window, Open folder, Empty Trash)
-- **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable)
+- **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable) and can be revealed from the bottom edge on fullscreen Spaces
 - **Multi-screen support** — one taskbar per display (configurable)
 - **Two styles** — a full-width *Taskbar* or a floating *Dock*-style pill
 - **Themes** — system / dark / light / custom background color, with automatic translucency (vibrancy)
@@ -157,9 +157,13 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Launch at Login | On | Start automatically at login |
 | Display Options | Enable Animations | On | Launch / minimize / restore animations |
 | Display Options | Show Window Thumbnails on Hover | Off | Live thumbnails vs. window list; requires Screen Recording |
+| Display Options | Show Windows From All Spaces | Off | Include windows from other desktop Spaces in the taskbar; requires Screen Recording for window titles |
 | Display Options | Show Window Titles | On | Show window titles next to icons, falling back to the app name |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
+| Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
+| Display Options | Reveal Taskbar at Bottom Edge on Fullscreen | On | With Hide Taskbar on Fullscreen, move the pointer to the bottom edge of a fullscreen Space to reveal the taskbar |
+| Display Options | Shrink Dock in Mission Control | On | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
 | Display Options | Keep Windows Above Taskbar | On | Resize or move windows that overlap the bar; fullscreen windows are excluded |
 | Updates | Automatically Check for Updates | On | Check the release feed once a day |
@@ -172,7 +176,7 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 - **Window tracking** — a 0.5-second poll of the window list plus `NSWorkspace` notifications (launch/terminate/activate) and per-app `AXObserver` callbacks (open/close/minimize/focus) keep the taskbar in sync without continuous AX traffic.
 - **Window management** — all focus, minimize, close, and fullscreen operations go through the Accessibility (AX) API.
 - **Thumbnails** — live previews are captured asynchronously with ScreenCaptureKit (`SCScreenshotManager`) on macOS 14+, with a `CGWindowList` capture fallback; if capture still fails, the taskbar shows the window list instead.
-- **Hiding the Dock** — the Dock's autohide state is saved to `~/.config/opentaskbar/dock-state.plist` before hiding and restored on quit or crash.
+- **Hiding the Dock** — the Dock's autohide state is saved to `~/.config/opentaskbar/dock-state.plist` before hiding and restored on quit or crash. Enabling **Shrink Dock in Mission Control** also saves the Dock's icon size and sets it to 1 while running, so in Mission Control (which always shows the Dock) it is a thin sliver. The Dock's position is left alone.
 - **Translucency** — the bar is translucent (vibrancy) automatically; enabling **Reduce Transparency** in System Settings forces an opaque bar.
 - **Spotlight button** — simulates `Cmd+Space` via `CGEvent` to open Spotlight. This depends on the standard Spotlight shortcut not being remapped.
 - **Permissions** — Accessibility is polled every 2 seconds until granted; until then a menu-bar item explains what to do, then the app starts.
@@ -186,8 +190,8 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Thumbnails don't show; window list appears instead | Grant **Screen Recording** permission in System Settings to enable thumbnails; the window list is the fallback when capture is unavailable |
 | Thumbnails are black/empty | Screen Recording was granted after launch — relaunch OpenTaskbar |
 | Spotlight button does nothing | The shortcut was remapped or Spotlight is disabled; OpenTaskbar simulates `Cmd+Space` |
-| Taskbar hidden | A fullscreen window is active (disable "Hide Taskbar on Fullscreen"), or check "Show on All Screens" |
-| Dock is gone after an OpenTaskbar crash | If OpenTaskbar crashed and the Dock wasn't restored, bring it back with `defaults write com.apple.dock autohide -bool false && killall Dock` (see [Restore the Dock after a crash](#restore-the-dock-after-a-crash)) |
+| Taskbar hidden | A fullscreen window is active (disable "Hide Taskbar on Fullscreen"), or check "Show on All Screens". On a fullscreen Space, move the pointer to the bottom edge to reveal it |
+| Dock is gone after an OpenTaskbar crash | If OpenTaskbar crashed and the Dock wasn't restored, bring it back with `defaults write com.apple.dock autohide -bool false && defaults delete com.apple.dock tilesize; killall Dock` (see [Restore the Dock after a crash](#restore-the-dock-after-a-crash)) |
 | Gatekeeper blocks the app ("Apple cannot check it…" / "unidentified developer") | Expected for ad-hoc-signed browser downloads. On **macOS 15+**, right-click → Open no longer works — use **System Settings → Privacy & Security → Open Anyway**, or run `xattr -dr com.apple.quarantine /Applications/OpenTaskbar.app`. The [one-line `curl` installer](#from-a-release) avoids this entirely |
 | Access granted but permissions reset after an update | Ad-hoc release builds change signature between versions; re-grant Accessibility / Screen Recording once after updating. Releases signed with a stable identity do not have this issue |
 | Build fails with codesign error | `Scripts/build.sh` signs with the first stable identity it finds and otherwise falls back to ad-hoc signing (`--sign -`), so this is unlikely. If you want the Accessibility grant to survive local rebuilds, run `Scripts/setup-signing.sh` once |
@@ -197,14 +201,16 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 OpenTaskbar saves the Dock's state before hiding it and normally restores it on a clean quit or an expected crash (signal or uncaught exception). If the app crashes hard or is force-killed and the Dock stays hidden, restore it manually. Open Terminal and run:
 
 ```bash
-defaults write com.apple.dock autohide -bool false && killall Dock
+defaults write com.apple.dock autohide -bool false && defaults delete com.apple.dock tilesize; killall Dock
 ```
 
-This turns autohide off (so the Dock is always visible) and relaunches it. To restore the exact state OpenTaskbar backed up to `~/.config/opentaskbar/dock-state.plist` instead — for example if you had autohide enabled before — read the saved value and apply it:
+This turns autohide off (so the Dock is always visible), returns the icons to the default size and relaunches it. To restore the exact state OpenTaskbar backed up to `~/.config/opentaskbar/dock-state.plist` instead — for example if you had autohide enabled before — read the saved value and apply it:
 
 ```bash
 AUTOHIDE=$(/usr/libexec/PlistBuddy -c "Print :autohide" "$HOME/.config/opentaskbar/dock-state.plist" 2>/dev/null)
 defaults write com.apple.dock autohide -bool "${AUTOHIDE:-false}"
+TILESIZE=$(/usr/libexec/PlistBuddy -c "Print :tilesize" "$HOME/.config/opentaskbar/dock-state.plist" 2>/dev/null)
+defaults write com.apple.dock tilesize -float "${TILESIZE:-48}"
 killall Dock
 ```
 
@@ -212,14 +218,14 @@ killall Dock
 
 - **No telemetry or analytics.** Automatic update checks are enabled by default and contact the GitHub Releases API over HTTPS once a day to look for a new version. If you install an update, OpenTaskbar also downloads its release archive (and may request its checksum sidecar) from GitHub. The release installer likewise downloads from GitHub when you run it. GitHub receives ordinary request metadata, such as your IP address and request headers; OpenTaskbar does not send your settings, window titles, app usage, or diagnostic logs.
 - **Local logs only** — a debug log is written to `/tmp/opentaskbar.log`; crash state to `/tmp/opentaskbar.crash`. These logs are not uploaded. Disable **Automatically Check for Updates** in Preferences → Updates to stop scheduled update checks.
-- **Permissions are scoped** — Accessibility is used solely to control windows; Screen Recording is used solely to render your own thumbnails on hover.
+- **Permissions are scoped** — Accessibility is used solely to control windows; Screen Recording is used to render your own thumbnails on hover and, when **Show Windows From All Spaces** is enabled, to read window titles from other Spaces.
 - **Private API** — window identification uses the private `_AXUIElementGetWindow` symbol, loaded at runtime via `dlsym`. This is why OpenTaskbar cannot be distributed through the Mac App Store. The prebuilt release is not notarized with an Apple Developer ID — verify the build from source if you'd prefer.
 
 ## FAQ
 
 **Does it replace the Dock?** It hides the Dock while running; the Dock is restored on quit (or automatically after a crash). You can keep both by using OpenTaskbar in *Dock* style mode.
 
-**Will it break my setup?** It changes only the Dock autohide preference and backs it up first. All settings live in `UserDefaults`; uninstalling is just deleting the app.
+**Will it break my setup?** It changes the Dock's autohide preference and, if **Shrink Dock in Mission Control** is enabled, its icon size; both are backed up first. All settings live in `UserDefaults`; uninstalling is just deleting the app.
 
 **Why does it need Accessibility?** The same reason Dock-alternative and window-management apps do — controlling other apps' windows requires the Accessibility API. Without it, the taskbar is display-only.
 

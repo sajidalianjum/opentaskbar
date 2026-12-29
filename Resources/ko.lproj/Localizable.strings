@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ 강제 종료";
 
 "tooltip.searchSpotlight" = "검색(Spotlight)";
+"tooltip.apps" = "앱";
 "accessibility.search" = "검색";
 "accessibility.moreApps" = "더 많은 앱";
 "overflow.more" = "+%d개 더";
@@ -88,10 +89,14 @@
 "settings.launchAtLogin" = "로그인 시 실행";
 "settings.enableAnimations" = "애니메이션 활성화";
 "settings.showWindowThumbnails" = "마우스를 올리면 윈도우 축소판 표시";
+"settings.showWindowsFromAllSpaces" = "모든 공간의 윈도우 표시";
 "settings.minimizeOnActiveAppClick" = "활성 앱 클릭 시 창 최소화 또는 순환";
 "settings.showAppNames" = "윈도우 제목 표시";
 "settings.showSpotlightButton" = "Spotlight 버튼 표시";
+"settings.showAppsButton" = "앱 버튼 표시";
 "settings.hideOnFullscreen" = "전체 화면에서 작업 표시줄 숨기기";
+"settings.revealTaskbarOnFullscreenEdge" = "전체 화면에서 아래 가장자리로 작업 표시줄 표시";
+"settings.shrinkDockInMissionControl" = "Mission Control에서 Dock 축소";
 "settings.quitAppsWhenWindowsClose" = "모든 윈도우가 닫히면 앱 종료";
 "settings.keepZoomedWindowsAboveTaskbar" = "윈도우를 작업 표시줄 위에 유지";
 "settings.showRunningAppsWithoutWindows" = "윈도우가 없는 실행 중인 앱 표시";

@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "强制退出 %@";
 
 "tooltip.searchSpotlight" = "搜索（聚焦）";
+"tooltip.apps" = "应用";
 "accessibility.search" = "搜索";
 "accessibility.moreApps" = "更多应用";
 "overflow.more" = "+%d 个";
@@ -88,10 +89,14 @@
 "settings.launchAtLogin" = "登录时启动";
 "settings.enableAnimations" = "启用动画";
 "settings.showWindowThumbnails" = "悬停时显示窗口缩略图";
+"settings.showWindowsFromAllSpaces" = "显示所有空间中的窗口";
 "settings.minimizeOnActiveAppClick" = "点击活动应用时最小化或切换窗口";
 "settings.showAppNames" = "显示窗口标题";
 "settings.showSpotlightButton" = "显示聚焦按钮";
+"settings.showAppsButton" = "显示应用按钮";
 "settings.hideOnFullscreen" = "全屏时隐藏任务栏";
+"settings.revealTaskbarOnFullscreenEdge" = "全屏时从底部边缘显示任务栏";
+"settings.shrinkDockInMissionControl" = "在调度中心中缩小程序坞";
 "settings.quitAppsWhenWindowsClose" = "所有窗口关闭时退出应用";
 "settings.keepZoomedWindowsAboveTaskbar" = "将窗口保持在任务栏上方";
 "settings.showRunningAppsWithoutWindows" = "显示没有窗口的正在运行的应用";

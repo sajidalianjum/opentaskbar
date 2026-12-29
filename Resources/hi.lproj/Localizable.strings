@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ को बलपूर्वक बंद करें";
 
 "tooltip.searchSpotlight" = "खोजें (Spotlight)";
+"tooltip.apps" = "ऐप्स";
 "accessibility.search" = "खोजें";
 "accessibility.moreApps" = "अधिक ऐप्स";
 "overflow.more" = "+%d और";
@@ -88,10 +89,14 @@
 "settings.launchAtLogin" = "लॉगिन पर लॉन्च करें";
 "settings.enableAnimations" = "एनिमेशन सक्षम करें";
 "settings.showWindowThumbnails" = "होवर करने पर विंडो थंबनेल दिखाएँ";
+"settings.showWindowsFromAllSpaces" = "सभी स्पेस की विंडो दिखाएँ";
 "settings.minimizeOnActiveAppClick" = "सक्रिय ऐप पर क्लिक करने पर विंडो मिनिमाइज़ या साइकल करें";
 "settings.showAppNames" = "विंडो के शीर्षक दिखाएँ";
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";
+"settings.showAppsButton" = "ऐप्स बटन दिखाएँ";
 "settings.hideOnFullscreen" = "फ़ुलस्क्रीन पर टास्कबार छिपाएँ";
+"settings.revealTaskbarOnFullscreenEdge" = "फ़ुलस्क्रीन में निचले किनारे पर टास्कबार दिखाएँ";
+"settings.shrinkDockInMissionControl" = "Mission Control में Dock को छोटा करें";
 "settings.quitAppsWhenWindowsClose" = "सभी विंडो बंद होने पर ऐप्स से बाहर निकलें";
 "settings.keepZoomedWindowsAboveTaskbar" = "विंडो को टास्कबार के ऊपर रखें";
 "settings.showRunningAppsWithoutWindows" = "बिना विंडो वाले चल रहे ऐप्स दिखाएँ";

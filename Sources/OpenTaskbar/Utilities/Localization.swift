@@ -58,6 +58,7 @@ enum L10n {
         case menuForceQuitApp = "menu.forceQuitApp"
 
         case tooltipSearchSpotlight = "tooltip.searchSpotlight"
+        case tooltipApps = "tooltip.apps"
         case accessibilitySearch = "accessibility.search"
         case accessibilityMoreApps = "accessibility.moreApps"
         case overflowMore = "overflow.more"
@@ -96,10 +97,14 @@ enum L10n {
         case settingsLaunchAtLogin = "settings.launchAtLogin"
         case settingsEnableAnimations = "settings.enableAnimations"
         case settingsShowWindowThumbnails = "settings.showWindowThumbnails"
+        case settingsShowWindowsFromAllSpaces = "settings.showWindowsFromAllSpaces"
         case settingsMinimizeOnActiveAppClick = "settings.minimizeOnActiveAppClick"
         case settingsShowAppNames = "settings.showAppNames"
         case settingsShowSpotlightButton = "settings.showSpotlightButton"
+        case settingsShowAppsButton = "settings.showAppsButton"
         case settingsHideOnFullscreen = "settings.hideOnFullscreen"
+        case settingsRevealTaskbarOnFullscreenEdge = "settings.revealTaskbarOnFullscreenEdge"
+        case settingsShrinkDockInMissionControl = "settings.shrinkDockInMissionControl"
         case settingsQuitAppsWhenWindowsClose = "settings.quitAppsWhenWindowsClose"
         case settingsKeepZoomedWindowsAboveTaskbar = "settings.keepZoomedWindowsAboveTaskbar"
         case settingsShowRunningAppsWithoutWindows = "settings.showRunningAppsWithoutWindows"
@@ -377,6 +382,10 @@ enum L10n {
         text(.tooltipSearchSpotlight, fallback: "Search (Spotlight)")
     }
 
+    static var appsTooltip: String {
+        text(.tooltipApps, fallback: "Apps")
+    }
+
     static var searchAccessibility: String {
         text(.accessibilitySearch, fallback: "Search")
     }
@@ -521,6 +530,10 @@ enum L10n {
         text(.settingsShowWindowThumbnails, fallback: "Show Window Thumbnails on Hover")
     }
 
+    static var showWindowsFromAllSpaces: String {
+        text(.settingsShowWindowsFromAllSpaces, fallback: "Show Windows From All Spaces")
+    }
+
     static var minimizeOnActiveAppClick: String {
         text(.settingsMinimizeOnActiveAppClick, fallback: "Minimize or Cycle Windows on Active App Click")
     }
@@ -533,8 +546,20 @@ enum L10n {
         text(.settingsShowSpotlightButton, fallback: "Show Spotlight Button")
     }
 
+    static var showAppsButton: String {
+        text(.settingsShowAppsButton, fallback: "Show Apps Button")
+    }
+
     static var hideOnFullscreen: String {
         text(.settingsHideOnFullscreen, fallback: "Hide Taskbar on Fullscreen")
+    }
+
+    static var revealTaskbarOnFullscreenEdge: String {
+        text(.settingsRevealTaskbarOnFullscreenEdge, fallback: "Reveal Taskbar at Bottom Edge on Fullscreen")
+    }
+
+    static var shrinkDockInMissionControl: String {
+        text(.settingsShrinkDockInMissionControl, fallback: "Shrink Dock in Mission Control")
     }
 
     static var quitAppsWhenWindowsClose: String {

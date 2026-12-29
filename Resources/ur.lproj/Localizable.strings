@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "%@ کو زبردستی بند کریں";
 
 "tooltip.searchSpotlight" = "تلاش (Spotlight)";
+"tooltip.apps" = "ایپس";
 "accessibility.search" = "تلاش";
 "accessibility.moreApps" = "مزید ایپس";
 "overflow.more" = "+%d مزید";
@@ -88,10 +89,14 @@
 "settings.launchAtLogin" = "لاگ اِن پر شروع کریں";
 "settings.enableAnimations" = "اینیمیشنز فعال کریں";
 "settings.showWindowThumbnails" = "ہوور کرنے پر ونڈو کے تھمب نیلز دکھائیں";
+"settings.showWindowsFromAllSpaces" = "تمام اسپیسز کی ونڈوز دکھائیں";
 "settings.minimizeOnActiveAppClick" = "فعال ایپ پر کلک کرنے پر ونڈوز کو منیمائز یا سائیکل کریں";
 "settings.showAppNames" = "ونڈوز کے عنوانات دکھائیں";
 "settings.showSpotlightButton" = "Spotlight بٹن دکھائیں";
+"settings.showAppsButton" = "ایپس بٹن دکھائیں";
 "settings.hideOnFullscreen" = "فل اسکرین پر ٹاسک بار چھپائیں";
+"settings.revealTaskbarOnFullscreenEdge" = "فل اسکرین پر نچلے کنارے سے ٹاسک بار دکھائیں";
+"settings.shrinkDockInMissionControl" = "Mission Control میں ڈاک کو چھوٹا کریں";
 "settings.quitAppsWhenWindowsClose" = "تمام ونڈوز بند ہونے پر ایپس بند کریں";
 "settings.keepZoomedWindowsAboveTaskbar" = "ونڈوز کو ٹاسک بار کے اوپر رکھیں";
 "settings.showRunningAppsWithoutWindows" = "بغیر ونڈوز کے چلنے والی ایپس دکھائیں";

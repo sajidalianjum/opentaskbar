@@ -51,6 +51,7 @@
 "menu.forceQuitApp" = "Forçar encerramento de %@";
 
 "tooltip.searchSpotlight" = "Buscar (Spotlight)";
+"tooltip.apps" = "Apps";
 "accessibility.search" = "Buscar";
 "accessibility.moreApps" = "Mais apps";
 "overflow.more" = "+%d a mais";
@@ -88,10 +89,14 @@
 "settings.launchAtLogin" = "Iniciar ao iniciar sessão";
 "settings.enableAnimations" = "Ativar animações";
 "settings.showWindowThumbnails" = "Mostrar miniaturas das janelas ao passar o cursor";
+"settings.showWindowsFromAllSpaces" = "Mostrar janelas de todos os espaços";
 "settings.minimizeOnActiveAppClick" = "Minimizar ou alternar janelas ao clicar no app ativo";
 "settings.showAppNames" = "Mostrar títulos das janelas";
 "settings.showSpotlightButton" = "Mostrar botão do Spotlight";
+"settings.showAppsButton" = "Mostrar botão de Apps";
 "settings.hideOnFullscreen" = "Ocultar a barra de tarefas em tela cheia";
+"settings.revealTaskbarOnFullscreenEdge" = "Mostrar a barra de tarefas na borda inferior em tela cheia";
+"settings.shrinkDockInMissionControl" = "Reduzir o Dock no Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Sair dos apps quando todas as janelas forem fechadas";
 "settings.keepZoomedWindowsAboveTaskbar" = "Manter janelas acima da barra de tarefas";
 "settings.showRunningAppsWithoutWindows" = "Mostrar apps em execução sem janelas";

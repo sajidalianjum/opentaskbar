@@ -167,6 +167,62 @@ final class TaskbarSettingsTests: XCTestCase {
         settings.minimizeOnActiveAppClick = original
     }
 
+    func testShowAppsButtonPersistsIndependentlyOfSpotlightButton() {
+        let settings = TaskbarSettings.shared
+        let original = (settings.showAppsButton, settings.showStartButton)
+        defer { (settings.showAppsButton, settings.showStartButton) = original }
+
+        settings.showStartButton = true
+        settings.showAppsButton = false
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showAppsButton") as? Bool, false)
+        XCTAssertTrue(settings.showStartButton)
+
+        settings.showAppsButton = true
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showAppsButton") as? Bool, true)
+    }
+
+    func testShrinkDockInMissionControlPersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.shrinkDockInMissionControl
+        defer { settings.shrinkDockInMissionControl = original }
+
+        settings.shrinkDockInMissionControl = true
+        XCTAssertTrue(settings.shrinkDockInMissionControl)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "shrinkDockInMissionControl") as? Bool, true)
+
+        settings.shrinkDockInMissionControl = false
+        XCTAssertFalse(settings.shrinkDockInMissionControl)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "shrinkDockInMissionControl") as? Bool, false)
+    }
+
+    func testShowWindowsFromAllSpacesPersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.showWindowsFromAllSpaces
+        defer { settings.showWindowsFromAllSpaces = original }
+
+        settings.showWindowsFromAllSpaces = true
+        XCTAssertTrue(settings.showWindowsFromAllSpaces)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showWindowsFromAllSpaces") as? Bool, true)
+
+        settings.showWindowsFromAllSpaces = false
+        XCTAssertFalse(settings.showWindowsFromAllSpaces)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "showWindowsFromAllSpaces") as? Bool, false)
+    }
+
+    func testRevealTaskbarOnFullscreenEdgePersistsToUserDefaults() {
+        let settings = TaskbarSettings.shared
+        let original = settings.revealTaskbarOnFullscreenEdge
+        defer { settings.revealTaskbarOnFullscreenEdge = original }
+
+        settings.revealTaskbarOnFullscreenEdge = false
+        XCTAssertFalse(settings.revealTaskbarOnFullscreenEdge)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool, false)
+
+        settings.revealTaskbarOnFullscreenEdge = true
+        XCTAssertTrue(settings.revealTaskbarOnFullscreenEdge)
+        XCTAssertEqual(UserDefaults.standard.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool, true)
+    }
+
     func testLanguageChangePersistsToUserDefaults() {
         let settings = TaskbarSettings.shared
         let original = settings.language

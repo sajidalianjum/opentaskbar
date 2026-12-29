@@ -52,6 +52,7 @@
 "menu.forceQuitApp" = "Force Quit %@";
 
 "tooltip.searchSpotlight" = "Search (Spotlight)";
+"tooltip.apps" = "Apps";
 "accessibility.search" = "Search";
 "accessibility.moreApps" = "More apps";
 "overflow.more" = "+%d more";
@@ -89,10 +90,14 @@
 "settings.launchAtLogin" = "Launch at Login";
 "settings.enableAnimations" = "Enable Animations";
 "settings.showWindowThumbnails" = "Show Window Thumbnails on Hover";
+"settings.showWindowsFromAllSpaces" = "Show Windows From All Spaces";
 "settings.minimizeOnActiveAppClick" = "Minimize or Cycle Windows on Active App Click";
 "settings.showAppNames" = "Show Window Titles";
 "settings.showSpotlightButton" = "Show Spotlight Button";
+"settings.showAppsButton" = "Show Apps Button";
 "settings.hideOnFullscreen" = "Hide Taskbar on Fullscreen";
+"settings.revealTaskbarOnFullscreenEdge" = "Reveal Taskbar at Bottom Edge on Fullscreen";
+"settings.shrinkDockInMissionControl" = "Shrink Dock in Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Quit Apps When All Windows Close";
 "settings.keepZoomedWindowsAboveTaskbar" = "Keep Windows Above Taskbar";
 "settings.showRunningAppsWithoutWindows" = "Show Running Apps With No Windows";

@@ -358,10 +358,20 @@ final class SettingsWindowController {
         checkbox(L10n.launchAtLogin, action: #selector(launchAtLoginChanged(_:)), state: settings.launchAtLogin ? .on : .off)
         checkbox(L10n.enableAnimations, action: #selector(animationsChanged(_:)), state: settings.animationsEnabled ? .on : .off)
         checkbox(L10n.showWindowThumbnails, action: #selector(thumbnailsChanged(_:)), state: settings.showThumbnails ? .on : .off)
+        let allSpacesCheckbox = checkbox(L10n.showWindowsFromAllSpaces, action: #selector(showWindowsFromAllSpacesChanged(_:)), state: settings.showWindowsFromAllSpaces ? .on : .off)
+        if !SpaceMembership.supportsOtherSpaceWindows {
+            allSpacesCheckbox.isEnabled = false
+        }
         checkbox(L10n.minimizeOnActiveAppClick, action: #selector(minimizeOnActiveAppClickChanged(_:)), state: settings.minimizeOnActiveAppClick ? .on : .off)
         checkbox(L10n.showAppNames, action: #selector(namesChanged(_:)), state: settings.showAppNames ? .on : .off)
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
+        checkbox(L10n.showAppsButton, action: #selector(appsButtonChanged(_:)), state: settings.showAppsButton ? .on : .off)
         checkbox(L10n.hideOnFullscreen, action: #selector(hideOnFullscreenChanged(_:)), state: settings.hideOnFullscreen ? .on : .off)
+        let revealCheckbox = checkbox(L10n.revealTaskbarOnFullscreenEdge, action: #selector(revealTaskbarOnFullscreenEdgeChanged(_:)), state: settings.revealTaskbarOnFullscreenEdge ? .on : .off)
+        if !SpaceMembership.isAvailable {
+            revealCheckbox.isEnabled = false
+        }
+        checkbox(L10n.shrinkDockInMissionControl, action: #selector(shrinkDockInMissionControlChanged(_:)), state: settings.shrinkDockInMissionControl ? .on : .off)
         checkbox(L10n.quitAppsWhenWindowsClose, action: #selector(quitOnCloseChanged(_:)), state: settings.quitOnLastWindowClose ? .on : .off)
         checkbox(L10n.keepZoomedWindowsAboveTaskbar, action: #selector(constrainZoomedChanged(_:)), state: settings.constrainZoomedWindows ? .on : .off)
         checkbox(L10n.showRunningAppsWithoutWindows, action: #selector(showRunningAppsWithoutWindowsChanged(_:)), state: settings.showRunningAppsWithoutWindows ? .on : .off)
@@ -452,6 +462,14 @@ final class SettingsWindowController {
         settings.showThumbnails = enabled
     }
 
+    @objc private func showWindowsFromAllSpacesChanged(_ sender: NSButton) {
+        let enabled = sender.state == .on
+        if enabled && !PermissionsManager.shared.isScreenRecordingGranted {
+            PermissionsManager.shared.requestScreenRecording()
+        }
+        settings.showWindowsFromAllSpaces = enabled
+    }
+
     @objc private func namesChanged(_ sender: NSButton) {
         settings.showAppNames = sender.state == .on
     }
@@ -462,6 +480,10 @@ final class SettingsWindowController {
 
     @objc private func startButtonChanged(_ sender: NSButton) {
         settings.showStartButton = sender.state == .on
+    }
+
+    @objc private func appsButtonChanged(_ sender: NSButton) {
+        settings.showAppsButton = sender.state == .on
     }
 
     @objc private func allScreensChanged(_ sender: NSButton) {
@@ -478,6 +500,14 @@ final class SettingsWindowController {
 
     @objc private func hideOnFullscreenChanged(_ sender: NSButton) {
         settings.hideOnFullscreen = sender.state == .on
+    }
+
+    @objc private func revealTaskbarOnFullscreenEdgeChanged(_ sender: NSButton) {
+        settings.revealTaskbarOnFullscreenEdge = sender.state == .on
+    }
+
+    @objc private func shrinkDockInMissionControlChanged(_ sender: NSButton) {
+        settings.shrinkDockInMissionControl = sender.state == .on
     }
 
     @objc private func showRunningAppsWithoutWindowsChanged(_ sender: NSButton) {
@@ -548,9 +578,11 @@ final class SettingsWindowController {
     @objc private func resetDefaults() {
         settings.beginBatchUpdates()
         settings.showThumbnails = false
+        settings.showWindowsFromAllSpaces = false
         settings.minimizeOnActiveAppClick = true
         settings.showAppNames = true
         settings.showStartButton = true
+        settings.showAppsButton = true
         settings.showOnAllScreens = true
         settings.barAlignment = .center
         settings.style = .taskbar
@@ -558,6 +590,8 @@ final class SettingsWindowController {
         settings.iconSize = 32.0
         settings.quitOnLastWindowClose = false
         settings.hideOnFullscreen = true
+        settings.revealTaskbarOnFullscreenEdge = true
+        settings.shrinkDockInMissionControl = true
         settings.launchAtLogin = true
         settings.animationsEnabled = true
         settings.constrainZoomedWindows = true

@@ -91,14 +91,14 @@
 "settings.showWindowThumbnails" = "होवर करने पर विंडो थंबनेल दिखाएँ";
 "settings.showWindowsFromAllSpaces" = "सभी स्पेस की विंडो दिखाएँ";
 "settings.minimizeOnActiveAppClick" = "सक्रिय ऐप पर क्लिक करने पर विंडो मिनिमाइज़ या साइकल करें";
-"settings.showAppNames" = "विंडो के शीर्षक दिखाएँ";
+"settings.showAppNames" = "ऐप के नाम दिखाएँ";
 "settings.showSpotlightButton" = "Spotlight बटन दिखाएँ";
 "settings.showAppsButton" = "ऐप्स बटन दिखाएँ";
 "settings.hideOnFullscreen" = "फ़ुलस्क्रीन पर टास्कबार छिपाएँ";
 "settings.revealTaskbarOnFullscreenEdge" = "फ़ुलस्क्रीन में निचले किनारे पर टास्कबार दिखाएँ";
 "settings.shrinkDockInMissionControl" = "Mission Control में Dock को छोटा करें";
 "settings.quitAppsWhenWindowsClose" = "सभी विंडो बंद होने पर ऐप्स से बाहर निकलें";
-"settings.keepZoomedWindowsAboveTaskbar" = "विंडो को टास्कबार के ऊपर रखें";
+"settings.keepZoomedWindowsAboveTaskbar" = "ज़ूम की गई विंडो को टास्कबार के ऊपर रखें";
 "settings.showRunningAppsWithoutWindows" = "बिना विंडो वाले चल रहे ऐप्स दिखाएँ";
 "settings.resetDefaults" = "डिफ़ॉल्ट पर रीसेट करें";
 "settings.language" = "भाषा";
@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar ऐसी जगह स्थापित है जिसे बदला नहीं जा सकता (%@)। अपडेट करने के लिए इंस्टॉलर फिर चलाएँ।";
 "update.error.selfUpdateBlocked" = "macOS OpenTaskbar को %@ पर खुद को बदलने की अनुमति नहीं देता। macOS दस्तावेज़ों, डेस्कटॉप और डाउनलोड्स जैसे फ़ोल्डर को ऐप्स द्वारा बदलने से सुरक्षित रखता है। ऐप में अपडेट चालू करने के लिए OpenTaskbar को /Applications में पुनः इंस्टॉल करें।";
 "update.error.installFailed" = "अपडेट इंस्टॉल नहीं हो सका";
+"settings.showIndividualWindowButtons" = "प्रत्येक विंडो के लिए अलग बटन दिखाएँ";
+"settings.keepAllWindowsAboveTaskbar" = "सभी विंडो को टास्कबार के ऊपर रखें";

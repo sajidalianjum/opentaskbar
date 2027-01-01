@@ -89,14 +89,14 @@
 "settings.showWindowThumbnails" = "Fensterminiaturen beim Überfahren anzeigen";
 "settings.showWindowsFromAllSpaces" = "Fenster aus allen Spaces anzeigen";
 "settings.minimizeOnActiveAppClick" = "Fenster beim Klick auf aktive App minimieren oder durchwechseln";
-"settings.showAppNames" = "Fenstertitel anzeigen";
+"settings.showAppNames" = "App-Namen anzeigen";
 "settings.showSpotlightButton" = "Spotlight-Taste anzeigen";
 "settings.showAppsButton" = "Apps-Taste anzeigen";
 "settings.hideOnFullscreen" = "Taskleiste im Vollbildmodus ausblenden";
 "settings.revealTaskbarOnFullscreenEdge" = "Taskleiste im Vollbild am unteren Rand einblenden";
 "settings.shrinkDockInMissionControl" = "Dock in Mission Control verkleinern";
 "settings.quitAppsWhenWindowsClose" = "Apps beenden, wenn alle Fenster geschlossen werden";
-"settings.keepZoomedWindowsAboveTaskbar" = "Fenster über der Taskleiste halten";
+"settings.keepZoomedWindowsAboveTaskbar" = "Vergrößerte Fenster über der Taskleiste halten";
 "settings.showRunningAppsWithoutWindows" = "Laufende Apps ohne Fenster anzeigen";
 "settings.resetDefaults" = "Auf Standardwerte zurücksetzen";
 "settings.language" = "Sprache";
@@ -143,3 +143,5 @@
 "update.error.notWritable" = "OpenTaskbar ist an einem Ort installiert, der nicht ersetzt werden kann (%@). Führen Sie das Installationsskript erneut aus, um zu aktualisieren.";
 "update.error.selfUpdateBlocked" = "macOS erlaubt OpenTaskbar nicht, sich unter %@ selbst zu ersetzen. macOS schützt Ordner wie Dokumente, Schreibtisch und Downloads davor, von Apps verändert zu werden. Installieren Sie OpenTaskbar erneut in /Applications, um In-App-Updates zu ermöglichen.";
 "update.error.installFailed" = "Das Update konnte nicht installiert werden";
+"settings.showIndividualWindowButtons" = "Einzelne Fenster-Schaltflächen anzeigen";
+"settings.keepAllWindowsAboveTaskbar" = "Alle Fenster über der Taskleiste halten";

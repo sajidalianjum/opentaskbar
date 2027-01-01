@@ -236,7 +236,7 @@ private final class OverflowRowView: NSView {
         iconImageView = NSImageView(image: icon)
         iconImageView.imageScaling = .scaleProportionallyUpOrDown
 
-        nameLabel = NSTextField(labelWithString: appGroup.taskbarTitle)
+        nameLabel = NSTextField(labelWithString: TaskbarSettings.shared.showIndividualWindowButtons ? appGroup.taskbarTitle : appGroup.localizedName)
         nameLabel.font = NSFont.systemFont(ofSize: 12, weight: .medium)
         nameLabel.lineBreakMode = .byTruncatingTail
         nameLabel.maximumNumberOfLines = 1

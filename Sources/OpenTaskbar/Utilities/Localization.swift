@@ -100,6 +100,8 @@ enum L10n {
         case settingsShowWindowsFromAllSpaces = "settings.showWindowsFromAllSpaces"
         case settingsMinimizeOnActiveAppClick = "settings.minimizeOnActiveAppClick"
         case settingsShowAppNames = "settings.showAppNames"
+        case settingsShowIndividualWindowButtons = "settings.showIndividualWindowButtons"
+        case settingsKeepAllWindowsAboveTaskbar = "settings.keepAllWindowsAboveTaskbar"
         case settingsShowSpotlightButton = "settings.showSpotlightButton"
         case settingsShowAppsButton = "settings.showAppsButton"
         case settingsHideOnFullscreen = "settings.hideOnFullscreen"
@@ -539,7 +541,15 @@ enum L10n {
     }
 
     static var showAppNames: String {
-        text(.settingsShowAppNames, fallback: "Show Window Titles")
+        text(.settingsShowAppNames, fallback: "Show App Names")
+    }
+
+    static var showIndividualWindowButtons: String {
+        text(.settingsShowIndividualWindowButtons, fallback: "Show Individual Window Buttons")
+    }
+
+    static var keepAllWindowsAboveTaskbar: String {
+        text(.settingsKeepAllWindowsAboveTaskbar, fallback: "Keep All Windows Above Taskbar")
     }
 
     static var showSpotlightButton: String {
@@ -567,7 +577,7 @@ enum L10n {
     }
 
     static var keepZoomedWindowsAboveTaskbar: String {
-        text(.settingsKeepZoomedWindowsAboveTaskbar, fallback: "Keep Windows Above Taskbar")
+        text(.settingsKeepZoomedWindowsAboveTaskbar, fallback: "Keep Zoomed Windows Above Taskbar")
     }
 
     static var showRunningAppsWithoutWindows: String {

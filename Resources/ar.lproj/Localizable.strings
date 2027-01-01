@@ -91,14 +91,14 @@
 "settings.showWindowThumbnails" = "إظهار صور النوافذ المصغرة عند التمرير فوقها";
 "settings.showWindowsFromAllSpaces" = "إظهار النوافذ من جميع المساحات";
 "settings.minimizeOnActiveAppClick" = "تصغير النوافذ أو التبديل بينها عند النقر على التطبيق النشط";
-"settings.showAppNames" = "إظهار عناوين النوافذ";
+"settings.showAppNames" = "إظهار أسماء التطبيقات";
 "settings.showSpotlightButton" = "إظهار زر Spotlight";
 "settings.showAppsButton" = "إظهار زر التطبيقات";
 "settings.hideOnFullscreen" = "إخفاء شريط المهام في وضع ملء الشاشة";
 "settings.revealTaskbarOnFullscreenEdge" = "إظهار شريط المهام عند الحافة السفلية في وضع ملء الشاشة";
 "settings.shrinkDockInMissionControl" = "تصغير الـ Dock في Mission Control";
 "settings.quitAppsWhenWindowsClose" = "إنهاء التطبيقات عند إغلاق جميع النوافذ";
-"settings.keepZoomedWindowsAboveTaskbar" = "إبقاء النوافذ فوق شريط المهام";
+"settings.keepZoomedWindowsAboveTaskbar" = "إبقاء النوافذ المكبرة فوق شريط المهام";
 "settings.showRunningAppsWithoutWindows" = "إظهار التطبيقات قيد التشغيل التي بلا نوافذ";
 "settings.resetDefaults" = "إعادة التعيين إلى الإعدادات الافتراضية";
 "settings.language" = "اللغة";
@@ -145,3 +145,5 @@
 "update.error.notWritable" = "‏OpenTaskbar مثبَّت في موقع لا يمكن استبداله (%@). أعد تشغيل برنامج التثبيت للتحديث.";
 "update.error.selfUpdateBlocked" = "لا يسمح لـ macOS بتطبيق OpenTaskbar باستبدال نفسه في %@. يحمي macOS مجلدات مثل المستندات وسطح المكتب والتنزيلات من تعديل التطبيقات. أعد تثبيت OpenTaskbar في ‎/Applications لتفعيل التحديثات داخل التطبيق.";
 "update.error.installFailed" = "تعذّر تثبيت التحديث";
+"settings.showIndividualWindowButtons" = "إظهار زر مستقل لكل نافذة";
+"settings.keepAllWindowsAboveTaskbar" = "إبقاء جميع النوافذ فوق شريط المهام";

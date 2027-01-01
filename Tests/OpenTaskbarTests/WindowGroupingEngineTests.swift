@@ -9,12 +9,23 @@ final class WindowGroupingEngineTests: XCTestCase {
         ])
         app.isActive = true
         let pinned = makeGroup(bundleID: "pinned")
-        let items = WindowGroupingEngine.taskbarItems(groups: [app, pinned], focusedWindowID: 20)
+        let items = WindowGroupingEngine.taskbarItems(groups: [app, pinned], focusedWindowID: 20, individualWindows: true)
         XCTAssertEqual(items.map(\.windowID), [10, 20, nil])
         XCTAssertEqual(items.map(\.groupIndex), [0, 0, 1])
         XCTAssertEqual(items.map(\.group.taskbarTitle), ["First", "Second", "pinned"])
         XCTAssertEqual(items.map(\.group.isActive), [false, true, false])
         XCTAssertEqual(Set(items.map(\.id)).count, 3)
+    }
+
+    func testGroupedTaskbarKeepsWindowsAndAppActive() {
+        var group = makeGroup(bundleID: "browser", windows: [makeWindow(id: 1), makeWindow(id: 2)])
+        group.isActive = true
+        let items = WindowGroupingEngine.taskbarItems(groups: [group], focusedWindowID: 2, individualWindows: false)
+        XCTAssertEqual(items.count, 1)
+        XCTAssertNil(items[0].windowID)
+        XCTAssertEqual(items[0].group.windows.count, 2)
+        XCTAssertTrue(items[0].group.isActive)
+        XCTAssertEqual(WindowGroupingEngine.groupIndex(for: "browser", windowID: nil, in: [group]), 0)
     }
 
     func testTaskbarTitleFallsBackForEmptyWindowTitle() {

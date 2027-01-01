@@ -626,7 +626,7 @@ final class WindowManager {
     }
 
     private func constrainZoomedWindows() {
-        guard TaskbarSettings.shared.constrainZoomedWindows else { return }
+        guard TaskbarSettings.shared.constrainZoomedWindows || TaskbarSettings.shared.constrainAllWindows else { return }
 
         let ownPID = ProcessInfo.processInfo.processIdentifier
         guard let primary = NSScreen.screens.first(where: { $0.frame.origin == .zero }) else { return }
@@ -647,11 +647,21 @@ final class WindowManager {
                 guard let screen = screenContaining(frame: liveFrame) else { continue }
                 let barHeight = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(TaskbarSettings.shared.iconSize))
                 let barFrame = ScreenGeometry.taskbarRect(for: screen, height: barHeight, isDockStyle: TaskbarSettings.shared.style == .dock)
-                guard let newFrame = WindowGroupingEngine.adjustedWindowFrame(
-                    liveFrame, screen: screen.frame, visibleFrame: screen.visibleFrame,
-                    taskbar: barFrame, primaryScreen: primary.frame
-                )
-                else { continue }
+                let newFrame: CGRect?
+                if TaskbarSettings.shared.constrainAllWindows {
+                    newFrame = WindowGroupingEngine.adjustedWindowFrame(
+                        liveFrame, screen: screen.frame, visibleFrame: screen.visibleFrame,
+                        taskbar: barFrame, primaryScreen: primary.frame
+                    )
+                } else if WindowGroupingEngine.isZoomedFrame(liveFrame, visibleFrame: screen.visibleFrame) {
+                    newFrame = WindowGroupingEngine.constrainedFrame(
+                        axFrame: liveFrame, visibleFrame: screen.visibleFrame,
+                        primaryScreenHeight: primary.frame.height, taskbarTop: barFrame.maxY
+                    )
+                } else {
+                    newFrame = nil
+                }
+                guard let newFrame else { continue }
                 accessibilityService.setFrame(element, frame: newFrame)
             }
         }
@@ -997,7 +1007,8 @@ final class WindowManager {
     }
 
     var taskbarItems: [WindowGroupingEngine.TaskbarItem] {
-        WindowGroupingEngine.taskbarItems(groups: appGroups, focusedWindowID: focusedWindowID)
+        WindowGroupingEngine.taskbarItems(groups: appGroups, focusedWindowID: focusedWindowID,
+                                          individualWindows: TaskbarSettings.shared.showIndividualWindowButtons)
     }
 
     func activateTaskbarItem(bundleIdentifier: String, windowID: CGWindowID?, allowMinimize: Bool = true) {

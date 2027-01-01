@@ -91,14 +91,14 @@
 "settings.showWindowThumbnails" = "悬停时显示窗口缩略图";
 "settings.showWindowsFromAllSpaces" = "显示所有空间中的窗口";
 "settings.minimizeOnActiveAppClick" = "点击活动应用时最小化或切换窗口";
-"settings.showAppNames" = "显示窗口标题";
+"settings.showAppNames" = "显示应用名称";
 "settings.showSpotlightButton" = "显示聚焦按钮";
 "settings.showAppsButton" = "显示应用按钮";
 "settings.hideOnFullscreen" = "全屏时隐藏任务栏";
 "settings.revealTaskbarOnFullscreenEdge" = "全屏时从底部边缘显示任务栏";
 "settings.shrinkDockInMissionControl" = "在调度中心中缩小程序坞";
 "settings.quitAppsWhenWindowsClose" = "所有窗口关闭时退出应用";
-"settings.keepZoomedWindowsAboveTaskbar" = "将窗口保持在任务栏上方";
+"settings.keepZoomedWindowsAboveTaskbar" = "将缩放窗口保持在任务栏上方";
 "settings.showRunningAppsWithoutWindows" = "显示没有窗口的正在运行的应用";
 "settings.resetDefaults" = "恢复默认设置";
 "settings.language" = "语言";
@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar 安装在无法替换的位置（%@）。请重新运行安装脚本以更新。";
 "update.error.selfUpdateBlocked" = "macOS 不允许 OpenTaskbar 在 %@ 替换自身。macOS 会保护“文稿”“桌面”和“下载”等文件夹不被应用修改。要使用应用内更新，请将 OpenTaskbar 重新安装到 /Applications。";
 "update.error.installFailed" = "无法安装更新";
+"settings.showIndividualWindowButtons" = "显示独立窗口按钮";
+"settings.keepAllWindowsAboveTaskbar" = "让所有窗口保持在任务栏上方";

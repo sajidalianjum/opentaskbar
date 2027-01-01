@@ -92,14 +92,14 @@
 "settings.showWindowThumbnails" = "Show Window Thumbnails on Hover";
 "settings.showWindowsFromAllSpaces" = "Show Windows From All Spaces";
 "settings.minimizeOnActiveAppClick" = "Minimize or Cycle Windows on Active App Click";
-"settings.showAppNames" = "Show Window Titles";
+"settings.showAppNames" = "Show App Names";
 "settings.showSpotlightButton" = "Show Spotlight Button";
 "settings.showAppsButton" = "Show Apps Button";
 "settings.hideOnFullscreen" = "Hide Taskbar on Fullscreen";
 "settings.revealTaskbarOnFullscreenEdge" = "Reveal Taskbar at Bottom Edge on Fullscreen";
 "settings.shrinkDockInMissionControl" = "Shrink Dock in Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Quit Apps When All Windows Close";
-"settings.keepZoomedWindowsAboveTaskbar" = "Keep Windows Above Taskbar";
+"settings.keepZoomedWindowsAboveTaskbar" = "Keep Zoomed Windows Above Taskbar";
 "settings.showRunningAppsWithoutWindows" = "Show Running Apps With No Windows";
 "settings.resetDefaults" = "Reset to Defaults";
 "settings.language" = "Language";
@@ -146,3 +146,5 @@
 "update.error.notWritable" = "OpenTaskbar is installed in a location that cannot be replaced (%@). Re-run the installer to update.";
 "update.error.selfUpdateBlocked" = "macOS does not allow OpenTaskbar to replace itself at %@. macOS protects folders like Documents, Desktop and Downloads from being modified by apps. Reinstall OpenTaskbar into /Applications to enable in-app updates.";
 "update.error.installFailed" = "The update could not be installed";
+"settings.showIndividualWindowButtons" = "Show Individual Window Buttons";
+"settings.keepAllWindowsAboveTaskbar" = "Keep All Windows Above Taskbar";

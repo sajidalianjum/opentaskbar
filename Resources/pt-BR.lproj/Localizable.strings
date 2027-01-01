@@ -91,14 +91,14 @@
 "settings.showWindowThumbnails" = "Mostrar miniaturas das janelas ao passar o cursor";
 "settings.showWindowsFromAllSpaces" = "Mostrar janelas de todos os espaços";
 "settings.minimizeOnActiveAppClick" = "Minimizar ou alternar janelas ao clicar no app ativo";
-"settings.showAppNames" = "Mostrar títulos das janelas";
+"settings.showAppNames" = "Mostrar nomes dos apps";
 "settings.showSpotlightButton" = "Mostrar botão do Spotlight";
 "settings.showAppsButton" = "Mostrar botão de Apps";
 "settings.hideOnFullscreen" = "Ocultar a barra de tarefas em tela cheia";
 "settings.revealTaskbarOnFullscreenEdge" = "Mostrar a barra de tarefas na borda inferior em tela cheia";
 "settings.shrinkDockInMissionControl" = "Reduzir o Dock no Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Sair dos apps quando todas as janelas forem fechadas";
-"settings.keepZoomedWindowsAboveTaskbar" = "Manter janelas acima da barra de tarefas";
+"settings.keepZoomedWindowsAboveTaskbar" = "Manter janelas ampliadas acima da barra de tarefas";
 "settings.showRunningAppsWithoutWindows" = "Mostrar apps em execução sem janelas";
 "settings.resetDefaults" = "Redefinir para os padrões";
 "settings.language" = "Idioma";
@@ -145,3 +145,5 @@
 "update.error.notWritable" = "O OpenTaskbar está instalado em um local que não pode ser substituído (%@). Execute o instalador novamente para atualizar.";
 "update.error.selfUpdateBlocked" = "O macOS não permite que o OpenTaskbar se substitua em %@. O macOS protege pastas como Documentos, Mesa e Downloads contra a modificação por aplicativos. Reinstale o OpenTaskbar em /Applications para ativar as atualizações dentro do app.";
 "update.error.installFailed" = "Não foi possível instalar a atualização";
+"settings.showIndividualWindowButtons" = "Mostrar botões individuais para janelas";
+"settings.keepAllWindowsAboveTaskbar" = "Manter todas as janelas acima da barra de tarefas";

@@ -91,14 +91,14 @@
 "settings.showWindowThumbnails" = "ہوور کرنے پر ونڈو کے تھمب نیلز دکھائیں";
 "settings.showWindowsFromAllSpaces" = "تمام اسپیسز کی ونڈوز دکھائیں";
 "settings.minimizeOnActiveAppClick" = "فعال ایپ پر کلک کرنے پر ونڈوز کو منیمائز یا سائیکل کریں";
-"settings.showAppNames" = "ونڈوز کے عنوانات دکھائیں";
+"settings.showAppNames" = "ایپ کے نام دکھائیں";
 "settings.showSpotlightButton" = "Spotlight بٹن دکھائیں";
 "settings.showAppsButton" = "ایپس بٹن دکھائیں";
 "settings.hideOnFullscreen" = "فل اسکرین پر ٹاسک بار چھپائیں";
 "settings.revealTaskbarOnFullscreenEdge" = "فل اسکرین پر نچلے کنارے سے ٹاسک بار دکھائیں";
 "settings.shrinkDockInMissionControl" = "Mission Control میں ڈاک کو چھوٹا کریں";
 "settings.quitAppsWhenWindowsClose" = "تمام ونڈوز بند ہونے پر ایپس بند کریں";
-"settings.keepZoomedWindowsAboveTaskbar" = "ونڈوز کو ٹاسک بار کے اوپر رکھیں";
+"settings.keepZoomedWindowsAboveTaskbar" = "زوم کی گئی ونڈوز کو ٹاسک بار کے اوپر رکھیں";
 "settings.showRunningAppsWithoutWindows" = "بغیر ونڈوز کے چلنے والی ایپس دکھائیں";
 "settings.resetDefaults" = "ڈیفالٹس پر ری سیٹ کریں";
 "settings.language" = "زبان";
@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar ایسی جگہ نصب ہے جسے بدلا نہیں جا سکتا (%@)۔ اپ ڈیٹ کے لیے انسٹالر دوبارہ چلائیں۔";
 "update.error.selfUpdateBlocked" = "macOS کو اجازت نہیں دیتا کہ OpenTaskbar %@ پر اپنے آپ کو بدل سکے۔ macOS دستاویات، ڈیسک ٹاپ اور ڈاؤن لوڈز جیسے فولڈرز کو ایپس کی تبدیلی سے محفوظ رکھتا ہے۔ ایپ کے اندر اپ ڈیٹ فعال کرنے کے لیے OpenTaskbar کو ‎/Applications میں دوبارہ انسٹال کریں۔";
 "update.error.installFailed" = "اپ ڈیٹ انسٹال نہیں ہو سکا";
+"settings.showIndividualWindowButtons" = "ہر ونڈو کے لیے الگ بٹن دکھائیں";
+"settings.keepAllWindowsAboveTaskbar" = "تمام ونڈوز کو ٹاسک بار کے اوپر رکھیں";

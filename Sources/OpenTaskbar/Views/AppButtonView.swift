@@ -43,7 +43,7 @@ final class AppButtonView: NSView {
         self.appGroup = appGroup
         self.index = index
         self.bundleIdentifier = appGroup.bundleIdentifier
-        self.taskbarID = .init(bundleIdentifier: appGroup.bundleIdentifier, windowID: appGroup.windows.first?.windowID)
+        self.taskbarID = .init(bundleIdentifier: appGroup.bundleIdentifier, windowID: TaskbarSettings.shared.showIndividualWindowButtons ? appGroup.windows.first?.windowID : nil)
         self.showName = showName
         self.didAnimateEntry = !animateEntry
         super.init(frame: .zero)
@@ -75,7 +75,7 @@ final class AppButtonView: NSView {
         addSubview(iconView)
 
         if showName {
-            nameLabel = NSTextField(labelWithString: appGroup.taskbarTitle)
+            nameLabel = NSTextField(labelWithString: TaskbarSettings.shared.showIndividualWindowButtons ? appGroup.taskbarTitle : appGroup.localizedName)
             nameLabel?.font = NSFont.systemFont(ofSize: 12, weight: .medium)
             nameLabel?.textColor = appGroup.isActive ? .labelColor : .secondaryLabelColor
             nameLabel?.lineBreakMode = .byTruncatingTail
@@ -343,7 +343,7 @@ final class AppButtonView: NSView {
 
 
         if showName, let label = nameLabel {
-            label.stringValue = newGroup.taskbarTitle
+            label.stringValue = TaskbarSettings.shared.showIndividualWindowButtons ? newGroup.taskbarTitle : newGroup.localizedName
             label.textColor = newGroup.isActive ? .labelColor : .secondaryLabelColor
         }
     }

@@ -17,9 +17,9 @@ enum WindowGroupingEngine {
         }
     }
 
-    static func taskbarItems(groups: [AppGroup], focusedWindowID: CGWindowID?) -> [TaskbarItem] {
+    static func taskbarItems(groups: [AppGroup], focusedWindowID: CGWindowID?, individualWindows: Bool) -> [TaskbarItem] {
         groups.enumerated().flatMap { index, group -> [TaskbarItem] in
-            guard !group.windows.isEmpty else {
+            guard individualWindows && !group.windows.isEmpty else {
                 return [TaskbarItem(groupIndex: index, group: group, windowID: nil)]
             }
             return group.windows.sorted { $0.windowID < $1.windowID }.map { window in
@@ -34,7 +34,7 @@ enum WindowGroupingEngine {
     static func groupIndex(for bundleIdentifier: String, windowID: CGWindowID?, in groups: [AppGroup]) -> Int? {
         groups.firstIndex { group in
             guard group.bundleIdentifier == bundleIdentifier else { return false }
-            guard let windowID else { return group.windows.isEmpty }
+            guard let windowID else { return true }
             return group.windows.contains { $0.windowID == windowID }
         }
     }

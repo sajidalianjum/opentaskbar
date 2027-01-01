@@ -89,14 +89,14 @@
 "settings.showWindowThumbnails" = "Afficher les vignettes des fenêtres au survol";
 "settings.showWindowsFromAllSpaces" = "Afficher les fenêtres de tous les espaces";
 "settings.minimizeOnActiveAppClick" = "Réduire ou faire défiler les fenêtres en cliquant sur l'app active";
-"settings.showAppNames" = "Afficher les titres des fenêtres";
+"settings.showAppNames" = "Afficher les noms des apps";
 "settings.showSpotlightButton" = "Afficher le bouton Spotlight";
 "settings.showAppsButton" = "Afficher le bouton Applications";
 "settings.hideOnFullscreen" = "Masquer la barre des tâches en plein écran";
 "settings.revealTaskbarOnFullscreenEdge" = "Afficher la barre des tâches en bas de l'écran en plein écran";
 "settings.shrinkDockInMissionControl" = "Réduire le Dock dans Mission Control";
 "settings.quitAppsWhenWindowsClose" = "Quitter les apps lorsque toutes les fenêtres sont fermées";
-"settings.keepZoomedWindowsAboveTaskbar" = "Garder les fenêtres au-dessus de la barre des tâches";
+"settings.keepZoomedWindowsAboveTaskbar" = "Garder les fenêtres agrandies au-dessus de la barre des tâches";
 "settings.showRunningAppsWithoutWindows" = "Afficher les apps en cours sans fenêtre";
 "settings.resetDefaults" = "Rétablir les réglages par défaut";
 "settings.language" = "Langue";
@@ -143,3 +143,5 @@
 "update.error.notWritable" = "OpenTaskbar est installé dans un emplacement qui ne peut pas être remplacé (%@). Relancez le script d’installation pour mettre à jour.";
 "update.error.selfUpdateBlocked" = "macOS n’autorise pas OpenTaskbar à se remplacer à %@. macOS protège des dossiers comme Documents, Bureau et Téléchargements contre la modification par les apps. Réinstallez OpenTaskbar dans /Applications pour activer les mises à jour intégrées.";
 "update.error.installFailed" = "La mise à jour n’a pas pu être installée";
+"settings.showIndividualWindowButtons" = "Afficher un bouton par fenêtre";
+"settings.keepAllWindowsAboveTaskbar" = "Garder toutes les fenêtres au-dessus de la barre des tâches";

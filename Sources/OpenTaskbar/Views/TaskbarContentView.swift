@@ -14,6 +14,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     private var startMenuButton: StartMenuButton!
     private var startSeparator: NSView!
     private var appButtons: [AppButtonView] = []
+    private var buttonWidthConstraints: [NSLayoutConstraint] = []
     private var reloadWorkItem: DispatchWorkItem?
     private var insertionIndicator: NSView!
     private var draggedBundleID: String?
@@ -24,7 +25,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     private var overflowChevronButton: OverflowChevronButton?
     private var overflowButtonWidthConstraint: NSLayoutConstraint?
     private let overflowPopover = OverflowPopover()
-    private var overflowGroups: [AppGroup] = []
+    private var overflowItems: [WindowGroupingEngine.TaskbarItem] = []
 
     private var activeConstraints: [NSLayoutConstraint] = []
 
@@ -54,6 +55,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         startMenuButton = nil
         startSeparator = nil
         appButtons.removeAll()
+        buttonWidthConstraints.removeAll()
         overflowChevronButton = nil
         overflowButtonWidthConstraint = nil
         solidBackgroundView = nil
@@ -274,17 +276,17 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     }
 
     private func performReload() {
-        let groups = windowManager.appGroups
+        let items = windowManager.taskbarItems
         let showNames = settings.showAppNames
         appStackView.spacing = CGFloat(settings.barSpacing)
 
         let availableWidth = computeAvailableWidthForAppStack()
-        let (visibleGroups, hiddenGroups, buttonWidth) = computeButtonLayout(groups: groups, availableWidth: availableWidth, showNames: showNames)
+        let (visibleItems, hiddenItems, buttonWidth) = computeButtonLayout(items: items, availableWidth: availableWidth, showNames: showNames)
 
-        let visibleIDs = visibleGroups.map(\.bundleIdentifier)
-        let existingIDs = appButtons.map(\.bundleIdentifier)
+        let visibleIDs = visibleItems.map(\.id)
+        let existingIDs = appButtons.map(\.taskbarID)
 
-        overflowGroups = hiddenGroups
+        overflowItems = hiddenItems
 
         let anim = settings.animationsEnabled
 
@@ -295,7 +297,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
             if !removedIDs.isEmpty && anim {
                 CATransaction.begin()
-                for button in appButtons where removedIDs.contains(button.bundleIdentifier) {
+                for button in appButtons where removedIDs.contains(button.taskbarID) {
                     button.alphaValue = 0
                     var t = CATransform3DIdentity
                     t = CATransform3DTranslate(t, 0, 20, 0)
@@ -320,43 +322,45 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
 
             appStackView.arrangedSubviews.forEach { $0.removeFromSuperview() }
             appButtons.removeAll()
+            buttonWidthConstraints.removeAll()
             overflowChevronButton?.removeFromSuperview()
             overflowChevronButton = nil
 
-            for (index, group) in visibleGroups.enumerated() {
-                let globalIndex = groups.firstIndex(where: { $0.bundleIdentifier == group.bundleIdentifier }) ?? index
-                let isNew = !oldSet.contains(group.bundleIdentifier)
-                let button = AppButtonView(appGroup: group, index: globalIndex, showName: showNames, animateEntry: isNew)
-                configureButton(button, at: globalIndex)
+            for item in visibleItems {
+                let isNew = !oldSet.contains(item.id)
+                let button = AppButtonView(appGroup: item.group, index: item.groupIndex, showName: showNames, animateEntry: isNew)
+                configureButton(button)
                 appButtons.append(button)
                 appStackView.addArrangedSubview(button)
 
-                button.widthAnchor.constraint(equalToConstant: buttonWidth).isActive = true
+                let widthConstraint = button.widthAnchor.constraint(equalToConstant: buttonWidth)
+                widthConstraint.isActive = true
+                buttonWidthConstraints.append(widthConstraint)
                 button.heightAnchor.constraint(equalToConstant: max(taskbarHeight - 4, 1)).isActive = true
             }
 
-            if !overflowGroups.isEmpty {
-                addOverflowButton(overflowCount: overflowGroups.count)
+            if !overflowItems.isEmpty {
+                addOverflowButton(overflowCount: overflowItems.count)
             }
         } else {
-            for (index, group) in visibleGroups.enumerated() {
+            for (index, item) in visibleItems.enumerated() {
                 if index < appButtons.count {
                     let button = appButtons[index]
-                    button.updateAppGroupState(group)
-                    let globalIndex = groups.firstIndex(where: { $0.bundleIdentifier == group.bundleIdentifier }) ?? index
-                    button.index = globalIndex
+                    button.updateAppGroupState(item.group)
+                    button.index = item.groupIndex
+                    buttonWidthConstraints[index].constant = buttonWidth
                 }
             }
 
             if let chevron = overflowChevronButton {
-                if overflowGroups.isEmpty {
+                if overflowItems.isEmpty {
                     chevron.removeFromSuperview()
                     overflowChevronButton = nil
                 } else {
-                    chevron.overflowCount = overflowGroups.count
+                    chevron.overflowCount = overflowItems.count
                 }
-            } else if !overflowGroups.isEmpty {
-                addOverflowButton(overflowCount: overflowGroups.count)
+            } else if !overflowItems.isEmpty {
+                addOverflowButton(overflowCount: overflowItems.count)
             }
         }
 
@@ -374,8 +378,8 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         return max(100, totalWidth - horizontalPadding - startSectionWidth)
     }
 
-    private func computeButtonLayout(groups: [AppGroup], availableWidth: CGFloat, showNames: Bool) -> (visible: [AppGroup], hidden: [AppGroup], buttonWidth: CGFloat) {
-        let totalCount = groups.count
+    private func computeButtonLayout(items: [WindowGroupingEngine.TaskbarItem], availableWidth: CGFloat, showNames: Bool) -> (visible: [WindowGroupingEngine.TaskbarItem], hidden: [WindowGroupingEngine.TaskbarItem], buttonWidth: CGFloat) {
+        let totalCount = items.count
         guard totalCount > 0 else { return ([], [], 0) }
 
         let idealBtnWidth: CGFloat = showNames ? 140 : CGFloat(settings.iconSize) + 16
@@ -389,20 +393,20 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             let totalSpacing = CGFloat(max(0, totalCount - 1)) * spacing
             let availableForButtons = availableWidth - totalSpacing
             let fairWidth = max(minBtnWidth, min(idealBtnWidth, availableForButtons / CGFloat(totalCount)))
-            return (groups, [], fairWidth)
+            return (items, [], fairWidth)
         }
 
         let maxVisible = max(1, Int((availableWidth - overflowBtnWidth) / (minBtnWidth + spacing)))
         let visibleCount = min(maxVisible, totalCount - 1)
 
-        let visibleGroups = Array(groups.prefix(visibleCount))
-        let hiddenGroups = Array(groups.suffix(from: visibleCount))
+        let visibleItems = Array(items.prefix(visibleCount))
+        let hiddenItems = Array(items.suffix(from: visibleCount))
 
         let totalSpacing = CGFloat(visibleCount) * spacing
         let availableForButtons = availableWidth - overflowBtnWidth - totalSpacing
         let computedWidth = max(minBtnWidth, availableForButtons / CGFloat(max(visibleCount, 1)))
 
-        return (visibleGroups, hiddenGroups, computedWidth)
+        return (visibleItems, hiddenItems, computedWidth)
     }
 
     private func addOverflowButton(overflowCount: Int) {
@@ -428,7 +432,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             return
         }
 
-        guard !overflowGroups.isEmpty, let screen = window?.screen ?? NSScreen.main else { return }
+        guard !overflowItems.isEmpty, let screen = window?.screen ?? NSScreen.main else { return }
 
         let buttonFrameInScreen = sender.convert(sender.bounds, to: nil)
         let anchorPoint: NSPoint
@@ -441,21 +445,19 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
             anchorPoint = NSPoint(x: buttonFrameInScreen.midX, y: buttonFrameInScreen.maxY)
         }
 
-        let capturedOverflowGroups = overflowGroups
-        let fullGroups = windowManager.appGroups
-        let firstOverflowIndex = fullGroups.firstIndex(where: { $0.bundleIdentifier == capturedOverflowGroups.first?.bundleIdentifier }) ?? 0
+        let capturedItems = overflowItems
 
         overflowPopover.onAppActivated = { [weak self] overflowIndex in
-            guard let self else { return }
-            let globalIndex = firstOverflowIndex + overflowIndex
-            self.windowManager.activateApp(at: globalIndex)
+            guard let self, capturedItems.indices.contains(overflowIndex) else { return }
+            let item = capturedItems[overflowIndex]
+            self.windowManager.activateTaskbarItem(bundleIdentifier: item.group.bundleIdentifier, windowID: item.windowID)
             self.overflowPopover.hide()
         }
 
-        overflowPopover.show(groups: capturedOverflowGroups, anchorPoint: anchorPoint, screen: screen)
+        overflowPopover.show(groups: capturedItems.map(\.group), anchorPoint: anchorPoint, screen: screen)
     }
 
-    private func configureButton(_ button: AppButtonView, at index: Int) {
+    private func configureButton(_ button: AppButtonView) {
         button.target = self
         button.action = #selector(appButtonClicked(_:))
         button.rightAction = { [weak self] index in
@@ -486,7 +488,7 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
     }
 
     @objc private func appButtonClicked(_ sender: AppButtonView) {
-        windowManager.activateApp(at: sender.index)
+        windowManager.activateTaskbarItem(bundleIdentifier: sender.bundleIdentifier, windowID: sender.windowID)
     }
 
     // Apps.app (macOS 26+) replaced Launchpad; older systems keep Launchpad, then Spotlight.
@@ -604,12 +606,6 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
 
-    private func updateButtonIndices() {
-        for (i, button) in appButtons.enumerated() {
-            button.index = i
-        }
-    }
-
     private func showInsertionIndicator(at xPosition: CGFloat) {
         insertionIndicator.isHidden = false
         let barHeight = taskbarHeight
@@ -719,11 +715,14 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         defer { draggedBundleID = nil }
         guard let string = sender.draggingPasteboard.string(forType: .string),
               let sourceIndex = Int(string.split(separator: ":").last.map(String.init) ?? ""),
-              sourceIndex < appButtons.count else { return false }
+              sourceIndex >= 0, sourceIndex < windowManager.appGroups.count else { return false }
 
         let localPoint = convert(sender.draggingLocation, from: nil)
-        let destinationIndex = insertionIndex(for: localPoint)
-        guard sourceIndex != destinationIndex else { return false }
+        let buttonIndex = insertionIndex(for: localPoint)
+        let destinationIndex = buttonIndex < appButtons.count
+            ? appButtons[buttonIndex].index
+            : (appButtons.last.map { $0.index + 1 } ?? 0)
+        guard sourceIndex != destinationIndex, sourceIndex + 1 != destinationIndex else { return false }
 
         windowManager.moveApp(from: sourceIndex, to: destinationIndex)
         return true
@@ -743,7 +742,8 @@ final class TaskbarContentView: NSView, ForgivingHitTarget {
         springLoadTimer?.invalidate()
         springLoadTimer = Timer.scheduledTimer(withTimeInterval: 0.8, repeats: false) { [weak self] _ in
             guard let self, index < self.appButtons.count else { return }
-            self.windowManager.activateApp(at: index, allowMinimize: false)
+            let button = self.appButtons[index]
+            self.windowManager.activateTaskbarItem(bundleIdentifier: button.bundleIdentifier, windowID: button.windowID, allowMinimize: false)
         }
     }
 

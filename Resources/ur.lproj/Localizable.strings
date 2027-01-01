@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar ایسی جگہ نصب ہے جسے بدلا نہیں جا سکتا (%@)۔ اپ ڈیٹ کے لیے انسٹالر دوبارہ چلائیں۔";
 "update.error.selfUpdateBlocked" = "macOS کو اجازت نہیں دیتا کہ OpenTaskbar %@ پر اپنے آپ کو بدل سکے۔ macOS دستاویات، ڈیسک ٹاپ اور ڈاؤن لوڈز جیسے فولڈرز کو ایپس کی تبدیلی سے محفوظ رکھتا ہے۔ ایپ کے اندر اپ ڈیٹ فعال کرنے کے لیے OpenTaskbar کو ‎/Applications میں دوبارہ انسٹال کریں۔";
 "update.error.installFailed" = "اپ ڈیٹ انسٹال نہیں ہو سکا";
+"settings.showIndividualWindowButtons" = "ہر ونڈو کے لیے الگ بٹن دکھائیں";
+"settings.keepAllWindowsAboveTaskbar" = "تمام ونڈوز کو ٹاسک بار کے اوپر رکھیں";

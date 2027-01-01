@@ -35,6 +35,10 @@ final class TaskbarSettings {
         didSet { UserDefaults.standard.set(showAppNames, forKey: "showAppNames"); postChange() }
     }
 
+    @Published var showIndividualWindowButtons: Bool {
+        didSet { UserDefaults.standard.set(showIndividualWindowButtons, forKey: "showIndividualWindowButtons"); postChange() }
+    }
+
     @Published var showOnAllScreens: Bool {
         didSet { UserDefaults.standard.set(showOnAllScreens, forKey: "showOnAllScreens"); postChange() }
     }
@@ -80,6 +84,10 @@ final class TaskbarSettings {
 
     @Published var constrainZoomedWindows: Bool {
         didSet { UserDefaults.standard.set(constrainZoomedWindows, forKey: "constrainZoomedWindows"); postChange() }
+    }
+
+    @Published var constrainAllWindows: Bool {
+        didSet { UserDefaults.standard.set(constrainAllWindows, forKey: "constrainAllWindows"); postChange() }
     }
 
     @Published var hideOnFullscreen: Bool {
@@ -227,6 +235,7 @@ final class TaskbarSettings {
         self.showAppsButton = defaults.object(forKey: "showAppsButton") as? Bool ?? true
         self.showWindowsFromAllSpaces = defaults.object(forKey: "showWindowsFromAllSpaces") as? Bool ?? false
         self.showAppNames = defaults.object(forKey: "showAppNames") as? Bool ?? false
+        self.showIndividualWindowButtons = defaults.object(forKey: "showIndividualWindowButtons") as? Bool ?? false
         self.showOnAllScreens = defaults.object(forKey: "showOnAllScreens") as? Bool ?? true
         self.barAlignment = BarAlignment(rawValue: defaults.string(forKey: "barAlignment") ?? "") ?? .center
         self.style = TaskbarStyle(rawValue: defaults.string(forKey: "style") ?? "") ?? .taskbar
@@ -240,6 +249,7 @@ final class TaskbarSettings {
         self.installUpdatesAutomatically = defaults.object(forKey: "installUpdatesAutomatically") as? Bool ?? false
         self.includePrereleaseUpdates = defaults.object(forKey: "includePrereleaseUpdates") as? Bool ?? false
         self.constrainZoomedWindows = defaults.object(forKey: "constrainZoomedWindows") as? Bool ?? false
+        self.constrainAllWindows = defaults.object(forKey: "constrainAllWindows") as? Bool ?? false
         self.hideOnFullscreen = defaults.object(forKey: "hideOnFullscreen") as? Bool ?? true
         self.revealTaskbarOnFullscreenEdge = defaults.object(forKey: "revealTaskbarOnFullscreenEdge") as? Bool ?? true
         self.shrinkDockInMissionControl = defaults.object(forKey: "shrinkDockInMissionControl") as? Bool ?? true

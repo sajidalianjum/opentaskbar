@@ -1,6 +1,6 @@
 # OpenTaskbar
 
-A lightweight, macOS menubar utility that replaces the Dock with a customizable, Windows-style taskbar. It shows all running apps with active-state indicators, window badges, hover window previews (thumbnails or a window list), a Spotlight-triggering Start button, drag-to-reorder, per-app window cycling, and per-app context menus with pin/unpin and quit actions.
+A lightweight, macOS menubar utility that replaces the Dock with a customizable, Windows-style taskbar. It shows grouped app buttons by default, with optional individual window buttons, hover previews, a Spotlight-triggering Start button, drag-to-reorder apps, and per-app context menus.
 
 > **Status:** OpenTaskbar ships as a prebuilt release and is tested in CI (110+ tests). The prebuilt app is **ad-hoc signed** (no Apple Developer ID); use the [one-line `curl` installer](#from-a-release) to skip the Gatekeeper prompt, or unblock the first launch manually.
 
@@ -14,18 +14,18 @@ A lightweight, macOS menubar utility that replaces the Dock with a customizable,
 
 ## Features
 
-- **Windows-style taskbar** — running apps with an active-window indicator bar, window-count badges, and optional app names
-- **Hover previews** — hover an app to see live window thumbnails (via ScreenCaptureKit) or a clickable window list
+- **Windows-style taskbar** — grouped app buttons by default, or optional individual window buttons with titles
+- **Hover previews** — hover an app or window for thumbnails or a window list
 - **Start button** — a Spotlight button at the left edge of the bar; clicking it opens Spotlight
 - **Drag-to-reorder** — drag apps to rearrange them; pinned apps keep their own order
 - **Pin/unpin** — pinned apps stay on the taskbar even when not running
-- **Per-app window cycling** — click an app with multiple windows to raise/cycle its windows; click again to bring the next window forward
+- **Window activation** — cycle app windows or activate individual windows in the opt-in mode
 - **Rich context menus** — per-window activate/close, Close All, Quit / Force Quit / Quit Apps to the Right, "Don't Quit When Closed" protection, and Finder extras (New Window, Open folder, Empty Trash)
 - **Fullscreen handling** — the taskbar hides automatically while a fullscreen or player window is active (configurable) and can be revealed from the bottom edge on fullscreen Spaces
 - **Multi-screen support** — one taskbar per display (configurable)
 - **Two styles** — a full-width *Taskbar* or a floating *Dock*-style pill
 - **Themes** — system / dark / light / custom background color, with automatic translucency (vibrancy)
-- **Zoomed-window handling** — optionally keep zoomed (green-button) windows above the taskbar
+- **Window overlap handling** — optionally keep windows above the taskbar
 - **Launch animation** — apps animate in when they launch; minimize/restore bounce animations
 - **Crash safety** — the Dock is saved before it's hidden and restored on unexpected exits
 - **Built-in updates** — checks GitHub releases daily and installs + relaunches in place (checksum- and signature-verified, no re-downloading)
@@ -108,8 +108,8 @@ swift build -c release      # release binary
 
 | Action | Result |
 |---|---|
-| **Click** an app | Activate the app; if it has multiple windows, cycle/raise its windows |
-| **Hover** an app | Thumbnail previews when enabled and available; otherwise a window list for multiple windows |
+| **Click** an app | Activate, cycle, or minimize its windows; in individual mode, activate or minimize the selected window |
+| **Hover** an app or window | Thumbnail preview when enabled and available, otherwise a window list where applicable |
 | **Hover** a preview thumbnail | Shows a close button on that window's card; click the card to activate that window |
 | **Right-click** an app | Context menu: per-window actions, pin/unpin, quit options, Finder shortcuts |
 | **Drag** an app | Reorder it on the taskbar |
@@ -158,14 +158,16 @@ Open **Preferences…** from the menu bar (⌘,). Changes apply immediately.
 | Display Options | Enable Animations | On | Launch / minimize / restore animations |
 | Display Options | Show Window Thumbnails on Hover | Off | Live thumbnails vs. window list; requires Screen Recording |
 | Display Options | Show Windows From All Spaces | Off | Include windows from other desktop Spaces in the taskbar; requires Screen Recording for window titles |
-| Display Options | Show App Names | Off | App name text next to icons |
+| Display Options | Show App Names | Off | Show app names, or window titles in individual mode |
+| Display Options | Show Individual Window Buttons | Off | Show one button per window instead of grouping by app |
 | Display Options | Show Spotlight Button | On | Show/hide the Start (Spotlight) button |
 | Display Options | Show Apps Button | On | Show/hide the Apps button (macOS Apps launcher) left of the Spotlight button |
 | Display Options | Hide Taskbar on Fullscreen | On | Auto-hide when a fullscreen window is active |
 | Display Options | Reveal Taskbar at Bottom Edge on Fullscreen | On | With Hide Taskbar on Fullscreen, move the pointer to the bottom edge of a fullscreen Space to reveal the taskbar |
 | Display Options | Shrink Dock in Mission Control | On | While running, shrink the Dock to a 1px sliver so it stays out of the way in Mission Control |
 | Display Options | Quit Apps When All Windows Close | Off | Quit an app when its last window closes |
-| Display Options | Keep Zoomed Windows Above Taskbar | Off | Prevent zoomed windows from overlapping the bar |
+| Display Options | Keep Zoomed Windows Above Taskbar | Off | Keep zoomed or tiled windows above the bar |
+| Display Options | Keep All Windows Above Taskbar | Off | Resize or move overlapping windows; fullscreen windows are excluded |
 | Updates | Automatically Check for Updates | On | Check the release feed once a day |
 | Updates | Download and Install Updates Automatically | Off | Install without asking |
 | Updates | Include Pre-release Versions | Off | Also consider GitHub pre-releases |

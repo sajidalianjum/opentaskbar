@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar가 교체할 수 없는 위치(%@)에 설치되어 있습니다. 설치 스크립트를 다시 실행하여 업데이트하세요.";
 "update.error.selfUpdateBlocked" = "macOS는 OpenTaskbar가 %@에서 자신을 교체하도록 허용하지 않습니다. macOS는 문서, 데스크탑, 다운로드 같은 폴더를 앱의 변경으로부터 보호합니다. 앱 내 업데이트를 사용하려면 OpenTaskbar를 /Applications에 다시 설치하세요.";
 "update.error.installFailed" = "업데이트를 설치할 수 없습니다";
+"settings.showIndividualWindowButtons" = "각 윈도우에 개별 버튼 표시";
+"settings.keepAllWindowsAboveTaskbar" = "모든 윈도우를 작업 막대 위에 유지";

@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar ऐसी जगह स्थापित है जिसे बदला नहीं जा सकता (%@)। अपडेट करने के लिए इंस्टॉलर फिर चलाएँ।";
 "update.error.selfUpdateBlocked" = "macOS OpenTaskbar को %@ पर खुद को बदलने की अनुमति नहीं देता। macOS दस्तावेज़ों, डेस्कटॉप और डाउनलोड्स जैसे फ़ोल्डर को ऐप्स द्वारा बदलने से सुरक्षित रखता है। ऐप में अपडेट चालू करने के लिए OpenTaskbar को /Applications में पुनः इंस्टॉल करें।";
 "update.error.installFailed" = "अपडेट इंस्टॉल नहीं हो सका";
+"settings.showIndividualWindowButtons" = "प्रत्येक विंडो के लिए अलग बटन दिखाएँ";
+"settings.keepAllWindowsAboveTaskbar" = "सभी विंडो को टास्कबार के ऊपर रखें";

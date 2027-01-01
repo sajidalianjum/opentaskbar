@@ -145,3 +145,5 @@
 "update.error.notWritable" = "O OpenTaskbar está instalado em um local que não pode ser substituído (%@). Execute o instalador novamente para atualizar.";
 "update.error.selfUpdateBlocked" = "O macOS não permite que o OpenTaskbar se substitua em %@. O macOS protege pastas como Documentos, Mesa e Downloads contra a modificação por aplicativos. Reinstale o OpenTaskbar em /Applications para ativar as atualizações dentro do app.";
 "update.error.installFailed" = "Não foi possível instalar a atualização";
+"settings.showIndividualWindowButtons" = "Mostrar botões individuais para janelas";
+"settings.keepAllWindowsAboveTaskbar" = "Manter todas as janelas acima da barra de tarefas";

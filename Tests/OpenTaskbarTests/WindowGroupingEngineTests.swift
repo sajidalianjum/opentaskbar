@@ -2,6 +2,92 @@ import XCTest
 @testable import OpenTaskbar
 
 final class WindowGroupingEngineTests: XCTestCase {
+    func testTaskbarItemsSeparateWindowsAndKeepWindowlessApps() {
+        var app = makeGroup(bundleID: "browser", windows: [
+            makeWindow(id: 20, title: "Second"),
+            makeWindow(id: 10, title: "First")
+        ])
+        app.isActive = true
+        let pinned = makeGroup(bundleID: "pinned")
+        let items = WindowGroupingEngine.taskbarItems(groups: [app, pinned], focusedWindowID: 20, individualWindows: true)
+        XCTAssertEqual(items.map(\.windowID), [10, 20, nil])
+        XCTAssertEqual(items.map(\.groupIndex), [0, 0, 1])
+        XCTAssertEqual(items.map(\.group.taskbarTitle), ["First", "Second", "pinned"])
+        XCTAssertEqual(items.map(\.group.isActive), [false, true, false])
+        XCTAssertEqual(Set(items.map(\.id)).count, 3)
+    }
+
+    func testGroupedTaskbarKeepsWindowsAndAppActive() {
+        var group = makeGroup(bundleID: "browser", windows: [makeWindow(id: 1), makeWindow(id: 2)])
+        group.isActive = true
+        let items = WindowGroupingEngine.taskbarItems(groups: [group], focusedWindowID: 2, individualWindows: false)
+        XCTAssertEqual(items.count, 1)
+        XCTAssertNil(items[0].windowID)
+        XCTAssertEqual(items[0].group.windows.count, 2)
+        XCTAssertTrue(items[0].group.isActive)
+        XCTAssertEqual(WindowGroupingEngine.groupIndex(for: "browser", windowID: nil, in: [group]), 0)
+    }
+
+    func testTaskbarTitleFallsBackForEmptyWindowTitle() {
+        let group = makeGroup(bundleID: "browser", windows: [makeWindow(id: 1, title: "  ")])
+        XCTAssertEqual(group.taskbarTitle, "browser")
+    }
+
+    func testTaskbarActivationFindsWindowInMatchingProcess() {
+        let groups = [
+            makeGroup(bundleID: "browser", windows: [makeWindow(id: 1)]),
+            makeGroup(bundleID: "browser", windows: [makeWindow(id: 2)])
+        ]
+        XCTAssertEqual(WindowGroupingEngine.groupIndex(for: "browser", windowID: 2, in: groups), 1)
+        XCTAssertNil(WindowGroupingEngine.groupIndex(for: "browser", windowID: 3, in: groups))
+    }
+
+    func testWindowIsResizedOrMovedAboveTaskbarInAXCoordinates() {
+        let screen = CGRect(x: 0, y: 0, width: 1440, height: 900)
+        let bar = CGRect(x: 0, y: 856, width: 1440, height: 44)
+        let normal = CGRect(x: 100, y: 400, width: 600, height: 500)
+        XCTAssertEqual(
+            WindowGroupingEngine.frameAboveTaskbar(normal, screen: screen, taskbar: bar),
+            CGRect(x: 100, y: 400, width: 600, height: 456)
+        )
+        let low = CGRect(x: 100, y: 830, width: 600, height: 70)
+        XCTAssertEqual(
+            WindowGroupingEngine.frameAboveTaskbar(low, screen: screen, taskbar: bar),
+            CGRect(x: 100, y: 786, width: 600, height: 70)
+        )
+        XCTAssertNil(WindowGroupingEngine.frameAboveTaskbar(CGRect(x: 100, y: 100, width: 600, height: 400), screen: screen, taskbar: bar))
+    }
+
+    func testWindowConstraintHandlesDisplayAbovePrimary() {
+        let screen = CGRect(x: 0, y: -900, width: 1440, height: 900)
+        let bar = CGRect(x: 0, y: -44, width: 1440, height: 44)
+        let frame = CGRect(x: 0, y: -880, width: 1440, height: 880)
+        XCTAssertEqual(
+            WindowGroupingEngine.frameAboveTaskbar(frame, screen: screen, taskbar: bar),
+            CGRect(x: 0, y: -880, width: 1440, height: 836)
+        )
+    }
+
+    func testMergedWindowConstraintPreservesTilingMarginAndHandlesOrdinaryWindows() {
+        let screen = CGRect(x: 0, y: 0, width: 1728, height: 1117)
+        let visible = CGRect(x: 0, y: 0, width: 1728, height: 1083)
+        let bar = CGRect(x: 0, y: 0, width: 1728, height: 44)
+        let tiled = CGRect(x: 8, y: 42, width: 1712, height: 1067)
+        XCTAssertEqual(
+            WindowGroupingEngine.adjustedWindowFrame(
+                tiled, screen: screen, visibleFrame: visible, taskbar: bar, primaryScreen: screen
+            ),
+            CGRect(x: 8, y: 42, width: 1712, height: 1023)
+        )
+        let ordinary = CGRect(x: 100, y: 600, width: 600, height: 500)
+        XCTAssertEqual(
+            WindowGroupingEngine.adjustedWindowFrame(
+                ordinary, screen: screen, visibleFrame: visible, taskbar: bar, primaryScreen: screen
+            ),
+            CGRect(x: 100, y: 600, width: 600, height: 473)
+        )
+    }
+
     // MARK: mergeWindows — duplicate window IDs across AX/CG sources
 
     func testMergeDeduplicatesSameWindowFromAXAndCG() {

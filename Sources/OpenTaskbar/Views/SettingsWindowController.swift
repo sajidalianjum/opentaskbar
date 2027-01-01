@@ -364,6 +364,7 @@ final class SettingsWindowController {
         }
         checkbox(L10n.minimizeOnActiveAppClick, action: #selector(minimizeOnActiveAppClickChanged(_:)), state: settings.minimizeOnActiveAppClick ? .on : .off)
         checkbox(L10n.showAppNames, action: #selector(namesChanged(_:)), state: settings.showAppNames ? .on : .off)
+        checkbox(L10n.showIndividualWindowButtons, action: #selector(individualWindowsChanged(_:)), state: settings.showIndividualWindowButtons ? .on : .off)
         checkbox(L10n.showSpotlightButton, action: #selector(startButtonChanged(_:)), state: settings.showStartButton ? .on : .off)
         checkbox(L10n.showAppsButton, action: #selector(appsButtonChanged(_:)), state: settings.showAppsButton ? .on : .off)
         checkbox(L10n.hideOnFullscreen, action: #selector(hideOnFullscreenChanged(_:)), state: settings.hideOnFullscreen ? .on : .off)
@@ -374,6 +375,7 @@ final class SettingsWindowController {
         checkbox(L10n.shrinkDockInMissionControl, action: #selector(shrinkDockInMissionControlChanged(_:)), state: settings.shrinkDockInMissionControl ? .on : .off)
         checkbox(L10n.quitAppsWhenWindowsClose, action: #selector(quitOnCloseChanged(_:)), state: settings.quitOnLastWindowClose ? .on : .off)
         checkbox(L10n.keepZoomedWindowsAboveTaskbar, action: #selector(constrainZoomedChanged(_:)), state: settings.constrainZoomedWindows ? .on : .off)
+        checkbox(L10n.keepAllWindowsAboveTaskbar, action: #selector(constrainAllChanged(_:)), state: settings.constrainAllWindows ? .on : .off)
         checkbox(L10n.showRunningAppsWithoutWindows, action: #selector(showRunningAppsWithoutWindowsChanged(_:)), state: settings.showRunningAppsWithoutWindows ? .on : .off)
 
         separator()
@@ -474,6 +476,10 @@ final class SettingsWindowController {
         settings.showAppNames = sender.state == .on
     }
 
+    @objc private func individualWindowsChanged(_ sender: NSButton) {
+        settings.showIndividualWindowButtons = sender.state == .on
+    }
+
     @objc private func minimizeOnActiveAppClickChanged(_ sender: NSButton) {
         settings.minimizeOnActiveAppClick = sender.state == .on
     }
@@ -496,6 +502,10 @@ final class SettingsWindowController {
 
     @objc private func constrainZoomedChanged(_ sender: NSButton) {
         settings.constrainZoomedWindows = sender.state == .on
+    }
+
+    @objc private func constrainAllChanged(_ sender: NSButton) {
+        settings.constrainAllWindows = sender.state == .on
     }
 
     @objc private func hideOnFullscreenChanged(_ sender: NSButton) {
@@ -581,6 +591,7 @@ final class SettingsWindowController {
         settings.showWindowsFromAllSpaces = false
         settings.minimizeOnActiveAppClick = true
         settings.showAppNames = false
+        settings.showIndividualWindowButtons = false
         settings.showStartButton = true
         settings.showAppsButton = true
         settings.showOnAllScreens = true
@@ -595,6 +606,7 @@ final class SettingsWindowController {
         settings.launchAtLogin = true
         settings.animationsEnabled = true
         settings.constrainZoomedWindows = false
+        settings.constrainAllWindows = false
         settings.showRunningAppsWithoutWindows = false
         settings.autoCheckForUpdates = true
         settings.installUpdatesAutomatically = false

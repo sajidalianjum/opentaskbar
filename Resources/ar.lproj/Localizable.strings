@@ -145,3 +145,5 @@
 "update.error.notWritable" = "‏OpenTaskbar مثبَّت في موقع لا يمكن استبداله (%@). أعد تشغيل برنامج التثبيت للتحديث.";
 "update.error.selfUpdateBlocked" = "لا يسمح لـ macOS بتطبيق OpenTaskbar باستبدال نفسه في %@. يحمي macOS مجلدات مثل المستندات وسطح المكتب والتنزيلات من تعديل التطبيقات. أعد تثبيت OpenTaskbar في ‎/Applications لتفعيل التحديثات داخل التطبيق.";
 "update.error.installFailed" = "تعذّر تثبيت التحديث";
+"settings.showIndividualWindowButtons" = "إظهار زر مستقل لكل نافذة";
+"settings.keepAllWindowsAboveTaskbar" = "إبقاء جميع النوافذ فوق شريط المهام";

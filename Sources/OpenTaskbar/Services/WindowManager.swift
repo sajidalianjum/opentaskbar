@@ -21,6 +21,7 @@ final class WindowManager {
     private var pendingRemovedWindowIDs: Set<CGWindowID> = []
 
     private var lastFocusedWindow: [String: CGWindowID] = [:]
+    private var focusedWindowID: CGWindowID?
     private var appsSeenWithWindows: Set<String> = []
     private var titleChangeWorkItem: DispatchWorkItem?
     private var launchingBundleIDs: Set<String> = []
@@ -285,14 +286,18 @@ final class WindowManager {
         closedApps.removeAll { $0.bundleIdentifier == bundleIdentifier }
     }
 
-    private func taskbarCGWindows() -> [WindowInfo] {
-        let onScreen = CGWindowExtensions.eligibleWindows()
+    private func taskbarCGWindows(onScreen: [WindowInfo]) -> [WindowInfo] {
         guard TaskbarSettings.shared.showWindowsFromAllSpaces else { return onScreen }
         return onScreen + CGWindowExtensions.otherSpaceWindows()
     }
 
     private func pollWindows() {
-        let cgWindows = taskbarCGWindows()
+        let onScreenWindows = CGWindowExtensions.eligibleWindows()
+        let cgWindows = taskbarCGWindows(onScreen: onScreenWindows)
+        let frontPID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        let currentFocus = onScreenWindows.first { $0.pid == frontPID }?.windowID
+        let focusChanged = currentFocus != focusedWindowID
+        focusedWindowID = currentFocus
         let cgPIDs = Set(cgWindows.map(\.pid))
         let groups = appGroups
         let trackedPIDs = Set(groups.compactMap { $0.runningApplication?.processIdentifier })
@@ -305,7 +310,7 @@ final class WindowManager {
             return
         }
 
-        var didChange = false
+        var didChange = focusChanged
         var needsRefresh = false
         for i in groups.indices {
             guard i < appGroups.count else { continue }
@@ -395,7 +400,10 @@ final class WindowManager {
         cleanupExpiredLaunches()
 
         let runningApps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
-        let cgWindows = taskbarCGWindows()
+        let onScreenWindows = CGWindowExtensions.eligibleWindows()
+        let cgWindows = taskbarCGWindows(onScreen: onScreenWindows)
+        let frontPID = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        focusedWindowID = onScreenWindows.first { $0.pid == frontPID }?.windowID
         log.log("refreshAppGroups: appGroups=\(appGroups.count) runningApps=\(runningApps.count) cgWindows=\(cgWindows.count)")
 
         let chromePids = runningApps.filter { $0.bundleIdentifier?.contains("chrome") == true || $0.bundleIdentifier?.contains("Chrom") == true }.map { "\($0.processIdentifier):\($0.bundleIdentifier ?? "?")" }
@@ -618,10 +626,10 @@ final class WindowManager {
     }
 
     private func constrainZoomedWindows() {
-        guard TaskbarSettings.shared.constrainZoomedWindows else { return }
+        guard TaskbarSettings.shared.constrainZoomedWindows || TaskbarSettings.shared.constrainAllWindows else { return }
 
         let ownPID = ProcessInfo.processInfo.processIdentifier
-        guard let primaryHeight = NSScreen.screens.first(where: { $0.frame.origin == .zero })?.frame.height else { return }
+        guard let primary = NSScreen.screens.first(where: { $0.frame.origin == .zero }) else { return }
 
         for group in appGroups {
             guard let app = group.runningApplication else { continue }
@@ -636,32 +644,37 @@ final class WindowManager {
                       liveFrame.width > 0, liveFrame.height > 0
                 else { continue }
 
-                let cocoaFrame = WindowGroupingEngine.cocoaFrame(fromAX: liveFrame, primaryScreenHeight: primaryHeight)
-                guard let screen = screenContaining(frame: cocoaFrame),
-                      WindowGroupingEngine.isZoomedFrame(liveFrame, visibleFrame: screen.visibleFrame),
-                      let newFrame = WindowGroupingEngine.constrainedFrame(
-                          axFrame: liveFrame,
-                          visibleFrame: screen.visibleFrame,
-                          primaryScreenHeight: primaryHeight,
-                          taskbarTop: taskbarTop(for: screen)
-                      )
-                else { continue }
-
+                guard let screen = screenContaining(frame: liveFrame) else { continue }
+                let barHeight = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(TaskbarSettings.shared.iconSize))
+                let barFrame = ScreenGeometry.taskbarRect(for: screen, height: barHeight, isDockStyle: TaskbarSettings.shared.style == .dock)
+                let newFrame: CGRect?
+                if TaskbarSettings.shared.constrainAllWindows {
+                    newFrame = WindowGroupingEngine.adjustedWindowFrame(
+                        liveFrame, screen: screen.frame, visibleFrame: screen.visibleFrame,
+                        taskbar: barFrame, primaryScreen: primary.frame
+                    )
+                } else if WindowGroupingEngine.isZoomedFrame(liveFrame, visibleFrame: screen.visibleFrame) {
+                    newFrame = WindowGroupingEngine.constrainedFrame(
+                        axFrame: liveFrame, visibleFrame: screen.visibleFrame,
+                        primaryScreenHeight: primary.frame.height, taskbarTop: barFrame.maxY
+                    )
+                } else {
+                    newFrame = nil
+                }
+                guard let newFrame else { continue }
                 accessibilityService.setFrame(element, frame: newFrame)
             }
         }
     }
 
-    private func taskbarTop(for screen: NSScreen) -> CGFloat {
-        let height = ScreenGeometry.taskbarHeight(forIconSize: CGFloat(TaskbarSettings.shared.iconSize))
-        let rect = ScreenGeometry.taskbarRect(for: screen, height: height, isDockStyle: TaskbarSettings.shared.style == .dock)
-        return rect.maxY
-    }
-
     private func screenContaining(frame: CGRect) -> NSScreen? {
+        guard let primary = NSScreen.screens.first else { return nil }
         let center = CGPoint(x: frame.midX, y: frame.midY)
-        return NSScreen.screens.first(where: { $0.frame.contains(center) })
-            ?? NSScreen.screens.first(where: { $0.frame.intersects(frame) })
+        return NSScreen.screens.first(where: {
+            WindowGroupingEngine.cgBounds(screenFrame: $0.frame, primaryScreenFrame: primary.frame).contains(center)
+        }) ?? NSScreen.screens.first(where: {
+            WindowGroupingEngine.cgBounds(screenFrame: $0.frame, primaryScreenFrame: primary.frame).intersects(frame)
+        })
     }
 
     private func handleAppLaunched(_ app: NSRunningApplication) {
@@ -991,6 +1004,39 @@ final class WindowManager {
 
     func recordWindowFocus(bundleIdentifier: String, windowID: CGWindowID) {
         lastFocusedWindow[bundleIdentifier] = windowID
+    }
+
+    var taskbarItems: [WindowGroupingEngine.TaskbarItem] {
+        WindowGroupingEngine.taskbarItems(groups: appGroups, focusedWindowID: focusedWindowID,
+                                          individualWindows: TaskbarSettings.shared.showIndividualWindowButtons)
+    }
+
+    func activateTaskbarItem(bundleIdentifier: String, windowID: CGWindowID?, allowMinimize: Bool = true) {
+        guard let index = WindowGroupingEngine.groupIndex(for: bundleIdentifier, windowID: windowID, in: appGroups) else { return }
+        guard let windowID else {
+            activateApp(at: index, allowMinimize: allowMinimize)
+            return
+        }
+        let group = appGroups[index]
+        guard let window = group.windows.first(where: { $0.windowID == windowID }),
+              let app = group.runningApplication else { return }
+        guard let element = accessibilityService.windowElement(for: windowID, pid: app.processIdentifier) else {
+            log.log("activateTaskbarItem: AX window unavailable for \(bundleIdentifier) window=\(windowID)")
+            app.activate()
+            return
+        }
+
+        if allowMinimize, TaskbarSettings.shared.minimizeOnActiveAppClick,
+           group.isActive, focusedWindowID == windowID, !window.isMinimized {
+            accessibilityService.minimizeWindow(element)
+            onActiveAppMinimizedByClick?()
+        } else {
+            if window.isMinimized { accessibilityService.unminimizeWindow(element) }
+            accessibilityService.raiseWindow(element, app: app)
+            recordWindowFocus(bundleIdentifier: bundleIdentifier, windowID: windowID)
+            focusedWindowID = windowID
+        }
+        refreshAppGroups()
     }
 
     func activateApp(at index: Int, allowMinimize: Bool = true) {

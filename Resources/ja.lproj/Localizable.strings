@@ -145,3 +145,5 @@
 "update.error.notWritable" = "OpenTaskbar は置き換えできない場所 (%@) にインストールされています。インストーラーを再実行して更新してください。";
 "update.error.selfUpdateBlocked" = "macOS は、OpenTaskbar が %@ で自分自身を置き換えることを許可していません。macOS は書類、デスクトップ、ダウンロードなどのフォルダをアプリからの変更から保護しています。アプリ内更新を使うには、OpenTaskbar を /Applications に再インストールしてください。";
 "update.error.installFailed" = "アップデートをインストールできませんでした";
+"settings.showIndividualWindowButtons" = "ウインドウごとにボタンを表示";
+"settings.keepAllWindowsAboveTaskbar" = "すべてのウインドウをタスクバーの上に保つ";

@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         holdsInstanceLock = true
+        ProcessInfo.processInfo.disableSuddenTermination()
 
         crashGuard.install()
 
@@ -44,8 +45,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         Logger.shared.log("OpenTaskbar terminating")
         guard holdsInstanceLock else { return }
+        if dockManager.hasSavedState() {
+            dockManager.restoreDock()
+        }
         CrashGuard.markCleanExit()
         SingleInstanceLock.release()
+        holdsInstanceLock = false
+        ProcessInfo.processInfo.enableSuddenTermination()
     }
 
     private func setupApp() {

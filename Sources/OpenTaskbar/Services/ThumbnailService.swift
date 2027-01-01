@@ -23,7 +23,7 @@ final class ThumbnailService {
     private init() {}
 
     func thumbnail(for windowID: CGWindowID) async -> NSImage? {
-        guard isEnabled else { return nil }
+        guard isEnabled, PermissionsManager.shared.isScreenRecordingGranted else { return nil }
 
         if let cached: (image: NSImage, timestamp: Date) = cacheQueue.sync(execute: {
             guard let entry = cache[windowID],
